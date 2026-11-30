@@ -28,9 +28,8 @@ defineProps<{
 .feedback-card {
   padding: v.$spacing-lg;
   border: 1px solid #e7dbce;
-  border-radius: v.$radius-lg;
+  border-radius: v.$radius-sm;
   background: v.$color-white;
-  align-items: center;
 
   &__stars {
     color: goldenrod;

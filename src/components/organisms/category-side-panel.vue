@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref } from "vue";
+import CloseButton from "../atoms/close-button.vue";
 import type { ProductCategory } from "../../types/product.ts";
 
 defineProps<{
@@ -32,13 +33,7 @@ function selectCategory(category: ProductCategory | "all") {
     <div class="category-panel__header">
       <h2>Categories</h2>
 
-      <button
-        type="button"
-        class="category-panel__close"
-        @click="isOpen = false"
-      >
-        &times;
-      </button>
+      <CloseButton label="Close categories" @click="isOpen = false" />
     </div>
 
     <div class="category-panel__options">
@@ -58,8 +53,7 @@ function selectCategory(category: ProductCategory | "all") {
 <style scoped lang="scss">
 @use "../../styles/variables" as v;
 
-.category-panel__trigger,
-.category-panel__close {
+.category-panel__trigger {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -73,7 +67,6 @@ function selectCategory(category: ProductCategory | "all") {
 }
 
 .category-panel__trigger:hover,
-.category-panel__close:hover,
 .category-panel__option:hover {
   background: v.$color-cream;
 }
@@ -113,12 +106,6 @@ function selectCategory(category: ProductCategory | "all") {
   justify-content: space-between;
   gap: v.$spacing-md;
   margin-bottom: v.$spacing-lg;
-}
-
-.category-panel__close {
-  min-width: 44px;
-  padding: 0;
-  font-size: 24px;
 }
 
 .category-panel__options {

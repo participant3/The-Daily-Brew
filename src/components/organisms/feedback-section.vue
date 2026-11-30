@@ -75,11 +75,11 @@ function submitFeedback() {
 @use "../../styles/variables" as v;
 
 .feedback-section {
-  padding: v.$spacing-xl;
+  padding: v.$spacing-sm v.$spacing-xl v.$spacing-xl;
   max-width: 800px;
   margin: auto;
-
   h2 {
+    color: v.$color-primary;
     margin-bottom: 24px;
   }
 
