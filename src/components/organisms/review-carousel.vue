@@ -4,6 +4,10 @@ import ReviewCard from "../molecules/review-card.vue";
 import { reviews } from "../../data/reviews";
 import ExploreButton from "../atoms/explore-button.vue";
 
+const emit = defineEmits<{
+  "open-feedback": [];
+}>();
+
 const currentIndex = ref(0);
 
 const currentReview = computed(() => {
@@ -66,7 +70,12 @@ function selectReview(index: number) {
 
     <hr class="review-carousel__line" />
 
-    <ExploreButton text="Rate your experience!"></ExploreButton>
+    <ExploreButton
+      text="Rate your experience!"
+      type="button"
+      aria-haspopup="dialog"
+      @click="emit('open-feedback')"
+    />
   </section>
 </template>
 
