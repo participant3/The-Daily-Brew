@@ -1,67 +1,133 @@
 <script setup lang="ts">
+import type { Product } from '../../types/product'
+
 defineProps<{
-    name: string
-    description: string
-    price: number
-    image: string
+    product: Product
 }>()
 </script>
 
 <template>
-    <div class="product-card">
-        <img class="product-card-image" :src="image" :alt="name" />
 
-        <div class="product-card-content">
-            <h2 class="product-card-name">{{ name }} </h2>
-            <p class="product-card-description"> {{ description }} </p>
-            <p class="product-card-price"> RM {{ price.toFixed(2) }} </p>
-        </div>
-    </div>
     
+
+    <article class="product-card">
+       
+        <img
+            class="product-card__image"
+            :src="product.image"
+           />
+        <div class="product-card__labels">
+            <span class="product-card__category">{{ product.category }}</span>
+            <span v-if="product.bestSeller" class="product-card__badge">Best Seller</span>
+        </div>
+
+        <h2 class="product-card__name">{{ product.name }}</h2>
+        <p class="product-card__description">{{ product.description }}</p>
+
+        <footer class="product-card__footer">
+            <strong class="product-card__price">RM {{ product.price.toFixed(2) }}</strong>
+            <span :class="product.availableQuantity === 0  ? 'product-card__sold'  : 'product-card__available'"
+>
+    {{ product.availableQuantity === 0 ? 'Sold out' : `${product.availableQuantity} available` }}
+</span>
+        </footer>
+    </article>
 </template>
 
 <style scoped lang="scss">
 @use '../../styles/variables' as v;
 
 .product-card {
-    width: 100%;
-    max-width: 300px;
-    background-color: v.$color-white;
-    border-radius: v.$radius-lg;
-    overflow: hidden;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-    transition: transform 0.3s ease;
-}
-
-.product-card:hover {
-    transform: translateY(-5px);
-}
-
-.product-card-image {
-    width: 100%;
-    height: 180px;
-    object-fit: cover;
-    display: block;
-}
-
-.product-card-content {
+    display: flex;
+    flex-direction: column;
     padding: v.$spacing-lg;
+    border: 1px solid #e7dbce;
+    border-radius: v.$radius-lg;
+    background: v.$color-white;
+    box-shadow: 0 4px 14px rgba(v.$color-primary, 0.06);
+    overflow-wrap: anywhere;
+    transition: transform 180ms ease, box-shadow 180ms ease;
+
+    &__available { color: green; }
+
+    &__sold {
+            color: red;
+        }
 }
 
-.product-card-name {
-    font-size: 24px;
-    margin-bottom: v.$spacing-sm;
+@media (hover: hover) {
+    .product-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 24px rgba(v.$color-primary, 0.18);
+    }
 }
 
-.product-card-description {
-    font-size: 14px;
-    line-height: 1.5;
+@media (prefers-reduced-motion: reduce) {
+    .product-card {
+        transition: none;
+    }
+}
+
+.product-card__labels,
+.product-card__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: v.$spacing-xl;
+}
+
+.product-card__labels {
     margin-bottom: v.$spacing-md;
+    font-size: 12px;
 }
 
-.product-card-price {
-    color: v.$color-secondary;
-    font-size: 18px;
+.product-card__category {
+    color: #71533d;
     font-weight: bold;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.product-card__badge {
+    padding: v.$spacing-xs v.$spacing-sm;
+    border-radius: v.$radius-md;
+    background: #f4e8d7;
+}
+
+.product-card__name {
+    margin-bottom: v.$spacing-sm;
+    font-size: 24px;
+    line-height: 1.2;
+}
+
+.product-card__description {
+    margin-bottom: v.$spacing-lg;
+    color: #6b584b;
+    font-size: 14px;
+    line-height: 1.55;
+}
+
+.product-card__footer {
+    margin-top: auto;
+    padding-top: v.$spacing-md;
+    border-top: 1px solid #e7dbce;
+}
+
+.product-card__price {
+    font-size: 18px;
+}
+
+.product-card__stock {
+    color: #6b584b;
+    font-size: 12px;
+}
+
+.product-card__image {
+    margin-bottom: v.$spacing-md;
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 8px;
 }
 </style>

@@ -1,0 +1,62 @@
+import type { Product } from "../types/product";
+
+const API_URL = import.meta.env.VITE_REQRES_API_URL;
+const API_KEY = import.meta.env.VITE_REQRES_API_KEY;
+
+type ProductResponse = {
+  id: string;
+  data: {
+    name: string;
+    price: number | string;
+    category: "coffee" | "tea" | "pastries";
+    image?: string | null;
+    bestSeller: boolean;
+    description: string;
+    availableQuantity: number;
+  };
+};
+
+type ApiResponse = {
+  data: ProductResponse[];
+};
+
+export async function getProducts(): Promise<Product[]> {
+  const response = await fetch(API_URL, {
+    headers: {
+      "x-api-key": API_KEY,
+      "X-Reqres-Env": "prod",
+    },
+  });
+
+  console.log("this thing is broken!", response.status);
+
+  if (!response.ok) {
+    throw new Error("Failed to fetch products");
+  }
+
+  const result: ApiResponse = await response.json();
+  console.log("API response:", result);
+
+  return result.data.map((record) => {
+    const rawPrice = record.data.price;
+    const price =
+      typeof rawPrice === "string" && rawPrice.trim() !== ""
+        ? Number(rawPrice)
+        : rawPrice;
+
+    if (typeof price !== "number") {
+      throw new Error(`Invalid price for product ${record.id}`);
+    }
+
+    return {
+      id: record.id,
+      name: record.data.name,
+      price,
+      category: record.data.category,
+      image: record.data.image ?? "",
+      bestSeller: record.data.bestSeller,
+      description: record.data.description,
+      availableQuantity: record.data.availableQuantity,
+    };
+  });
+}

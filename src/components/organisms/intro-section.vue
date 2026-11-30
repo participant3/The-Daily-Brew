@@ -1,10 +1,9 @@
 <script setup lang="ts">
 import ExploreButton from '../atoms/explore-button.vue'
-import CoffeeImage from '../../assets/images/coffee.png'
+import CoffeeImage from '../../assets/coffee/coffee.png'
 import { useRouter } from 'vue-router'
 
 const router = useRouter()
-
 function openMenu() {
     router.push('/menu')
 }
@@ -24,7 +23,6 @@ function openMenu() {
 
             <ExploreButton text="Explore our menu" @click="openMenu"
 />
-
         </div>
         <img
             class="intro-section-image" :src="CoffeeImage" alt="A freshly brewed cup of coffee"/>
@@ -39,11 +37,12 @@ function openMenu() {
     @include m.flex-between;
     padding: 64px;
     gap: v.$spacing-xl;
-    min-height: 80vh;
+    min-height: 600px;
 }
 
 .intro-section-content {
     flex: 1;
+    min-width: 0;
 }
 
 .intro-section-subtitle {
@@ -60,15 +59,56 @@ function openMenu() {
 }
 
 .intro-section-description {
-    font-size: 18px;
+    font-size: 20px;
     line-height: 1.6;
     margin-bottom: v.$spacing-xl;
 }
 
 .intro-section-image {
     width: 45%;
-    height: 500px;
+    max-width: 500px;
+    aspect-ratio: 1;
     object-fit: cover;
     border-radius: v.$radius-lg;
+}
+
+@media (max-width: 1024px) {
+    .intro-section {
+        padding: v.$spacing-xl;
+        min-height: 0;
+    }
+
+    .intro-section-title {
+        font-size: 44px;
+    }
+}
+
+@media (max-width: 760px) {
+    .intro-section {
+        flex-direction: column;
+        padding: v.$spacing-xl v.$spacing-md;
+        gap: v.$spacing-lg;
+        text-align: center;
+    }
+
+    .intro-section-content {
+        max-width: 520px;
+    }
+
+    .intro-section-image {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .intro-section-title {
+        font-size: 34px;
+        margin-bottom: v.$spacing-md;
+    }
+
+    .intro-section-description {
+        font-size: 18px;
+        margin-bottom: v.$spacing-lg;
+    }
 }
 </style>

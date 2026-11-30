@@ -15,6 +15,8 @@ defineProps<{
     background-color: v.$color-primary;
     color: v.$color-white;
     padding: v.$spacing-md v.$spacing-lg;
+    font-size: 25px;
+    max-width: 100%;
     border: none;
     border-radius: v.$radius-md;
     transition: background-color 0.3s ease;
