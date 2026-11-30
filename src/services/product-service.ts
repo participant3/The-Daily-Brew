@@ -21,6 +21,12 @@ type ApiResponse = {
 };
 
 export async function getProducts(): Promise<Product[]> {
+  if (!API_URL?.trim() || !API_KEY?.trim()) {
+    throw new Error(
+      "Configure VITE_REQRES_API_URL and VITE_REQRES_API_KEY to load menu products.",
+    );
+  }
+
   const response = await fetch(API_URL, {
     headers: {
       "x-api-key": API_KEY,
@@ -28,14 +34,18 @@ export async function getProducts(): Promise<Product[]> {
     },
   });
 
-  console.log("this thing is broken!", response.status);
-
   if (!response.ok) {
-    throw new Error("Failed to fetch products");
+    throw new Error(`Failed to fetch products (HTTP ${response.status}).`);
+  }
+
+  const contentType = response.headers.get("content-type") ?? "";
+  if (!contentType.toLowerCase().includes("application/json")) {
+    throw new Error(
+      "The products endpoint returned a non-JSON response. Check VITE_REQRES_API_URL.",
+    );
   }
 
   const result: ApiResponse = await response.json();
-  console.log("API response:", result);
 
   return result.data.map((record) => {
     const rawPrice = record.data.price;
