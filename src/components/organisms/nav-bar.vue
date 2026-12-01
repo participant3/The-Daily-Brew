@@ -1,13 +1,19 @@
 <script setup lang="ts">
 import { ref } from "vue";
+import { changeLanguage, language, translate } from "../../i18n";
 
 const links = [
-  { to: "/", label: "HOME" },
-  { to: "/menu", label: "MENU" },
-  { to: "/#reviews", label: "REVIEWS" },
+  { to: "/", label: "navbar.home" },
+  { to: "/menu", label: "navbar.menu" },
+  { to: "/#reviews", label: "navbar.reviews" },
 ];
 
 const isOpen = ref(false);
+
+function selectLanguage(event: Event) {
+  const code = (event.target as HTMLSelectElement).value;
+  if (code === "en" || code === "es") void changeLanguage(code);
+}
 </script>
 
 <template>
@@ -31,8 +37,16 @@ const isOpen = ref(false);
         :to="link.to"
         @click="isOpen = false"
       >
-        {{ link.label }}
+        {{ translate(link.label) }}
       </RouterLink>
+      <select
+        :value="language"
+        :aria-label="translate('navbar.language')"
+        @change="selectLanguage"
+      >
+        <option value="en" lang="en">English</option>
+        <option value="es" lang="es">Español</option>
+      </select>
     </div>
   </nav>
 </template>
@@ -48,6 +62,7 @@ const isOpen = ref(false);
   z-index: 10;
   padding: v.$spacing-xl;
   background-color: v.$color-cream;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
 .nav-bar__logo {

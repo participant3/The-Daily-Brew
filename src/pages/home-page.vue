@@ -18,7 +18,7 @@ const closePopup = () => popup.value?.close();
 
   <ReviewCarousel @open-feedback="openPopup" />
 
-  <dialog ref="popup" class="feedback-dialog">
+  <dialog ref="popup" class="feedback-dialog" aria-labelledby="experience-feedback-heading">
     <div class="feedback-dialog__actions">
       <CloseButton label="Close feedback popup" autofocus @click="closePopup" />
     </div>
@@ -46,7 +46,12 @@ const closePopup = () => popup.value?.close();
   padding: 0;
   border: 1px solid v.$color-cream;
   border-radius: v.$radius-lg;
+  color: v.$color-primary;
   background: v.$color-white;
+
+  &::backdrop {
+    background: rgba(v.$color-primary, 0.55);
+  }
 
   &__actions {
     display: flex;
@@ -68,7 +73,6 @@ const closePopup = () => popup.value?.close();
   &__image {
     display: block;
     width: 100%;
-    transform: translate(-40px, -100px);
     max-width: 281px;
     height: auto;
     justify-self: center;
@@ -80,14 +84,10 @@ const closePopup = () => popup.value?.close();
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 800px) {
   .feedback-dialog__content {
     grid-template-columns: minmax(0, 1fr);
-    padding: 0 0 v.$spacing-xl;
-  }
-
-  .feedback-dialog__image {
-    width: calc(100% - 2 * #{v.$spacing-xl});
+    padding-inline-end: 0;
   }
 }
 </style>

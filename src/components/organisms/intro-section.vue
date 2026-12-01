@@ -2,6 +2,7 @@
 import ExploreButton from '../atoms/explore-button.vue'
 import CoffeeImage from '../../assets/coffee/coffee.png'
 import { useRouter } from 'vue-router'
+import { translate } from '../../i18n'
 
 const router = useRouter()
 function openMenu() {
@@ -12,17 +13,18 @@ function openMenu() {
 <template>
     <section class="intro-section">
         <div class="intro-section-content">
-            <p class="intro-section-subtitle">  FRESHLY BREWED EVERY DAY. </p>
+            <p class="intro-section-subtitle">{{ translate('intro_section.hook') }}</p>
 
-            <h1 class="intro-section-title">  Life begins after coffee. </h1>
+            <h1 class="intro-section-title">{{ translate('intro_section.title_msg') }}</h1>
 
             <p class="intro-section-description">
-                Discover freshly brewed coffee, freshly baked
-                pastries and your new favourite daily ritual.
+                {{ translate('intro_section.sub_text') }}
             </p>
 
-            <ExploreButton text="Explore our menu" @click="openMenu"
-/>
+            <ExploreButton
+                :text="translate('explore_our_menu_button.explore_our_menu_button')"
+                @click="openMenu"
+            />
         </div>
         <img
             class="intro-section-image" :src="CoffeeImage" alt="A freshly brewed cup of coffee"/>

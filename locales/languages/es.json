@@ -1,0 +1,36 @@
+{
+  "navbar": {
+    "home": "INICIO",
+    "menu": "MENÚ",
+    "reviews": "RESEÑAS",
+    "language": "Idioma"
+  },
+
+  "intro_section": {
+    "hook": "CAFÉ RECIÉN HECHO TODOS LOS DÍAS.",
+    "title_msg": "La vida comienza después del café.",
+    "sub_text": "Descubre café recién hecho, productos de pastelería recién horneados y tu nuevo ritual diario favorito."
+  },
+
+  "explore_our_menu_button": {
+    "explore_our_menu_button": "Explora nuestro menú"
+  },
+
+  "review_section": {
+    "title": "Lo que dicen nuestros clientes"
+  },
+
+  "rate_experience_button": {
+    "rate_experience": "¡Califica tu experiencia!"
+  },
+
+  "feedback_form": {
+    "feedback_form_title": "Valoramos tu opinión",
+    "question_one": "¿Cómo fue tu experiencia en general?",
+    "question_two": "¿Cómo fue el ambiente?",
+    "question_three": "¿Cómo fue la calidad de nuestra comida y bebidas?",
+    "question_four": "¿Cómo fue nuestro servicio?",
+    "share_experience": "Comparte tu experiencia...",
+    "submit_feedback": "Enviar opinión"
+  }
+}

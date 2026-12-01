@@ -1,0 +1,35 @@
+{
+  "navbar": {
+    "home": "HOME",
+    "menu": "MENU",
+    "reviews": "REVIEWS",
+    "language": "Language"
+  },
+  "intro_section": {
+    "hook": "FRESHLY BREWED EVERY DAY.",
+    "title_msg": "Life begins after coffee.",
+    "sub_text": "Discover freshly brewed coffee, freshly baked pastries and your new favourite daily ritual."
+  },
+
+  "explore_our_menu_button": {
+    "explore_our_menu_button": "Explore our menu"
+  },
+
+  "review_section": {
+    "title": "What our customers say"
+  },
+
+  "rate_experience_button": {
+    "rate_experience": "Rate your experience!"
+  },
+
+  "feedback_form": {
+    "feedback_form_title": "We value your feedback",
+    "question_one": "How was your overall experience?",
+    "question_two": "How was the ambience?",
+    "question_three": "How was the quality of our food and drinks?",
+    "question_four": "How was our service?",
+    "share_experience": "Share your experience...",
+    "submit_feedback": "Submit feedback"
+  }
+}

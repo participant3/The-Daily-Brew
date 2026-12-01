@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref } from "vue";
+import { translate } from "../../i18n";
 import RatingSelector from "../molecules/rating-selector.vue";
 import type { Feedback } from "../../types/feedback";
 
@@ -28,31 +29,33 @@ function submitFeedback() {
 
 <template>
   <section class="feedback-section">
-    <h2 id="experience-feedback-heading">We value your feedback</h2>
+    <h2 id="experience-feedback-heading">
+      {{ translate("feedback_form.feedback_form_title") }}
+    </h2>
 
     <RatingSelector
-      question="How was your overall experience?"
+      :question="translate('feedback_form.question_one')"
       v-model="feedback.starCount"
     />
 
     <RatingSelector
-      question="How was the ambience?"
+      :question="translate('feedback_form.question_two')"
       v-model="feedback.rateAmbience"
     />
 
     <RatingSelector
-      question="How was the quality of our food and drinks?"
+      :question="translate('feedback_form.question_three')"
       v-model="feedback.rateQuality"
     />
 
     <RatingSelector
-      question="How was our service?"
+      :question="translate('feedback_form.question_four')"
       v-model="feedback.rateService"
     />
 
     <textarea
       v-model="feedback.feedback"
-      placeholder="Share your experience..."
+      :placeholder="translate('feedback_form.share_experience')"
       class="feedback-section__input"
     />
 
@@ -66,7 +69,7 @@ function submitFeedback() {
       "
       @click="submitFeedback"
     >
-      Submit Feedback
+      {{ translate("feedback_form.submit_feedback") }}
     </button>
   </section>
 </template>
@@ -75,7 +78,7 @@ function submitFeedback() {
 @use "../../styles/variables" as v;
 
 .feedback-section {
-  padding: v.$spacing-sm v.$spacing-xl v.$spacing-xl;
+  padding: v.$spacing-sm clamp(16px, 5vw, #{v.$spacing-xl}) v.$spacing-lg;
   max-width: 800px;
   margin: auto;
   h2 {
@@ -89,6 +92,8 @@ function submitFeedback() {
     padding: 12px;
     border: 1px solid v.$color-primary;
     border-radius: v.$radius-lg;
+    background: v.$color-white;
+    color: v.$color-primary;
     resize: vertical;
   }
 

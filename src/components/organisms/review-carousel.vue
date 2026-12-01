@@ -3,6 +3,7 @@ import { ref, computed } from "vue";
 import ReviewCard from "../molecules/review-card.vue";
 import { reviews } from "../../data/reviews";
 import ExploreButton from "../atoms/explore-button.vue";
+import { translate } from "../../i18n";
 
 const emit = defineEmits<{
   "open-feedback": [];
@@ -43,10 +44,18 @@ function selectReview(index: number) {
     class="review-carousel"
     aria-labelledby="reviews-heading"
   >
-    <h2 id="reviews-heading">What our customers say</h2>
+    <h2 id="reviews-heading" class="review-carousel__heading">
+      {{ translate("review_section.title") }}
+    </h2>
 
     <div class="review-carousel__content">
-      <button @click="previousReview" aria-label="Previous review">❮</button>
+      <button
+        class="review-carousel__arrow"
+        @click="previousReview"
+        aria-label="Previous review"
+      >
+        ❮
+      </button>
 
       <div class="review-carousel__slide" aria-live="polite">
         <Transition name="slide" mode="out-in">
@@ -54,7 +63,13 @@ function selectReview(index: number) {
         </Transition>
       </div>
 
-      <button @click="nextReview" aria-label="Next review">❯</button>
+      <button
+        class="review-carousel__arrow"
+        @click="nextReview"
+        aria-label="Next review"
+      >
+        ❯
+      </button>
     </div>
 
     <div class="review-carousel__dots">
@@ -71,7 +86,8 @@ function selectReview(index: number) {
     <hr class="review-carousel__line" />
 
     <ExploreButton
-      text="Rate your experience!"
+      :text="translate('rate_experience_button.rate_experience')"
+      variant="light"
       type="button"
       aria-haspopup="dialog"
       @click="emit('open-feedback')"
@@ -80,16 +96,29 @@ function selectReview(index: number) {
 </template>
 
 <style scoped lang="scss">
+@use "../../styles/variables" as v;
+
 .review-carousel {
   padding: 64px 24px;
   text-align: center;
-  background-color: #f5eee4;
+  color: v.$color-primary;
+  background:
+    linear-gradient(
+      rgba(v.$color-dark-background, 0.73),
+      rgba(v.$color-dark-background, 0.73)
+    ),
+    url("../../assets/shop/shop-background.jpg") center / cover no-repeat,
+    v.$color-background;
+
+  &__heading {
+    color: v.$color-white;
+  }
 
   &__content {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 20px;
+    gap: clamp(8px, 2vw, 20px);
     max-width: 800px;
     margin: 32px auto;
   }
@@ -100,6 +129,19 @@ function selectReview(index: number) {
     overflow: hidden;
   }
 
+  &__arrow {
+    flex: 0 0 44px;
+    height: 44px;
+    border: 1px solid v.$color-secondary;
+    border-radius: 50%;
+    background: v.$color-background;
+    color: v.$color-primary;
+
+    &:hover {
+      background: v.$color-cream;
+    }
+  }
+
   &__dots {
     display: flex;
     justify-content: center;
@@ -108,7 +150,7 @@ function selectReview(index: number) {
     button {
       width: 10px;
       height: 10px;
-      border: none;
+      border: 1px solid v.$color-secondary;
       border-radius: 50%;
       background-color: #d6c6b6;
     }
@@ -124,12 +166,11 @@ function selectReview(index: number) {
 }
 
 .review-carousel__line {
-  width: 100%;
+  width: min(100%, 800px);
   border: none;
-  height: 2px;
-  background-color: #ddd;
-  margin-top: 20px;
-  margin-bottom: 40px;
+  height: 1px;
+  background-color: v.$color-secondary;
+  margin: 24px auto 32px;
 }
 
 .slide-enter-active,
