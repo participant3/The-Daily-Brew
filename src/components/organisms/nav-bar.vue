@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref } from "vue";
-import { changeLanguage, language, translate } from "../../../utils/i18n";
+import { translate } from "../../../utils/i18n";
+import LanguageButton from "../molecules/language-button.vue";
 
 const links = [
   { to: "/", label: "navbar.home" },
@@ -9,11 +10,6 @@ const links = [
 ];
 
 const isOpen = ref(false);
-
-function selectLanguage(event: Event) {
-  const code = (event.target as HTMLSelectElement).value;
-  if (code === "en" || code === "es") void changeLanguage(code);
-}
 </script>
 
 <template>
@@ -39,14 +35,7 @@ function selectLanguage(event: Event) {
       >
         {{ translate(link.label) }}
       </RouterLink>
-      <select
-        :value="language"
-        :aria-label="translate('navbar.language')"
-        @change="selectLanguage"
-      >
-        <option value="en" lang="en">English</option>
-        <option value="es" lang="es">Español</option>
-      </select>
+      <LanguageButton />
     </div>
   </nav>
 </template>
@@ -60,8 +49,9 @@ function selectLanguage(event: Event) {
   position: sticky;
   top: 0;
   z-index: 10;
-  padding: v.$spacing-xl;
-  background-color: v.$color-cream;
+  padding: v.$spacing-lg;
+  background-color: v.$color-brown;
+  color: v.$color-white;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
@@ -78,8 +68,10 @@ function selectLanguage(event: Event) {
   font-weight: 900;
 }
 
-.nav-bar__links a:hover {
-  color: v.$color-secondary;
+.nav-bar__links a:hover,
+.nav-bar__links a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .hamburger {
@@ -87,6 +79,7 @@ function selectLanguage(event: Event) {
   font-size: 26px;
   border: none;
   background: transparent;
+  color: inherit;
   cursor: pointer;
 }
 
@@ -109,7 +102,7 @@ function selectLanguage(event: Event) {
     flex-direction: column;
     align-items: flex-start;
     padding: v.$spacing-lg;
-    background-color: v.$color-cream;
+    background-color: v.$color-brown;
   }
 
   .nav-bar__links.is-open {

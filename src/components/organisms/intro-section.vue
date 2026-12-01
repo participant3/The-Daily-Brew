@@ -21,10 +21,6 @@ function openMenu() {
         {{ translate("intro_section.title_msg") }}
       </h1>
 
-      <p class="intro-section-description">
-        {{ translate("intro_section.sub_text") }}
-      </p>
-
       <ExploreButton
         :text="translate('explore_our_menu_button.explore_our_menu_button')"
         @click="openMenu"
@@ -56,21 +52,15 @@ function openMenu() {
 
 .intro-section-subtitle {
   color: v.$color-secondary;
-  font-size: 18px;
-  font-weight: bolder;
-  letter-spacing: 2px;
+  font-family: v.$font-body;
+  font-size: 20px;
+  line-height: 1.6;
   margin-bottom: v.$spacing-md;
 }
 
 .intro-section-title {
   font-size: 56px;
   margin-bottom: v.$spacing-lg;
-}
-
-.intro-section-description {
-  font-size: 20px;
-  line-height: 1.6;
-  margin-bottom: v.$spacing-xl;
 }
 
 .intro-section-image {
@@ -115,9 +105,9 @@ function openMenu() {
     margin-bottom: v.$spacing-md;
   }
 
-  .intro-section-description {
+  .intro-section-subtitle {
     font-size: 18px;
-    margin-bottom: v.$spacing-lg;
   }
+
 }
 </style>

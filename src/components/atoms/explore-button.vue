@@ -20,7 +20,7 @@ defineProps<{
 .explore-button {
   background-color: v.$color-primary;
   color: v.$color-white;
-  padding: v.$spacing-md v.$spacing-lg;
+  padding: v.$spacing-md v.$spacing-dxl;
   font-size: 25px;
   max-width: 100%;
   border: none;
@@ -35,9 +35,9 @@ defineProps<{
   &--light {
     min-height: 48px;
     padding: v.$spacing-sm v.$spacing-xl;
-    border: 1px solid v.$color-cream;
+    border: 1px solid #fbf0dd;
     border-radius: 999px;
-    background-color: v.$color-cream;
+    background-color: #fbf0dd;
     color: v.$color-primary;
     font-size: 16px;
     font-weight: 700;

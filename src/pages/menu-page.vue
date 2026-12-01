@@ -8,30 +8,31 @@ import SearchBar from "../components/organisms/search-bar.vue";
 import { getProducts } from "../services/product-service";
 import type { Product, ProductCategory } from "../types/product";
 
-const categoryIds: ProductCategory[] = ["coffee", "tea", "pastries"];
-const categories = computed(() => [
-  { id: "all" as const, label: translate("menu_section.all_products") },
-  ...categoryIds.map((id) => {
-    const label = translate(`descriptor_words.${id}`).toLowerCase();
-    return { id, label: label.charAt(0).toUpperCase() + label.slice(1) };
-  }),
-]);
+const categories = computed<{ id: ProductCategory | "all"; label: string }[]>(
+  () => [
+    { id: "all", label: translate("category_panel.app_products") },
+    { id: "coffee", label: translate("category_panel.coffee") },
+    { id: "tea", label: translate("category_panel.tea") },
+    { id: "pastries", label: translate("category_panel.pastries") },
+  ],
+);
 
 const products = ref<Product[]>([]);
 const loading = ref(true);
-const loadFailed = ref(false);
+const errorMessage = ref("");
 const searchQuery = ref("");
 const selectedCategory = ref<ProductCategory | "all">("all");
+const selectedProduct = ref<Product | null>(null);
 
 const localizedProducts = computed(() =>
   products.value.map((product) => {
     if (!product.key) return product;
 
-    const translationKey = `products.${product.key}`;
+    const key = `products.${product.key}`;
     return {
       ...product,
-      name: translate(`${translationKey}.name`, product.name),
-      description: translate(`${translationKey}.description`, product.description),
+      name: translate(`${key}.name`, product.name),
+      description: translate(`${key}.description`, product.description),
     };
   }),
 );
@@ -46,13 +47,21 @@ const filteredProducts = computed(() => {
   );
 });
 
+function openProductModal(product: Product) {
+  selectedProduct.value = product;
+}
+
+function closeProductModal() {
+  selectedProduct.value = null;
+}
+
 onMounted(async () => {
   try {
     // load products
     products.value = await getProducts();
   } catch (error) {
     //handle the errors
-    loadFailed.value = true;
+    errorMessage.value = "Unable to load products.";
     console.error(error);
   }
   //stop loading
@@ -64,7 +73,7 @@ onMounted(async () => {
   <main class="menu">
     <Snowfall />
     <header class="menu__header">
-      <h1>{{ translate("menu_section.our_menu") }}</h1>
+      <h1>Our Menu</h1>
 
       <div class="menu__filters">
         <CategorySidePanel
@@ -81,17 +90,15 @@ onMounted(async () => {
       </div>
     </header>
 
-    <p v-if="loading" class="menu__status" role="status">
-      {{ translate("menu_section.loading") }}
-    </p>
-    <p v-else-if="loadFailed" class="menu__status" role="alert">
-      {{ translate("menu_section.load_error") }}
+    <p v-if="loading" class="menu__status" role="status">Loading the menu…</p>
+    <p v-else-if="errorMessage" class="menu__status" role="alert">
+      {{ errorMessage }}
     </p>
     <p v-else-if="!products.length" class="menu__status" role="status">
-      {{ translate("menu_section.no_products") }}
+      No products are currently available.
     </p>
     <p v-else-if="!filteredProducts.length" class="menu__status" role="status">
-      {{ translate("menu_section.no_matches") }}
+      No products match your filters.
     </p>
     <ProductGrid v-else :products="filteredProducts" />
   </main>
@@ -107,9 +114,7 @@ onMounted(async () => {
 }
 
 .menu__header {
-  padding-bottom: v.$spacing-lg;
   margin-bottom: v.$spacing-xl;
-  border-bottom: 1px solid v.$color-cream;
   text-align: center;
 }
 
@@ -120,15 +125,15 @@ onMounted(async () => {
 
 .menu__filters {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: v.$spacing-md;
+  gap: clamp(8px, 2vw, #{v.$spacing-md});
   margin-top: v.$spacing-lg;
 }
 
 .menu__search {
-  flex: 1 1 260px;
+  flex: 1 1 auto;
+  min-width: 0;
   max-width: 440px;
 }
 
@@ -145,6 +150,10 @@ onMounted(async () => {
 
   .menu__header h1 {
     font-size: 34px;
+  }
+
+  .menu__filters .menu__search {
+    padding-inline: v.$spacing-sm;
   }
 }
 </style>

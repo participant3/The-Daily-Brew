@@ -7,8 +7,7 @@
   },
   "intro_section": {
     "hook": "FRESHLY BREWED EVERY DAY.",
-    "title_msg": "Life begins after coffee.",
-    "sub_text": "Discover freshly brewed coffee, freshly baked pastries and your new favourite daily ritual."
+    "title_msg": "Life begins after coffee."
   },
 
   "explore_our_menu_button": {
@@ -98,5 +97,12 @@
       "name": "Cappuccino",
       "description": "Espresso with milk foam."
     }
+  },
+
+  "category_panel": {
+    "app_products": "All Products",
+    "coffee": "Coffee",
+    "tea": "Tea",
+    "pastries": "Pastries"
   }
 }

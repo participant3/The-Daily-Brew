@@ -20,7 +20,7 @@ defineProps<{ label: string }>();
   padding: 0;
   border: 1px solid v.$color-secondary;
   border-radius: v.$radius-md;
-  background: v.$color-background;
+  background: v.$color-dark-background-x;
   color: v.$color-primary;
   font-size: 24px;
 

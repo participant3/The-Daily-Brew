@@ -8,8 +8,7 @@
 
   "intro_section": {
     "hook": "CAFÉ RECIÉN HECHO TODOS LOS DÍAS.",
-    "title_msg": "La vida comienza después del café.",
-    "sub_text": "Descubre café recién hecho, productos de pastelería recién horneados y tu nuevo ritual diario favorito."
+    "title_msg": "La vida comienza después del café."
   },
 
   "explore_our_menu_button": {
@@ -100,5 +99,12 @@
       "name": "Capuchino",
       "description": "Espresso con espuma de leche."
     }
+  },
+
+  "category_panel": {
+    "app_products": "Todos los productos",
+    "coffee": "Café",
+    "tea": "Té",
+    "pastries": "Bollería"
   }
 }

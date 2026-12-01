@@ -48,7 +48,7 @@ function clearSearch() {
     gap: v.$spacing-sm;
     min-height: 52px;
     padding: v.$spacing-xs v.$spacing-lg v.$spacing-xs v.$spacing-lg;
-    border: 1px solid #ccb9a7;
+    border: 1px solid v.$color-secondary;
     border-radius: v.$radius-lg;
     background-color: v.$color-white;
     box-shadow: 0 3px 10px rgba(v.$color-primary, 0.08);
