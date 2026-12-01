@@ -3,7 +3,7 @@ import { ref, computed } from "vue";
 import ReviewCard from "../molecules/review-card.vue";
 import { reviews } from "../../data/reviews";
 import ExploreButton from "../atoms/explore-button.vue";
-import { translate } from "../../i18n";
+import { translate } from "../../../utils/i18n.ts";
 
 const emit = defineEmits<{
   "open-feedback": [];

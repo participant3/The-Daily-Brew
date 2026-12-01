@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from "vue";
-import { translate } from "../../i18n";
+import { translate } from "../../../utils/i18n.ts";
 import RatingSelector from "../molecules/rating-selector.vue";
 import type { Feedback } from "../../types/feedback";
 

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from "vue";
-import { changeLanguage, language, translate } from "../../i18n";
+import { changeLanguage, language, translate } from "../../../utils/i18n";
 
 const links = [
   { to: "/", label: "navbar.home" },

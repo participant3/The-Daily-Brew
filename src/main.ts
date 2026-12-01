@@ -1,8 +1,10 @@
 import { createApp } from "vue";
 import i18next from "i18next";
-import en from "../locales/languages/en.json";
-import es from "../locales/languages/es.json";
-import "./i18n";
+
+import en from "../utils/locales/languages/en.json";
+import es from "../utils/locales/languages/es.json";
+
+import "../utils/i18n.ts";
 import "./styles/main.scss";
 import App from "./App.vue";
 import router from "./router";

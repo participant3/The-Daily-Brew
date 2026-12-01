@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, onMounted } from "vue";
+import Snowfall from "../components/atoms/snowfall.vue";
 import CategorySidePanel from "../components/organisms/category-side-panel.vue";
 import ProductGrid from "../components/organisms/product-grid.vue";
 import SearchBar from "../components/organisms/search-bar.vue";
@@ -45,6 +46,7 @@ onMounted(async () => {
 
 <template>
   <main class="menu">
+    <Snowfall />
     <header class="menu__header">
       <h1>Our Menu</h1>
 
