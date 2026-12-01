@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, onMounted } from "vue";
+import { translate } from "../../utils/i18n";
 import Snowfall from "../components/atoms/snowfall.vue";
 import CategorySidePanel from "../components/organisms/category-side-panel.vue";
 import ProductGrid from "../components/organisms/product-grid.vue";
@@ -7,22 +8,37 @@ import SearchBar from "../components/organisms/search-bar.vue";
 import { getProducts } from "../services/product-service";
 import type { Product, ProductCategory } from "../types/product";
 
-const categories: { id: ProductCategory | "all"; label: string }[] = [
-  { id: "all", label: "All Products" },
-  { id: "coffee", label: "Coffee" },
-  { id: "tea", label: "Tea" },
-  { id: "pastries", label: "Pastries" },
-];
+const categoryIds: ProductCategory[] = ["coffee", "tea", "pastries"];
+const categories = computed(() => [
+  { id: "all" as const, label: translate("menu_section.all_products") },
+  ...categoryIds.map((id) => {
+    const label = translate(`descriptor_words.${id}`).toLowerCase();
+    return { id, label: label.charAt(0).toUpperCase() + label.slice(1) };
+  }),
+]);
 
 const products = ref<Product[]>([]);
 const loading = ref(true);
-const errorMessage = ref("");
+const loadFailed = ref(false);
 const searchQuery = ref("");
 const selectedCategory = ref<ProductCategory | "all">("all");
 
+const localizedProducts = computed(() =>
+  products.value.map((product) => {
+    if (!product.key) return product;
+
+    const translationKey = `products.${product.key}`;
+    return {
+      ...product,
+      name: translate(`${translationKey}.name`, product.name),
+      description: translate(`${translationKey}.description`, product.description),
+    };
+  }),
+);
+
 const filteredProducts = computed(() => {
   const query = searchQuery.value.trim().toLowerCase();
-  return products.value.filter(
+  return localizedProducts.value.filter(
     (product) =>
       (selectedCategory.value === "all" ||
         product.category === selectedCategory.value) &&
@@ -36,7 +52,7 @@ onMounted(async () => {
     products.value = await getProducts();
   } catch (error) {
     //handle the errors
-    errorMessage.value = "Unable to load products.";
+    loadFailed.value = true;
     console.error(error);
   }
   //stop loading
@@ -48,7 +64,7 @@ onMounted(async () => {
   <main class="menu">
     <Snowfall />
     <header class="menu__header">
-      <h1>Our Menu</h1>
+      <h1>{{ translate("menu_section.our_menu") }}</h1>
 
       <div class="menu__filters">
         <CategorySidePanel
@@ -58,21 +74,24 @@ onMounted(async () => {
         <SearchBar
           v-model="searchQuery"
           class="menu__search"
-          label="Search the menu"
-          placeholder="Search coffee, tea and pastries"
+          :label="translate('menu_section.search_label')"
+          :placeholder="translate('menu_section.search_bar')"
+          :clear-label="translate('menu_section.clear_search')"
         />
       </div>
     </header>
 
-    <p v-if="loading" class="menu__status" role="status">Loading the menu…</p>
-    <p v-else-if="errorMessage" class="menu__status" role="alert">
-      {{ errorMessage }}
+    <p v-if="loading" class="menu__status" role="status">
+      {{ translate("menu_section.loading") }}
+    </p>
+    <p v-else-if="loadFailed" class="menu__status" role="alert">
+      {{ translate("menu_section.load_error") }}
     </p>
     <p v-else-if="!products.length" class="menu__status" role="status">
-      No products are currently available.
+      {{ translate("menu_section.no_products") }}
     </p>
     <p v-else-if="!filteredProducts.length" class="menu__status" role="status">
-      No products match your filters.
+      {{ translate("menu_section.no_matches") }}
     </p>
     <ProductGrid v-else :products="filteredProducts" />
   </main>

@@ -32,5 +32,73 @@
     "question_four": "¿Cómo fue nuestro servicio?",
     "share_experience": "Comparte tu experiencia...",
     "submit_feedback": "Enviar opinión"
+  },
+
+  "menu_section": {
+    "our_menu": "Nuestro menú",
+    "categories": "Categorías",
+    "search_bar": "Buscar café, té y bollería",
+    "search_label": "Buscar en el menú",
+    "clear_search": "Borrar búsqueda",
+    "close_categories": "Cerrar categorías",
+    "all_products": "Todos los productos",
+    "loading": "Cargando el menú…",
+    "load_error": "No se pudieron cargar los productos.",
+    "no_products": "No hay productos disponibles en este momento.",
+    "no_matches": "Ningún producto coincide con los filtros."
+  },
+
+  "descriptor_words": {
+    "best_seller": "Más vendido",
+    "sold_out": "Agotado",
+    "available": "disponibles",
+    "available_one": "disponible",
+    "pastries": "BOLLERÍA",
+    "tea": "TÉ",
+    "coffee": "CAFÉ"
+  },
+
+  "products": {
+    "blueberry_danish": {
+      "name": "Pastel danés de arándanos",
+      "description": "Pastel danés de hojaldre cubierto con un relleno dulce de arándanos y queso crema."
+    },
+    "chocolate_muffin": {
+      "name": "Muffin de chocolate",
+      "description": "Muffin de chocolate suave y esponjoso, relleno de deliciosas chispas de chocolate."
+    },
+
+    "butter_croissant": {
+      "name": "Croissant de mantequilla",
+      "description": "Croissant dorado y crujiente elaborado con capas de hojaldre de mantequilla."
+    },
+    "jasmine_green_tea": {
+      "name": "Té verde de jazmín",
+      "description": "Té verde aromatizado con fragantes flores de jazmín."
+    },
+    "earl_grey_tea": {
+      "name": "Té Earl Grey",
+      "description": "Té negro infusionado con el fragante aroma cítrico de la bergamota."
+    },
+    "english_breakfast_tea": {
+      "name": "Té English Breakfast",
+      "description": "Un té negro clásico con un sabor intenso y con cuerpo."
+    },
+    "mocha": {
+      "name": "Moca",
+      "description": "Espresso mezclado con chocolate y leche vaporizada."
+    },
+    "latte": {
+      "name": "Café latte",
+      "description": "Espresso suave mezclado con leche vaporizada."
+    },
+    "americano": {
+      "name": "Café americano",
+      "description": "Espresso intenso diluido con agua caliente."
+    },
+    "cappuccino": {
+      "name": "Capuchino",
+      "description": "Espresso con espuma de leche."
+    }
   }
 }

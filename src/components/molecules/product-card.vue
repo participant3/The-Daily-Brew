@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { Product } from "../../types/product";
+import { translate } from "../../../utils/i18n";
 
 defineProps<{
   product: Product;
@@ -10,10 +11,12 @@ defineProps<{
   <article class="product-card">
     <img class="product-card__image" :src="product.image" />
     <div class="product-card__labels">
-      <span class="product-card__category">{{ product.category }}</span>
-      <span v-if="product.bestSeller" class="product-card__badge"
-        >Best Seller</span
-      >
+      <span class="product-card__category">
+        {{ translate(`descriptor_words.${product.category}`, product.category) }}
+      </span>
+      <span v-if="product.bestSeller" class="product-card__badge">
+        {{ translate("descriptor_words.best_seller") }}
+      </span>
     </div>
 
     <h2 class="product-card__name">{{ product.name }}</h2>
@@ -32,8 +35,12 @@ defineProps<{
       >
         {{
           product.availableQuantity === 0
-            ? "Sold out"
-            : `${product.availableQuantity} available`
+            ? translate("descriptor_words.sold_out")
+            : `${product.availableQuantity} ${translate(
+                product.availableQuantity === 1
+                  ? "descriptor_words.available_one"
+                  : "descriptor_words.available",
+              )}`
         }}
       </span>
     </footer>
@@ -61,7 +68,7 @@ defineProps<{
   }
 
   &__sold {
-    color: red;
+    color: rgb(160, 26, 26);
   }
 }
 

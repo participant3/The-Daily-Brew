@@ -9,8 +9,8 @@ i18next.on("languageChanged", (nextLanguage) => {
   document.documentElement.lang = nextLanguage;
 });
 
-export function translate(key: string) {
-  return i18next.t(key, { lng: language.value });
+export function translate(key: string, defaultValue?: string) {
+  return i18next.t(key, { lng: language.value, defaultValue });
 }
 
 export function changeLanguage(nextLanguage: "en" | "es") {

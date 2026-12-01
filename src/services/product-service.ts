@@ -6,6 +6,7 @@ const API_KEY = import.meta.env.VITE_REQRES_API_KEY;
 type ProductResponse = {
   id: string;
   data: {
+    key?: string;
     name: string;
     price: number | string;
     category: "coffee" | "tea" | "pastries";
@@ -60,6 +61,7 @@ export async function getProducts(): Promise<Product[]> {
 
     return {
       id: record.id,
+      key: record.data.key,
       name: record.data.name,
       price,
       category: record.data.category,

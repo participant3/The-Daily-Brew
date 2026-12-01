@@ -3,6 +3,7 @@
 defineProps<{
     label: string
     placeholder?: string
+    clearLabel?: string
 }>()
 
 const query = defineModel<string>({ required: true })
@@ -30,7 +31,7 @@ function clearSearch() {
             v-if="query"
             class="search-bar__clear"
             type="button"
-            aria-label="Clear search"
+            :aria-label="clearLabel ?? 'Clear search'"
             @click="clearSearch"
         >
             &times;

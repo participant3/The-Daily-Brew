@@ -31,5 +31,72 @@
     "question_four": "How was our service?",
     "share_experience": "Share your experience...",
     "submit_feedback": "Submit feedback"
+  },
+
+  "menu_section": {
+    "our_menu": "Our Menu",
+    "categories": "Categories",
+    "search_bar": "Search coffee, tea and pastries",
+    "search_label": "Search the menu",
+    "clear_search": "Clear search",
+    "close_categories": "Close categories",
+    "all_products": "All Products",
+    "loading": "Loading the menu…",
+    "load_error": "Unable to load products.",
+    "no_products": "No products are currently available.",
+    "no_matches": "No products match your filters."
+  },
+
+  "descriptor_words": {
+    "best_seller": "Best Seller",
+    "sold_out": "Sold out",
+    "available": "available",
+    "available_one": "available",
+    "pastries": "PASTRIES",
+    "tea": "TEA",
+    "coffee": "COFFEE"
+  },
+
+  "products": {
+    "blueberry_danish": {
+      "name": "Blueberry Danish",
+      "description": "Flaky Danish pastry topped with sweet blueberry filling and cream cheese."
+    },
+    "chocolate_muffin": {
+      "name": "Chocolate Muffin",
+      "description": "Soft and fluffy chocolate muffin filled with delicious chocolate chips."
+    },
+    "butter_croissant": {
+      "name": "Butter Croissant",
+      "description": "Flaky, golden-brown croissant made with layers of buttery pastry."
+    },
+    "jasmine_green_tea": {
+      "name": "Jasmine Green Tea",
+      "description": "Green tea scented with fragrant jasmine flowers."
+    },
+    "earl_grey_tea": {
+      "name": "Earl Grey Tea",
+      "description": "Black tea infused with fragrant bergamot citrus."
+    },
+    "english_breakfast_tea": {
+      "name": "English Breakfast Tea",
+      "description": "A classic black tea with a rich, full-bodied flavour."
+    },
+    "mocha": {
+      "name": "Mocha",
+      "description": "Espresso mixed with chocolate and steamed milk."
+    },
+    "latte": {
+      "name": "Latte",
+      "description": "Smooth espresso blended with steamed milk."
+    },
+    "americano": {
+      "name": "Americano",
+      "description": "Rich espresso diluted with hot water."
+    },
+    "cappuccino": {
+      "name": "Cappuccino",
+      "description": "Espresso with milk foam."
+    }
   }
 }
