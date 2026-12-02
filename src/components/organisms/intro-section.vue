@@ -1,10 +1,5 @@
 <script setup lang="ts">
-import { ref, useTemplateRef } from "vue";
-import CloseButton from "../atoms/close-button.vue";
 import ExploreButton from "../atoms/explore-button.vue";
-import SignInUp from "../atoms/sign-in-up.vue";
-import SignInSection from "./sign-in-section.vue";
-import SignUpSection from "./sign-up-section.vue";
 import CoffeeImage from "../../assets/coffee/coffee.png";
 import { useRouter } from "vue-router";
 import { translate } from "../../../utils/i18n.ts";
@@ -12,21 +7,6 @@ import { translate } from "../../../utils/i18n.ts";
 const router = useRouter();
 function openMenu() {
   router.push("/menu");
-}
-
-const authDialog = useTemplateRef<HTMLDialogElement>("authDialog");
-const authMode = ref<"sign-in" | "sign-up" | null>(null);
-const demoUser = ref("");
-
-function openAuth(mode: "sign-in" | "sign-up") {
-  authMode.value = mode;
-  authDialog.value?.showModal();
-}
-
-function onSignedIn(name: string) {
-  if (!authDialog.value?.open) return;
-  demoUser.value = name;
-  authDialog.value.close();
 }
 </script>
 
@@ -47,20 +27,6 @@ function onSignedIn(name: string) {
       />
 
       <hr class="intro-section__divider" />
-
-      <div class="intro-section__auth">
-        <p v-if="demoUser" role="status">Signed in to the demo as {{ demoUser }}.</p>
-        <p v-else>Sign in and get 5% off your order!</p>
-
-        <div class="intro-section__auth-buttons">
-          <SignInUp label="Sign in" :active="authMode !== 'sign-up'" @click="openAuth('sign-in')" />
-          <SignInUp
-            label="Sign up"
-            :active="authMode === 'sign-up'"
-            @click="openAuth('sign-up')"
-          />
-        </div>
-      </div>
     </div>
 
     <img
@@ -68,19 +34,6 @@ function onSignedIn(name: string) {
       :src="CoffeeImage"
       alt="A freshly brewed cup of coffee"
     />
-    <dialog
-      ref="authDialog"
-      class="intro-section__auth-dialog"
-      aria-labelledby="demo-auth-title"
-      @close="authMode = null"
-    >
-      <div class="intro-section__auth-header">
-        <h2 id="demo-auth-title">{{ authMode === "sign-up" ? "Demo sign-up" : "Demo sign-in" }}</h2>
-        <CloseButton label="Close account dialog" @click="authDialog?.close()" />
-      </div>
-      <SignInSection v-if="authMode === 'sign-in'" @signed-in="onSignedIn" />
-      <SignUpSection v-else-if="authMode === 'sign-up'" @signed-in="onSignedIn" />
-    </dialog>
   </section>
 </template>
 
@@ -131,55 +84,6 @@ function onSignedIn(name: string) {
   flex-wrap: wrap;
   gap: v.$spacing-sm;
   margin-top: v.$spacing-sm;
-}
-
-.intro-section__auth-dialog {
-  margin: auto;
-  width: min(420px, calc(100% - 32px));
-  max-height: calc(100dvh - 32px);
-  padding: v.$spacing-lg;
-  border: 1px solid v.$color-secondary;
-  border-radius: v.$radius-lg;
-  color: v.$color-primary;
-  background: v.$color-white;
-  text-align: left;
-
-  &::backdrop {
-    background: rgba(v.$color-primary, 0.55);
-  }
-
-  :deep(form) {
-    display: grid;
-    gap: v.$spacing-sm;
-  }
-
-  :deep(input),
-  :deep(select),
-  :deep(button[type="submit"]) {
-    min-height: 44px;
-    padding: v.$spacing-sm v.$spacing-md;
-    border: 1px solid v.$color-secondary;
-    border-radius: v.$radius-md;
-    font: inherit;
-  }
-
-  :deep(button[type="submit"]) {
-    margin-top: v.$spacing-sm;
-    background: v.$color-primary;
-    color: v.$color-white;
-  }
-
-  :deep(button:disabled) {
-    opacity: 0.65;
-  }
-}
-
-.intro-section__auth-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: v.$spacing-sm;
-  margin-bottom: v.$spacing-md;
 }
 
 .intro-section-image {

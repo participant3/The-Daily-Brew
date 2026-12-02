@@ -22,6 +22,18 @@ function closeAndFocusTrigger() {
   picker.value?.querySelector("button")?.focus();
 }
 
+function toggle() {
+  isOpen.value = !isOpen.value;
+  if (isOpen.value) picker.value?.querySelector("button")?.focus();
+}
+
+function closeOnEscape(event: KeyboardEvent) {
+  if (!isOpen.value) return;
+  event.preventDefault();
+  event.stopPropagation();
+  closeAndFocusTrigger();
+}
+
 function selectLanguage(code: "en" | "es") {
   void changeLanguage(code);
   closeAndFocusTrigger();
@@ -44,13 +56,12 @@ onUnmounted(() => document.removeEventListener("pointerdown", closeOnOutsidePres
 </script>
 
 <template>
-  <div ref="picker" class="language-picker" @focusout="closeOnFocusOut">
+  <div ref="picker" class="language-picker" @focusout="closeOnFocusOut" @keydown.esc="closeOnEscape">
     <MenuTriggerButton
       :label="activeLanguage.label"
       :aria-label="`${translate('navbar.language')}: ${activeLanguage.label}`"
       :aria-expanded="isOpen"
-      @click="isOpen = !isOpen"
-      @keydown.esc="isOpen && closeAndFocusTrigger()"
+      @click="toggle"
     >
       <template #icon>
         <img class="language-picker__flag" :src="activeLanguage.flag" alt="" />
@@ -65,7 +76,6 @@ onUnmounted(() => document.removeEventListener("pointerdown", closeOnOutsidePres
       class="language-picker__options"
       role="group"
       :aria-label="translate('navbar.language')"
-      @keydown.esc.stop="closeAndFocusTrigger"
     >
       <SelectableRowButton
         v-for="option in languages"

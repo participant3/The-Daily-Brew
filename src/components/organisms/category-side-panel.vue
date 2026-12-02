@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref } from "vue";
+import { nextTick, onMounted, onUnmounted, ref, useTemplateRef } from "vue";
 import { translate } from "../../../utils/i18n";
 import CloseButton from "../atoms/close-button.vue";
 import MenuTriggerButton from "../atoms/menu-trigger-button.vue";
@@ -15,10 +15,34 @@ const selectedCategory = defineModel<ProductCategory | "all">({
 });
 
 const isOpen = ref(false);
+const panel = useTemplateRef<HTMLDivElement>("panel");
+let returnFocus: EventTarget | null = null;
+
+async function openPanel(event: MouseEvent) {
+  returnFocus = event.currentTarget;
+  isOpen.value = true;
+  await nextTick();
+  panel.value?.querySelector("button")?.focus();
+}
+
+function closePanel() {
+  isOpen.value = false;
+  if (returnFocus instanceof HTMLElement) returnFocus.focus();
+}
+
+function closeOnEscape(event: KeyboardEvent) {
+  if (event.key !== "Escape" || event.defaultPrevented || !isOpen.value) return;
+  if (document.querySelector("dialog[open]")) return;
+  event.preventDefault();
+  closePanel();
+}
+
+onMounted(() => document.addEventListener("keydown", closeOnEscape));
+onUnmounted(() => document.removeEventListener("keydown", closeOnEscape));
 
 function selectCategory(category: ProductCategory | "all") {
   selectedCategory.value = category;
-  isOpen.value = false;
+  closePanel();
 }
 </script>
 
@@ -26,16 +50,16 @@ function selectCategory(category: ProductCategory | "all") {
   <MenuTriggerButton
     :label="translate('menu_section.categories')"
     :aria-expanded="isOpen"
-    @click="isOpen = true"
+    @click="openPanel"
   />
 
-  <div v-if="isOpen" class="category-panel">
+  <div v-if="isOpen" ref="panel" class="category-panel">
     <div class="category-panel__header">
       <h2>{{ translate("menu_section.categories") }}</h2>
 
       <CloseButton
         :label="translate('menu_section.close_categories')"
-        @click="isOpen = false"
+        @click="closePanel"
       />
     </div>
 
@@ -74,7 +98,7 @@ function selectCategory(category: ProductCategory | "all") {
   text-align: left;
   box-shadow: 8px 0 28px rgba(v.$color-primary, 0.18);
 
-  z-index: 9999; // Add this
+  z-index: 9999;
 }
 
 .category-panel__header {

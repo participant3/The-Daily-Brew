@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { ref } from "vue";
-import { login } from "../../services/auth-service";
+import { login, type DemoSession } from "../../services/auth-service";
 
 const username = ref("");
 const password = ref("");
 const errorMessage = ref("");
 const submitting = ref(false);
-const emit = defineEmits<{ signedIn: [name: string] }>();
+const emit = defineEmits<{ signedIn: [session: DemoSession] }>();
 
 async function handleLogin() {
   if (submitting.value) return;
@@ -15,7 +15,7 @@ async function handleLogin() {
 
   try {
     const user = await login(username.value, password.value);
-    emit("signedIn", user.firstName || user.username);
+    emit("signedIn", user);
   } catch {
     errorMessage.value = "Invalid username or password, or login unavailable.";
   } finally {

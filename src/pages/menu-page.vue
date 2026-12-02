@@ -64,7 +64,7 @@ onMounted(async () => {
   <main class="menu">
     <Snowfall />
     <header class="menu__header">
-      <h1>Our Menu</h1>
+      <h1>{{ translate("descriptor_words.our_menu") }}</h1>
 
       <div class="menu__filters">
         <CategorySidePanel

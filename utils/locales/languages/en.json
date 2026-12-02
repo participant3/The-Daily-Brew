@@ -3,7 +3,11 @@
     "home": "HOME",
     "menu": "MENU",
     "reviews": "REVIEWS",
-    "language": "Language"
+    "language": "Language",
+    "profile": "Profile",
+    "sign_in": "Sign In",
+    "sign_up": "Sign Up",
+    "sign_out": "Sign Out"
   },
   "intro_section": {
     "hook": "FRESHLY BREWED EVERY DAY.",
@@ -47,6 +51,7 @@
   },
 
   "descriptor_words": {
+    "our_menu": "Our Menu",
     "best_seller": "Best Seller",
     "sold_out": "Sold out",
     "available": "available",

@@ -5,8 +5,8 @@ export async function login(username: string, password: string) {
       "Content-Type": "application/json",
     },
     body: JSON.stringify({
-      username: username,
-      password: password,
+      username,
+      password,
       expiresInMins: 30,
     }),
   });
@@ -15,9 +15,46 @@ export async function login(username: string, password: string) {
     throw new Error("Login failed");
   }
 
-  const user: { username: string; firstName: string } = await response.json();
-  return { username: user.username, firstName: user.firstName };
+  const { accessToken }: { accessToken?: string } = await response.json();
+  if (typeof accessToken !== "string" || !accessToken.trim()) {
+    throw new Error("Login response did not include an access token");
+  }
+
+  const profile = await getCurrentUser(accessToken);
+  if (!profile) throw new Error("Unable to verify the signed-in user");
+
+  return { accessToken, ...profile };
 }
+
+export interface DemoSession {
+  accessToken: string;
+  username: string;
+  firstName: string;
+}
+
+export async function getCurrentUser(accessToken: string) {
+  const profileResponse = await fetch("https://dummyjson.com/auth/me", {
+    headers: { Authorization: `Bearer ${accessToken}` },
+  });
+
+  if (profileResponse.status === 401 || profileResponse.status === 403)
+    return null;
+
+  if (!profileResponse.ok) {
+    throw new Error("Unable to verify the signed-in user");
+  }
+
+  const profile: { username?: string; firstName?: string } =
+    await profileResponse.json();
+
+  if (!profile.username) {
+    throw new Error("Current user response did not include a username");
+  }
+
+  return { username: profile.username, firstName: profile.firstName ?? "" };
+}
+
+/// data to be displayed in the drop down
 
 export interface DemoUser {
   username: string;

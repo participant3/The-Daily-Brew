@@ -1,15 +1,26 @@
 
 <script setup lang="ts">
-import { onMounted, ref } from "vue";
-import { getDemoUsers, login, type DemoUser } from "../../services/auth-service";
+import { ChevronDown } from "lucide-vue-next";
+import { computed, onMounted, ref } from "vue";
+import { getDemoUsers, login, type DemoSession, type DemoUser } from "../../services/auth-service";
+import SelectableRowButton from "../atoms/selectable-row-button.vue";
+import DropdownMenu from "../molecules/dropdown-menu.vue";
 
-const emit = defineEmits<{ signedIn: [name: string] }>();
+const emit = defineEmits<{ signedIn: [session: DemoSession] }>();
 const users = ref<DemoUser[]>([]);
 const username = ref("");
 const loading = ref(true);
 const loadFailed = ref(false);
 const submitting = ref(false);
 const errorMessage = ref("");
+const selectedUser = computed(() => users.value.find((user) => user.username === username.value));
+const triggerLabel = computed(() =>
+  selectedUser.value ? userLabel(selectedUser.value) : "Select a demo user",
+);
+
+function userLabel(user: DemoUser) {
+  return `${user.firstName} ${user.lastName} (${user.username})`;
+}
 
 onMounted(async () => {
   try {
@@ -31,7 +42,7 @@ async function signInAsDemoUser() {
 
   try {
     const user = await login(selected.username, selected.password);
-    emit("signedIn", user.firstName || user.username);
+    emit("signedIn", user);
   } catch {
     errorMessage.value = "Couldn’t sign in as this demo user. Please try again.";
   } finally {
@@ -45,13 +56,21 @@ async function signInAsDemoUser() {
   <p v-else-if="loadFailed" role="alert">Couldn’t load demo users. Reopen the popup to try again.</p>
   <p v-else-if="!users.length" role="status">No demo users are available.</p>
   <form v-else @submit.prevent="signInAsDemoUser">
-    <label for="demo-account">Choose a demo user</label>
-    <select id="demo-account" v-model="username" :disabled="submitting" required>
-      <option value="" disabled>Select a demo user</option>
-      <option v-for="user in users" :key="user.username" :value="user.username">
-        {{ user.firstName }} {{ user.lastName }} ({{ user.username }})
-      </option>
-    </select>
+    <DropdownMenu :label="triggerLabel" :disabled="submitting" full-width>
+      <template #trigger>
+        <span>{{ triggerLabel }}</span>
+        <ChevronDown :size="16" aria-hidden="true" />
+      </template>
+      <template #default="{ close }">
+        <SelectableRowButton
+          v-for="user in users"
+          :key="user.username"
+          :label="userLabel(user)"
+          :selected="username === user.username"
+          @click="username = user.username; close()"
+        />
+      </template>
+    </DropdownMenu>
     <button type="submit" :disabled="submitting || !username">
       {{ submitting ? "Signing in…" : "Sign in as demo user" }}
     </button>

@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { ref } from "vue";
+import { ref, useTemplateRef } from "vue";
 import { translate } from "../../../utils/i18n";
 import LanguageButton from "../molecules/language-button.vue";
+import ProfileDropdown from "../molecules/profile-dropdown.vue";
 
 const links = [
   { to: "/", label: "navbar.home" },
@@ -10,13 +11,22 @@ const links = [
 ];
 
 const isOpen = ref(false);
+const menuToggle = useTemplateRef<HTMLButtonElement>("menuToggle");
+
+function closeOnEscape(event: KeyboardEvent) {
+  if (!isOpen.value || !menuToggle.value?.getClientRects().length) return;
+  event.preventDefault();
+  isOpen.value = false;
+  menuToggle.value.focus();
+}
 </script>
 
 <template>
-  <nav class="nav-bar" aria-label="Main navigation">
+  <nav class="nav-bar" aria-label="Main navigation" @keydown.esc="closeOnEscape">
     <h2 class="nav-bar__logo">The Daily Brew.</h2>
 
     <button
+      ref="menuToggle"
       class="hamburger"
       type="button"
       aria-label="Toggle navigation menu"
@@ -35,7 +45,10 @@ const isOpen = ref(false);
       >
         {{ translate(link.label) }}
       </RouterLink>
-      <LanguageButton />
+      <div class="nav-bar__pickers">
+        <LanguageButton />
+        <ProfileDropdown @signed-out="isOpen = false" />
+      </div>
     </div>
   </nav>
 </template>
@@ -63,9 +76,20 @@ const isOpen = ref(false);
 .nav-bar__links {
   display: flex;
   align-items: center;
-  gap: v.$spacing-xl;
+  gap: clamp(16px, 2.5vw, #{v.$spacing-xl});
   margin-right: 5%;
   font-weight: 900;
+}
+
+.nav-bar__pickers {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: v.$spacing-sm;
+
+  :deep(.menu-trigger-button),
+  :deep(.dropdown-menu__trigger) {
+    width: 100%;
+  }
 }
 
 .nav-bar__links a:hover,
@@ -83,7 +107,7 @@ const isOpen = ref(false);
   cursor: pointer;
 }
 
-@media (width < 750px) {
+@media (width < 900px) {
   .nav-bar__logo {
     font-size: 26px;
     margin-left: 0;
@@ -107,6 +131,10 @@ const isOpen = ref(false);
 
   .nav-bar__links.is-open {
     display: flex;
+  }
+
+  .nav-bar__pickers {
+    grid-template-columns: 1fr;
   }
 }
 </style>

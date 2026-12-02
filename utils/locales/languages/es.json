@@ -3,7 +3,11 @@
     "home": "INICIO",
     "menu": "MENÚ",
     "reviews": "RESEÑAS",
-    "language": "Idioma"
+    "language": "Idioma",
+    "profile": "Perfil",
+    "sign_in": "Iniciar sesión",
+    "sign_up": "Registrarse",
+    "sign_out": "Cerrar sesión"
   },
 
   "intro_section": {
@@ -48,6 +52,7 @@
   },
 
   "descriptor_words": {
+    "our_menu": "Nuestro menú",
     "best_seller": "Más vendido",
     "sold_out": "Agotado",
     "available": "disponibles",
