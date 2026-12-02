@@ -3,6 +3,7 @@ import { getCurrentUser, type DemoSession } from "../src/services/auth-service";
 
 const sessionKey = "daily-brew.demo-access-token";
 const displayName = ref("");
+
 export const demoUser = readonly(displayName);
 export const authMode = ref<"sign-in" | "sign-up" | null>(null);
 

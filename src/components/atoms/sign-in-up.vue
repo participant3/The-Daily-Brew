@@ -25,7 +25,6 @@ defineProps<{
   color: v.$color-primary;
   border: none;
   border-radius: v.$radius-md;
-  cursor: pointer;
 
   &--active {
     background-color: v.$color-primary;

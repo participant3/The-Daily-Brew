@@ -53,6 +53,14 @@
     "no_matches": "No products match your filters."
   },
 
+  "product_order": {
+    "quantity": "Quantity",
+    "decrease": "Decrease quantity",
+    "increase": "Increase quantity",
+    "place_order": "Place Order",
+    "confirmation": "Demo order placed"
+  },
+
   "descriptor_words": {
     "our_menu": "Our Menu",
     "best_seller": "Best Seller",

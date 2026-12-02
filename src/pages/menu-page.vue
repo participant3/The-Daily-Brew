@@ -12,6 +12,17 @@ const loading = ref(true);
 const errorMessage = ref("");
 const searchQuery = ref("");
 const selectedCategory = ref<ProductCategory | "all">("all");
+const placedQuantities = ref(new Map<string, number>());
+
+function placeOrder(productId: string, quantity: number) {
+  const product = products.value.find(({ id }) => id === productId);
+  if (!product || !Number.isInteger(quantity) || quantity < 1 || quantity > product.availableQuantity) {
+    return;
+  }
+
+  product.availableQuantity -= quantity;
+  placedQuantities.value.set(productId, quantity);
+}
 
 const localizedProducts = computed(() =>
   products.value.map((product) => {
@@ -71,7 +82,12 @@ onMounted(async () => {
     <p v-else-if="!filteredProducts.length" class="menu__status" role="status">
       No products match your filters.
     </p>
-    <ProductGrid v-else :products="filteredProducts" />
+    <ProductGrid
+      v-else
+      :products="filteredProducts"
+      :placed-quantities="placedQuantities"
+      @place-order="placeOrder"
+    />
   </main>
 </template>
 

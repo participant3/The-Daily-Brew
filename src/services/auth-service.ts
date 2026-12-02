@@ -1,3 +1,4 @@
+/// send the login credentials to the server
 export async function login(username: string, password: string) {
   const response = await fetch("https://dummyjson.com/auth/login", {
     method: "POST",
@@ -17,15 +18,17 @@ export async function login(username: string, password: string) {
 
   const { accessToken }: { accessToken?: string } = await response.json();
   if (typeof accessToken !== "string" || !accessToken.trim()) {
-    throw new Error("Login response did not include an access token");
+    throw new Error("Access token is missing");
   }
 
+  // get the current user's profile
   const profile = await getCurrentUser(accessToken);
-  if (!profile) throw new Error("Unable to verify the signed-in user");
+  if (!profile) throw new Error("Unable to verify the user");
 
   return { accessToken, ...profile };
 }
 
+/// can include more user attributes here if incase i want to create the profile page
 export interface DemoSession {
   accessToken: string;
   username: string;

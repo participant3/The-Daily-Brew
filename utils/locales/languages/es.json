@@ -54,6 +54,14 @@
     "no_matches": "Ningún producto coincide con los filtros."
   },
 
+  "product_order": {
+    "quantity": "Cantidad",
+    "decrease": "Reducir cantidad",
+    "increase": "Aumentar cantidad",
+    "place_order": "Realizar pedido",
+    "confirmation": "Pedido de demostración realizado"
+  },
+
   "descriptor_words": {
     "our_menu": "Nuestro menú",
     "best_seller": "Más vendido",

@@ -1,10 +1,26 @@
 <script setup lang="ts">
+import { computed, ref } from "vue";
 import type { Product } from "../../types/product";
 import { translate } from "../../../utils/i18n";
+import SubmitButton from "../atoms/submit-button.vue";
+import QuantitySelector from "./quantity-selector.vue";
 
-defineProps<{
+const props = defineProps<{
   product: Product;
+  placedQuantity?: number;
 }>();
+const emit = defineEmits<{ placeOrder: [quantity: number] }>();
+const requestedQuantity = ref(1);
+const quantity = computed({
+  get: () => Math.min(requestedQuantity.value, props.product.availableQuantity),
+  set: (value) => { requestedQuantity.value = value; },
+});
+
+function placeOrder() {
+  if (quantity.value < 1) return;
+  emit("placeOrder", quantity.value);
+  requestedQuantity.value = 1;
+}
 </script>
 
 <template>
@@ -44,6 +60,18 @@ defineProps<{
         }}
       </span>
     </footer>
+
+    <form class="product-card__order" @submit.prevent="placeOrder">
+      <QuantitySelector v-model="quantity" :max="product.availableQuantity" />
+      <SubmitButton :disabled="quantity < 1">
+        {{ translate("product_order.place_order") }}
+      </SubmitButton>
+    </form>
+    <div role="status">
+      <p v-if="placedQuantity" class="product-card__confirmation">
+        {{ translate("product_order.confirmation") }} · {{ placedQuantity }} × {{ product.name }}
+      </p>
+    </div>
   </article>
 </template>
 
@@ -138,6 +166,24 @@ defineProps<{
 .product-card__stock {
   color: #6b584b;
   font-size: 12px;
+}
+
+.product-card__order {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: v.$spacing-sm;
+  margin-top: v.$spacing-md;
+
+  > button {
+    flex: 1;
+  }
+}
+
+.product-card__confirmation {
+  margin-top: v.$spacing-sm;
+  color: v.$color-primary;
+  font-size: 14px;
 }
 
 .product-card__image {

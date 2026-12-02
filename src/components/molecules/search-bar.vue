@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { Search } from 'lucide-vue-next'
 import CloseButton from '../atoms/close-button.vue'
 
 defineProps<{
@@ -18,7 +19,7 @@ function clearSearch() {
 
 <template>
     <div class="search-bar" >
-        <span class="search-bar__icon" ></span>
+        <Search class="search-bar__icon" :size="18" aria-hidden="true" />
 
         <input
             v-model="query" 
@@ -54,24 +55,7 @@ function clearSearch() {
 }
 
 .search-bar__icon {
-    position: relative;
-    flex: 0 0 14px;
-    height: 14px;
-    margin-right: v.$spacing-xs;
-    border: 2px solid currentColor;
-    border-radius: 50%;
-}
-
-.search-bar__icon::after {
-    position: absolute;
-    top: 9px;
-    left: 9px;
-    width: 6px;
-    height: 2px;
-    background-color: currentColor;
-    transform: rotate(45deg);
-    transform-origin: left center;
-    content: '';
+    flex-shrink: 0;
 }
 
 .search-bar__input {

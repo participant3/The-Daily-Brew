@@ -32,6 +32,7 @@ function selectLanguage(code: "en" | "es", close: () => void) {
       {{ activeLanguage.label }}
       <span class="language-picker__chevron" aria-hidden="true"></span>
     </template>
+
     <template #default="{ close }">
       <SelectableRowButton
         v-for="option in languages"

@@ -4,7 +4,10 @@ import ProductCard from '../molecules/product-card.vue'
 
 defineProps<{
     products: Product[]
+    placedQuantities?: ReadonlyMap<string, number>
 }>()
+
+const emit = defineEmits<{ placeOrder: [productId: string, quantity: number] }>()
 </script>
 
 <template>
@@ -13,6 +16,8 @@ defineProps<{
             v-for="product in products"
             :key="product.id"
             :product="product"
+            :placed-quantity="placedQuantities?.get(product.id)"
+            @place-order="emit('placeOrder', product.id, $event)"
         />
     </div>
 </template>

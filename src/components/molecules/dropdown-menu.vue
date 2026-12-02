@@ -1,7 +1,12 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref, useTemplateRef } from "vue";
 
-defineProps<{ label: string; tooltip?: string; fullWidth?: boolean; disabled?: boolean }>();
+defineProps<{
+  label: string;
+  tooltip?: string;
+  fullWidth?: boolean;
+  disabled?: boolean;
+}>();
 
 const isOpen = ref(false);
 const dropdown = useTemplateRef<HTMLDivElement>("dropdown");
@@ -60,7 +65,13 @@ onUnmounted(() => document.removeEventListener("pointerdown", onOutsidePress));
     >
       <slot name="trigger" />
     </button>
-    <div v-if="isOpen" class="dropdown-menu__options" role="group" :aria-label="label" tabindex="-1">
+    <div
+      v-if="isOpen"
+      class="dropdown-menu__options"
+      role="group"
+      :aria-label="label"
+      tabindex="-1"
+    >
       <slot :close="close" />
     </div>
   </div>
@@ -96,29 +107,10 @@ onUnmounted(() => document.removeEventListener("pointerdown", onOutsidePress));
       outline-offset: 2px;
       box-shadow: 0 0 0 2px v.$color-primary;
     }
-
-    &[data-tooltip][aria-expanded="false"]:is(:hover, :focus-visible)::after {
-      content: attr(data-tooltip);
-      position: absolute;
-      inset-block-start: calc(100% + #{v.$spacing-sm});
-      inset-inline-end: 0;
-      z-index: 1;
-      padding: v.$spacing-xs v.$spacing-sm;
-      border: 1px solid v.$color-secondary;
-      border-radius: v.$radius-sm;
-      background: v.$color-brown;
-      color: v.$color-white;
-      font-size: 13px;
-      font-weight: 600;
-      line-height: 1.4;
-      white-space: nowrap;
-      pointer-events: none;
-    }
   }
 
   &__options {
     position: absolute;
-    inset-block-start: calc(100% + #{v.$spacing-sm});
     inset-inline-end: 0;
     display: grid;
     gap: v.$spacing-xs;
