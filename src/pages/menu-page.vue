@@ -22,7 +22,6 @@ const loading = ref(true);
 const errorMessage = ref("");
 const searchQuery = ref("");
 const selectedCategory = ref<ProductCategory | "all">("all");
-const selectedProduct = ref<Product | null>(null);
 
 const localizedProducts = computed(() =>
   products.value.map((product) => {
@@ -46,14 +45,6 @@ const filteredProducts = computed(() => {
       product.name.toLowerCase().includes(query),
   );
 });
-
-function openProductModal(product: Product) {
-  selectedProduct.value = product;
-}
-
-function closeProductModal() {
-  selectedProduct.value = null;
-}
 
 onMounted(async () => {
   try {
