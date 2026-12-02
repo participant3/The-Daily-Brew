@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref, useTemplateRef } from "vue";
 
-defineProps<{ label: string; fullWidth?: boolean; disabled?: boolean }>();
+defineProps<{ label: string; tooltip?: string; fullWidth?: boolean; disabled?: boolean }>();
 
 const isOpen = ref(false);
 const dropdown = useTemplateRef<HTMLDivElement>("dropdown");
@@ -53,6 +53,7 @@ onUnmounted(() => document.removeEventListener("pointerdown", onOutsidePress));
       type="button"
       class="dropdown-menu__trigger"
       :aria-label="label"
+      :data-tooltip="tooltip"
       :aria-expanded="isOpen"
       :disabled="disabled"
       @click="toggle"
@@ -72,13 +73,14 @@ onUnmounted(() => document.removeEventListener("pointerdown", onOutsidePress));
   position: relative;
 
   &__trigger {
+    position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: v.$spacing-sm;
     min-width: 44px;
     min-height: 44px;
-    padding: v.$spacing-sm;
+    padding: var(--dropdown-trigger-padding, #{v.$spacing-sm});
     border: 1px solid v.$color-secondary;
     border-radius: 999px;
     background: v.$color-white;
@@ -93,6 +95,24 @@ onUnmounted(() => document.removeEventListener("pointerdown", onOutsidePress));
       outline: 2px solid v.$color-white;
       outline-offset: 2px;
       box-shadow: 0 0 0 2px v.$color-primary;
+    }
+
+    &[data-tooltip][aria-expanded="false"]:is(:hover, :focus-visible)::after {
+      content: attr(data-tooltip);
+      position: absolute;
+      inset-block-start: calc(100% + #{v.$spacing-sm});
+      inset-inline-end: 0;
+      z-index: 1;
+      padding: v.$spacing-xs v.$spacing-sm;
+      border: 1px solid v.$color-secondary;
+      border-radius: v.$radius-sm;
+      background: v.$color-brown;
+      color: v.$color-white;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.4;
+      white-space: nowrap;
+      pointer-events: none;
     }
   }
 

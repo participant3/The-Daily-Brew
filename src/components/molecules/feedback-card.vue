@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { Feedback } from "../../types/feedback";
+import StarRating from "../atoms/star-rating.vue";
 
 defineProps<{
   feedback: Feedback;
@@ -8,9 +9,7 @@ defineProps<{
 
 <template>
   <div class="feedback-card">
-    <div class="feedback-card__stars">
-      <span v-for="star in feedback.starCount" :key="star"> ★ </span>
-    </div>
+    <StarRating :rating="feedback.starCount" class="feedback-card__stars" />
 
     <div class="feedback-card__ratings">
       <p>Ambience: {{ feedback.rateAmbience }}/5</p>

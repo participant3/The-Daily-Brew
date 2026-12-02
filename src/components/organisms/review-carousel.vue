@@ -3,6 +3,7 @@ import { ref, computed } from "vue";
 import ReviewCard from "../molecules/review-card.vue";
 import { reviews } from "../../data/reviews";
 import ExploreButton from "../atoms/explore-button.vue";
+import SectionDivider from "../atoms/section-divider.vue";
 import { translate } from "../../../utils/i18n.ts";
 
 const emit = defineEmits<{
@@ -83,7 +84,7 @@ function selectReview(index: number) {
       />
     </div>
 
-    <hr class="review-carousel__line" />
+    <SectionDivider class="review-carousel__line" />
 
     <ExploreButton
       :text="translate('rate_experience_button.rate_experience')"
@@ -167,9 +168,6 @@ function selectReview(index: number) {
 
 .review-carousel__line {
   width: min(100%, 800px);
-  border: none;
-  height: 1px;
-  background-color: v.$color-secondary;
   margin: 24px auto 32px;
 }
 

@@ -4,6 +4,8 @@
     "menu": "MENÚ",
     "reviews": "RESEÑAS",
     "language": "Idioma",
+    "choose_language": "Elegir idioma",
+    "user_profile": "Perfil de usuario",
     "profile": "Perfil",
     "sign_in": "Iniciar sesión",
     "sign_up": "Registrarse",
@@ -34,7 +36,8 @@
     "question_three": "¿Cómo fue la calidad de nuestra comida y bebidas?",
     "question_four": "¿Cómo fue nuestro servicio?",
     "share_experience": "Comparte tu experiencia...",
-    "submit_feedback": "Enviar opinión"
+    "submit_feedback": "Enviar opinión",
+    "confirmation": "Gracias por tus comentarios. Valoramos tu opinión"
   },
 
   "menu_section": {

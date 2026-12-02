@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import ExploreButton from "../atoms/explore-button.vue";
+import SectionDivider from "../atoms/section-divider.vue";
 import CoffeeImage from "../../assets/coffee/coffee.png";
 import { useRouter } from "vue-router";
 import { translate } from "../../../utils/i18n.ts";
@@ -26,7 +27,7 @@ function openMenu() {
         @click="openMenu"
       />
 
-      <hr class="intro-section__divider" />
+      <SectionDivider class="intro-section__divider" />
     </div>
 
     <img
@@ -67,10 +68,7 @@ function openMenu() {
 }
 
 .intro-section__divider {
-  height: 1px;
   margin: v.$spacing-xl v.$spacing-sm;
-  border: 0;
-  background: v.$color-secondary;
   width: 80%;
 }
 

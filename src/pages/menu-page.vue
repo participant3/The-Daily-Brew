@@ -2,20 +2,10 @@
 import { computed, ref, onMounted } from "vue";
 import { translate } from "../../utils/i18n";
 import Snowfall from "../components/atoms/snowfall.vue";
-import CategorySidePanel from "../components/organisms/category-side-panel.vue";
+import MenuFilters from "../components/organisms/menu-filters.vue";
 import ProductGrid from "../components/organisms/product-grid.vue";
-import SearchBar from "../components/organisms/search-bar.vue";
 import { getProducts } from "../services/product-service";
 import type { Product, ProductCategory } from "../types/product";
-
-const categories = computed<{ id: ProductCategory | "all"; label: string }[]>(
-  () => [
-    { id: "all", label: translate("category_panel.app_products") },
-    { id: "coffee", label: translate("category_panel.coffee") },
-    { id: "tea", label: translate("category_panel.tea") },
-    { id: "pastries", label: translate("category_panel.pastries") },
-  ],
-);
 
 const products = ref<Product[]>([]);
 const loading = ref(true);
@@ -48,15 +38,13 @@ const filteredProducts = computed(() => {
 
 onMounted(async () => {
   try {
-    // load products
     products.value = await getProducts();
   } catch (error) {
-    //handle the errors
     errorMessage.value = "Unable to load products.";
     console.error(error);
+  } finally {
+    loading.value = false;
   }
-  //stop loading
-  loading.value = false; // runs the code whether or not the request is successful or fails
 });
 </script>
 
@@ -66,19 +54,11 @@ onMounted(async () => {
     <header class="menu__header">
       <h1>{{ translate("descriptor_words.our_menu") }}</h1>
 
-      <div class="menu__filters">
-        <CategorySidePanel
-          v-model="selectedCategory"
-          :categories="categories"
-        />
-        <SearchBar
-          v-model="searchQuery"
-          class="menu__search"
-          :label="translate('menu_section.search_label')"
-          :placeholder="translate('menu_section.search_bar')"
-          :clear-label="translate('menu_section.clear_search')"
-        />
-      </div>
+      <MenuFilters
+        v-model:category="selectedCategory"
+        v-model:query="searchQuery"
+        class="menu__filters"
+      />
     </header>
 
     <p v-if="loading" class="menu__status" role="status">Loading the menu…</p>
@@ -115,17 +95,7 @@ onMounted(async () => {
 }
 
 .menu__filters {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: clamp(8px, 2vw, #{v.$spacing-md});
   margin-top: v.$spacing-lg;
-}
-
-.menu__search {
-  flex: 1 1 auto;
-  min-width: 0;
-  max-width: 440px;
 }
 
 .menu__status {
@@ -143,8 +113,5 @@ onMounted(async () => {
     font-size: 34px;
   }
 
-  .menu__filters .menu__search {
-    padding-inline: v.$spacing-sm;
-  }
 }
 </style>

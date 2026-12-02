@@ -14,8 +14,10 @@ const rating = defineModel<number>({ required: true });
       <button
         v-for="number in 5"
         :key="number"
+        type="button"
         class="rating__circle"
         :class="{ selected: rating === number }"
+        :aria-pressed="rating === number"
         @click="rating = number"
       >
         {{ number }}

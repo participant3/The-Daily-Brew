@@ -18,7 +18,10 @@ function signOutAndGoHome(close: () => void) {
 </script>
 
 <template>
-  <DropdownMenu :label="demoUser || translate('navbar.profile')">
+  <DropdownMenu
+    :label="demoUser || translate('navbar.profile')"
+    :tooltip="translate('navbar.user_profile')"
+  >
     <template #trigger>
       <UserRound :size="20" aria-hidden="true" />
       <span v-if="demoUser">{{ demoUser }}</span>

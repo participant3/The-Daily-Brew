@@ -3,6 +3,7 @@ import { nextTick, onMounted, onUnmounted, ref, useTemplateRef } from "vue";
 import { translate } from "../../../utils/i18n";
 import CloseButton from "../atoms/close-button.vue";
 import MenuTriggerButton from "../atoms/menu-trigger-button.vue";
+import SectionDivider from "../atoms/section-divider.vue";
 import SelectableRowButton from "../atoms/selectable-row-button.vue";
 import type { ProductCategory } from "../../types/product.ts";
 
@@ -63,7 +64,7 @@ function selectCategory(category: ProductCategory | "all") {
       />
     </div>
 
-    <hr class="category-panel__line" />
+    <SectionDivider class="category-panel__line" />
 
     <div class="category-panel__options">
       <SelectableRowButton
@@ -75,7 +76,7 @@ function selectCategory(category: ProductCategory | "all") {
       />
     </div>
 
-    <hr class="category-panel__line" />
+    <SectionDivider class="category-panel__line" />
   </div>
 </template>
 
@@ -127,9 +128,6 @@ function selectCategory(category: ProductCategory | "all") {
 }
 
 .category-panel__line {
-  border: none;
-  height: 1px;
-  background-color: v.$color-secondary;
   margin: v.$spacing-md 0 v.$spacing-lg;
 }
 </style>

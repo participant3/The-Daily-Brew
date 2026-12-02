@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import CloseButton from '../atoms/close-button.vue'
 
 defineProps<{
     label: string
@@ -27,15 +28,13 @@ function clearSearch() {
             :placeholder="placeholder"
         />
 
-        <button
+        <CloseButton
             v-if="query"
             class="search-bar__clear"
-            type="button"
-            :aria-label="clearLabel ?? 'Clear search'"
+            :label="clearLabel ?? 'Clear search'"
+            plain
             @click="clearSearch"
-        >
-            &times;
-        </button>
+        />
     </div>
 </template>
 
@@ -53,11 +52,6 @@ function clearSearch() {
     background-color: v.$color-white;
     box-shadow: 0 3px 10px rgba(v.$color-primary, 0.08);
 }
-
-// .search-bar:focus-within {
-//     border-color: v.$color-secondary;
-//     box-shadow: 0 0 0 3px rgba(v.$color-secondary, 0.25);
-// }
 
 .search-bar__icon {
     position: relative;
@@ -96,16 +90,6 @@ function clearSearch() {
 }
 
 .search-bar__clear {
-    width: 42px;
-    height: 42px;
-    border: 0;
-    border-radius: v.$radius-md;
-    background: transparent;
-    color: inherit;
-    font-size: 20px;
-}
-
-.search-bar__clear:hover {
-    background-color: v.$color-cream;
+    flex-shrink: 0;
 }
 </style>

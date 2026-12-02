@@ -83,13 +83,8 @@ function closeOnEscape(event: KeyboardEvent) {
 
 .nav-bar__pickers {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, max-content);
   gap: v.$spacing-sm;
-
-  :deep(.menu-trigger-button),
-  :deep(.dropdown-menu__trigger) {
-    width: 100%;
-  }
 }
 
 .nav-bar__links a:hover,

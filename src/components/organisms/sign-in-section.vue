@@ -1,31 +1,20 @@
 <script setup lang="ts">
 import { ref } from "vue";
-import { login, type DemoSession } from "../../services/auth-service";
+import { useDemoLogin } from "../../composables/use-demo-login";
+import type { DemoSession } from "../../services/auth-service";
+import SubmitButton from "../atoms/submit-button.vue";
 
 const username = ref("");
 const password = ref("");
-const errorMessage = ref("");
-const submitting = ref(false);
 const emit = defineEmits<{ signedIn: [session: DemoSession] }>();
-
-async function handleLogin() {
-  if (submitting.value) return;
-  submitting.value = true;
-  errorMessage.value = "";
-
-  try {
-    const user = await login(username.value, password.value);
-    emit("signedIn", user);
-  } catch {
-    errorMessage.value = "Invalid username or password, or login unavailable.";
-  } finally {
-    submitting.value = false;
-  }
-}
+const { submit, submitting, errorMessage } = useDemoLogin(
+  (session) => emit("signedIn", session),
+  "Invalid username or password, or login unavailable.",
+);
 </script>
 
 <template>
-  <form @submit.prevent="handleLogin">
+  <form @submit.prevent="submit(username, password)">
     <label for="username">Username</label>
 
     <input
@@ -40,9 +29,9 @@ async function handleLogin() {
 
     <input id="password" v-model="password" type="password" required />
 
-    <button type="submit" :disabled="submitting">
+    <SubmitButton class="auth-dialog__submit" :disabled="submitting">
       {{ submitting ? "Signing in…" : "Sign in" }}
-    </button>
+    </SubmitButton>
 
     <p v-if="errorMessage" role="alert">
       {{ errorMessage }}

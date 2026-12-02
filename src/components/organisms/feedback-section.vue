@@ -1,56 +1,51 @@
 <script setup lang="ts">
-import { ref } from "vue";
+import { computed, ref } from "vue";
 import { translate } from "../../../utils/i18n.ts";
+import SubmitButton from "../atoms/submit-button.vue";
 import RatingSelector from "../molecules/rating-selector.vue";
 import type { Feedback } from "../../types/feedback";
 
-const feedback = ref<Feedback>({
+const emit = defineEmits<{ submitted: [] }>();
+
+const questions = [
+  { field: "starCount", label: "feedback_form.question_one" },
+  { field: "rateAmbience", label: "feedback_form.question_two" },
+  { field: "rateQuality", label: "feedback_form.question_three" },
+  { field: "rateService", label: "feedback_form.question_four" },
+] as const;
+
+const initialFeedback: Feedback = {
   starCount: 0,
   rateAmbience: 0,
   rateQuality: 0,
   rateService: 0,
   feedback: "",
-});
+};
 
+const feedback = ref<Feedback>({ ...initialFeedback });
 const feedbacks = ref<Feedback[]>([]);
+const canSubmit = computed(() => questions.every(({ field }) => feedback.value[field] > 0));
 
 function submitFeedback() {
-  feedbacks.value.push({ ...feedback.value });
+  if (!canSubmit.value) return;
 
-  feedback.value = {
-    starCount: 0,
-    rateAmbience: 0,
-    rateQuality: 0,
-    rateService: 0,
-    feedback: "",
-  };
+  feedbacks.value.push({ ...feedback.value });
+  feedback.value = { ...initialFeedback };
+  emit("submitted");
 }
 </script>
 
 <template>
-  <section class="feedback-section">
+  <form class="feedback-section" @submit.prevent="submitFeedback">
     <h2 id="experience-feedback-heading">
       {{ translate("feedback_form.feedback_form_title") }}
     </h2>
 
     <RatingSelector
-      :question="translate('feedback_form.question_one')"
-      v-model="feedback.starCount"
-    />
-
-    <RatingSelector
-      :question="translate('feedback_form.question_two')"
-      v-model="feedback.rateAmbience"
-    />
-
-    <RatingSelector
-      :question="translate('feedback_form.question_three')"
-      v-model="feedback.rateQuality"
-    />
-
-    <RatingSelector
-      :question="translate('feedback_form.question_four')"
-      v-model="feedback.rateService"
+      v-for="question in questions"
+      :key="question.field"
+      v-model="feedback[question.field]"
+      :question="translate(question.label)"
     />
 
     <textarea
@@ -59,19 +54,10 @@ function submitFeedback() {
       class="feedback-section__input"
     />
 
-    <button
-      class="feedback-section__submit"
-      :disabled="
-        !feedback.starCount ||
-        !feedback.rateAmbience ||
-        !feedback.rateQuality ||
-        !feedback.rateService
-      "
-      @click="submitFeedback"
-    >
+    <SubmitButton class="feedback-section__submit" :disabled="!canSubmit">
       {{ translate("feedback_form.submit_feedback") }}
-    </button>
-  </section>
+    </SubmitButton>
+  </form>
 </template>
 
 <style scoped lang="scss">
@@ -98,24 +84,7 @@ function submitFeedback() {
   }
 
   &__submit {
-    padding: 12px 24px;
     margin: 20px 0;
-    background: v.$color-primary;
-    color: v.$color-white;
-    border: none;
-    border-radius: v.$radius-lg;
-    cursor: pointer;
-
-    &:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
-  }
-
-  &__list {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
   }
 }
 </style>

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { Review } from "../../types/review";
+import StarRating from "../atoms/star-rating.vue";
 
 defineProps<{
   review: Review;
@@ -8,14 +9,7 @@ defineProps<{
 
 <template>
   <article class="review-card">
-    <div
-      class="review-card__rating"
-      :aria-label="`${review.rating} out of 5 stars`"
-    >
-      <span aria-hidden="true">
-        {{ "★".repeat(review.rating) }}
-      </span>
-    </div>
+    <StarRating :rating="review.rating" class="review-card__rating" />
 
     <p class="review-card__description">"{{ review.description }}"</p>
 

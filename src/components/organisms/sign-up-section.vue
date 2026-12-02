@@ -2,8 +2,10 @@
 <script setup lang="ts">
 import { ChevronDown } from "lucide-vue-next";
 import { computed, onMounted, ref } from "vue";
-import { getDemoUsers, login, type DemoSession, type DemoUser } from "../../services/auth-service";
+import { useDemoLogin } from "../../composables/use-demo-login";
+import { getDemoUsers, type DemoSession, type DemoUser } from "../../services/auth-service";
 import SelectableRowButton from "../atoms/selectable-row-button.vue";
+import SubmitButton from "../atoms/submit-button.vue";
 import DropdownMenu from "../molecules/dropdown-menu.vue";
 
 const emit = defineEmits<{ signedIn: [session: DemoSession] }>();
@@ -11,8 +13,10 @@ const users = ref<DemoUser[]>([]);
 const username = ref("");
 const loading = ref(true);
 const loadFailed = ref(false);
-const submitting = ref(false);
-const errorMessage = ref("");
+const { submit, submitting, errorMessage } = useDemoLogin(
+  (session) => emit("signedIn", session),
+  "Couldn’t sign in as this demo user. Please try again.",
+);
 const selectedUser = computed(() => users.value.find((user) => user.username === username.value));
 const triggerLabel = computed(() =>
   selectedUser.value ? userLabel(selectedUser.value) : "Select a demo user",
@@ -32,21 +36,10 @@ onMounted(async () => {
   }
 });
 
-async function signInAsDemoUser() {
-  if (submitting.value) return;
-  const selected = users.value.find((user) => user.username === username.value);
-  if (!selected) return;
-
-  submitting.value = true;
-  errorMessage.value = "";
-
-  try {
-    const user = await login(selected.username, selected.password);
-    emit("signedIn", user);
-  } catch {
-    errorMessage.value = "Couldn’t sign in as this demo user. Please try again.";
-  } finally {
-    submitting.value = false;
+function signInAsDemoUser() {
+  if (selectedUser.value) {
+    const { username, password } = selectedUser.value;
+    void submit(username, password);
   }
 }
 </script>
@@ -71,9 +64,9 @@ async function signInAsDemoUser() {
         />
       </template>
     </DropdownMenu>
-    <button type="submit" :disabled="submitting || !username">
+    <SubmitButton class="auth-dialog__submit" :disabled="submitting || !username">
       {{ submitting ? "Signing in…" : "Sign in as demo user" }}
-    </button>
+    </SubmitButton>
     <p v-if="errorMessage" role="alert">{{ errorMessage }}</p>
   </form>
 </template>
