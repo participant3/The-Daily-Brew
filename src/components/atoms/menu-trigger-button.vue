@@ -1,15 +1,13 @@
 <script setup lang="ts">
+import { Menu } from "lucide-vue-next";
+
 defineProps<{ label: string }>();
 </script>
 
 <template>
   <button type="button" class="menu-trigger-button">
     <slot name="icon">
-      <span class="menu-trigger-button__icon" aria-hidden="true">
-        <span></span>
-        <span></span>
-        <span></span>
-      </span>
+      <Menu :size="18" aria-hidden="true" />
     </slot>
     {{ label }}
     <slot name="indicator" />
@@ -43,15 +41,4 @@ defineProps<{ label: string }>();
   outline-offset: 2px;
 }
 
-.menu-trigger-button__icon {
-  display: grid;
-  gap: v.$spacing-xs;
-}
-
-.menu-trigger-button__icon span {
-  width: 18px;
-  height: 2px;
-  border-radius: v.$radius-sm;
-  background: currentColor;
-}
 </style>
