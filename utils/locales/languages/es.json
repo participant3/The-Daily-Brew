@@ -106,5 +106,10 @@
     "coffee": "Café",
     "tea": "Té",
     "pastries": "Bollería"
+  },
+
+  "promotion_banner": {
+    "sign_in": "Inicia sesión y obtén un 5 % de descuento",
+    "sign_up": "Regístrate"
   }
 }

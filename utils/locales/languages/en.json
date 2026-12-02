@@ -104,5 +104,10 @@
     "coffee": "Coffee",
     "tea": "Tea",
     "pastries": "Pastries"
+  },
+
+  "promotion_banner": {
+    "sign_in": "Sign in and get 5% off",
+    "sign_up": "Sign up"
   }
 }

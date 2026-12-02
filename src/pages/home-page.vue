@@ -6,6 +6,7 @@ import IntroSection from "../components/organisms/intro-section.vue";
 import ReviewCarousel from "../components/organisms/review-carousel.vue";
 import FeedbackSection from "../components/organisms/feedback-section.vue";
 import baristaImage from "../assets/barista/barista.png";
+import PromotionBanner from "../components/molecules/promotion-banner.vue";
 
 const popup = useTemplateRef<HTMLDialogElement>("popup");
 
@@ -14,11 +15,16 @@ const closePopup = () => popup.value?.close();
 </script>
 
 <template>
+  <PromotionBanner />
   <IntroSection />
 
   <ReviewCarousel @open-feedback="openPopup" />
 
-  <dialog ref="popup" class="feedback-dialog" aria-labelledby="experience-feedback-heading">
+  <dialog
+    ref="popup"
+    class="feedback-dialog"
+    aria-labelledby="experience-feedback-heading"
+  >
     <div class="feedback-dialog__actions">
       <CloseButton label="Close feedback popup" autofocus @click="closePopup" />
     </div>
