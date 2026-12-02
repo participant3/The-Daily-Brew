@@ -1,6 +1,5 @@
 import { createApp } from "vue";
 import i18next from "i18next";
-import { clerkPlugin } from "@clerk/vue";
 
 import en from "../utils/locales/languages/en.json";
 import es from "../utils/locales/languages/es.json";
