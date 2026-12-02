@@ -7,7 +7,10 @@ const quantity = defineModel<number>({ required: true });
 </script>
 
 <template>
-  <div class="quantity-selector" role="group" :aria-label="translate('product_order.quantity')">
+  <div
+    class="quantity-selector"
+    :aria-label="translate('product_order.quantity')"
+  >
     <button
       type="button"
       :aria-label="translate('product_order.decrease')"
@@ -16,7 +19,9 @@ const quantity = defineModel<number>({ required: true });
     >
       <Minus :size="16" aria-hidden="true" />
     </button>
-    <output aria-live="polite">{{ quantity }}</output>
+
+    <output>{{ quantity }}</output>
+
     <button
       type="button"
       :aria-label="translate('product_order.increase')"

@@ -58,6 +58,11 @@
     "decrease": "Decrease quantity",
     "increase": "Increase quantity",
     "place_order": "Place Order",
+    "cart": "Your Cart",
+    "view_cart": "View Cart",
+    "close_cart": "Close cart",
+    "empty_cart": "Your cart is empty.",
+    "total": "Total",
     "confirmation": "Demo order placed"
   },
 

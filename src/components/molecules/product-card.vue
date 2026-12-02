@@ -7,7 +7,6 @@ import QuantitySelector from "./quantity-selector.vue";
 
 const props = defineProps<{
   product: Product;
-  placedQuantity?: number;
 }>();
 const emit = defineEmits<{ placeOrder: [quantity: number] }>();
 const requestedQuantity = ref(1);
@@ -67,11 +66,6 @@ function placeOrder() {
         {{ translate("product_order.place_order") }}
       </SubmitButton>
     </form>
-    <div role="status">
-      <p v-if="placedQuantity" class="product-card__confirmation">
-        {{ translate("product_order.confirmation") }} · {{ placedQuantity }} × {{ product.name }}
-      </p>
-    </div>
   </article>
 </template>
 
@@ -178,12 +172,6 @@ function placeOrder() {
   > button {
     flex: 1;
   }
-}
-
-.product-card__confirmation {
-  margin-top: v.$spacing-sm;
-  color: v.$color-primary;
-  font-size: 14px;
 }
 
 .product-card__image {

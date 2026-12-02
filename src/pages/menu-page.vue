@@ -1,8 +1,11 @@
 <script setup lang="ts">
-import { computed, ref, onMounted } from "vue";
+import { ShoppingCart } from "lucide-vue-next";
+import { computed, ref, onMounted, useTemplateRef } from "vue";
 import { translate } from "../../utils/i18n";
+import MenuTriggerButton from "../components/atoms/menu-trigger-button.vue";
 import Snowfall from "../components/atoms/snowfall.vue";
 import MenuFilters from "../components/organisms/menu-filters.vue";
+import OrderCart from "../components/organisms/order-cart.vue";
 import ProductGrid from "../components/organisms/product-grid.vue";
 import { getProducts } from "../services/product-service";
 import type { Product, ProductCategory } from "../types/product";
@@ -12,16 +15,30 @@ const loading = ref(true);
 const errorMessage = ref("");
 const searchQuery = ref("");
 const selectedCategory = ref<ProductCategory | "all">("all");
-const placedQuantities = ref(new Map<string, number>());
+const cart = useTemplateRef<InstanceType<typeof OrderCart>>("cart");
+const cartQuantities = ref(new Map<string, number>());
+const orderPlaced = ref(false);
 
-function placeOrder(productId: string, quantity: number) {
+function addToCart(productId: string, quantity: number) {
   const product = products.value.find(({ id }) => id === productId);
-  if (!product || !Number.isInteger(quantity) || quantity < 1 || quantity > product.availableQuantity) {
+  const newQuantity = (cartQuantities.value.get(productId) ?? 0) + quantity;
+  if (!product || !Number.isInteger(quantity) || quantity < 1 || newQuantity > product.availableQuantity) {
     return;
   }
 
-  product.availableQuantity -= quantity;
-  placedQuantities.value.set(productId, quantity);
+  cartQuantities.value.set(productId, newQuantity);
+  orderPlaced.value = false;
+  cart.value?.open();
+}
+
+function placeOrder() {
+  if (!cartQuantities.value.size) return;
+
+  for (const product of products.value) {
+    product.availableQuantity -= cartQuantities.value.get(product.id) ?? 0;
+  }
+  cartQuantities.value.clear();
+  orderPlaced.value = true;
 }
 
 const localizedProducts = computed(() =>
@@ -37,14 +54,27 @@ const localizedProducts = computed(() =>
   }),
 );
 
+const cartItems = computed(() =>
+  localizedProducts.value.flatMap((product) => {
+    const quantity = cartQuantities.value.get(product.id);
+    return quantity ? [{ product, quantity }] : [];
+  }),
+);
+const cartCount = computed(() => cartItems.value.reduce((sum, item) => sum + item.quantity, 0));
+
 const filteredProducts = computed(() => {
   const query = searchQuery.value.trim().toLowerCase();
-  return localizedProducts.value.filter(
-    (product) =>
-      (selectedCategory.value === "all" ||
-        product.category === selectedCategory.value) &&
-      product.name.toLowerCase().includes(query),
-  );
+  return localizedProducts.value
+    .filter(
+      (product) =>
+        (selectedCategory.value === "all" ||
+          product.category === selectedCategory.value) &&
+        product.name.toLowerCase().includes(query),
+    )
+    .map((product) => ({
+      ...product,
+      availableQuantity: product.availableQuantity - (cartQuantities.value.get(product.id) ?? 0),
+    }));
 });
 
 onMounted(async () => {
@@ -70,6 +100,14 @@ onMounted(async () => {
         v-model:query="searchQuery"
         class="menu__filters"
       />
+      <MenuTriggerButton
+        class="menu__cart"
+        :label="`${translate('product_order.view_cart')} (${cartCount})`"
+        aria-haspopup="dialog"
+        @click="cart?.open()"
+      >
+        <template #icon><ShoppingCart :size="18" aria-hidden="true" /></template>
+      </MenuTriggerButton>
     </header>
 
     <p v-if="loading" class="menu__status" role="status">Loading the menu…</p>
@@ -85,9 +123,9 @@ onMounted(async () => {
     <ProductGrid
       v-else
       :products="filteredProducts"
-      :placed-quantities="placedQuantities"
-      @place-order="placeOrder"
+      @place-order="addToCart"
     />
+    <OrderCart ref="cart" :items="cartItems" :order-placed="orderPlaced" @place-order="placeOrder" />
   </main>
 </template>
 
@@ -112,6 +150,10 @@ onMounted(async () => {
 
 .menu__filters {
   margin-top: v.$spacing-lg;
+}
+
+.menu__cart {
+  margin-top: v.$spacing-md;
 }
 
 .menu__status {

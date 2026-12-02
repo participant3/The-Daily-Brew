@@ -59,6 +59,11 @@
     "decrease": "Reducir cantidad",
     "increase": "Aumentar cantidad",
     "place_order": "Realizar pedido",
+    "cart": "Tu carrito",
+    "view_cart": "Ver carrito",
+    "close_cart": "Cerrar carrito",
+    "empty_cart": "Tu carrito está vacío.",
+    "total": "Total",
     "confirmation": "Pedido de demostración realizado"
   },
 
