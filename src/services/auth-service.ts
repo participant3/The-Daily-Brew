@@ -54,7 +54,6 @@ export async function refreshSession(refreshToken: string) {
 
 export async function signUp(
   firstName: string,
-  lastName: string,
   username: string,
   password: string,
 ) {
@@ -65,7 +64,6 @@ export async function signUp(
     },
     body: JSON.stringify({
       firstName,
-      lastName,
       username,
       password,
     }),

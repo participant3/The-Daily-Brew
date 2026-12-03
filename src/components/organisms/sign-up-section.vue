@@ -7,13 +7,12 @@ import SubmitButton from "../atoms/submit-button.vue";
 
 const emit = defineEmits<{ signIn: [] }>();
 const firstName = ref("");
-const lastName = ref("");
 const username = ref("");
 const password = ref("");
 const registered = ref(false);
 
 const { submit, submitting, errorMessage } = useAuthSubmit(async () => {
-  await signUp(firstName.value, lastName.value, username.value, password.value);
+  await signUp(firstName.value, username.value, password.value);
   password.value = "";
   registered.value = true;
 }, "Sign Up failed. Please try again.");
@@ -21,18 +20,10 @@ const { submit, submitting, errorMessage } = useAuthSubmit(async () => {
 
 <template>
   <form v-if="!registered" @submit.prevent="submit">
-    <p>Use sample details for this DummyJSON registration demo.</p>
     <input
       v-model.trim="firstName"
       aria-label="First name"
       placeholder="First name"
-      required
-    />
-
-    <input
-      v-model.trim="lastName"
-      aria-label="Last name"
-      placeholder="Last name"
       required
     />
 
@@ -53,9 +44,7 @@ const { submit, submitting, errorMessage } = useAuthSubmit(async () => {
 
     <SubmitButton
       class="auth-dialog__submit"
-      :disabled="
-        submitting || !firstName || !lastName || !username || !password
-      "
+      :disabled="submitting || !firstName || !username || !password"
     >
       {{ submitting ? "Submitting…" : "Sign up" }}
     </SubmitButton>
