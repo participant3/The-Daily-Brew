@@ -14,7 +14,6 @@ const trigger = useTemplateRef<HTMLButtonElement>("trigger");
 
 function toggle() {
   isOpen.value = !isOpen.value;
-  if (isOpen.value) trigger.value?.focus();
 }
 
 function close() {
@@ -24,11 +23,12 @@ function close() {
 
 function onEscape(event: KeyboardEvent) {
   if (!isOpen.value) return;
-  event.preventDefault();
-  event.stopPropagation();
+  event.stopPropagation(); // pressing escape will close the hamburger menu and dropdown
   close();
 }
 
+// the event that is receiving focus is retrieved
+// if that is out of the dropdown, we can close it
 function onFocusOut(event: FocusEvent) {
   if (!dropdown.value?.contains(event.relatedTarget as Node | null)) {
     isOpen.value = false;
@@ -41,6 +41,7 @@ function onOutsidePress(event: PointerEvent) {
   }
 }
 
+//dropdown component has mounted, this listens to mouse events
 onMounted(() => document.addEventListener("pointerdown", onOutsidePress));
 onUnmounted(() => document.removeEventListener("pointerdown", onOutsidePress));
 </script>
@@ -63,8 +64,9 @@ onUnmounted(() => document.removeEventListener("pointerdown", onOutsidePress));
       :disabled="disabled"
       @click="toggle"
     >
-      <slot name="trigger" />
+      <slot name="trigger" /> // this acts as a placeholder for any img
     </button>
+
     <div
       v-if="isOpen"
       class="dropdown-menu__options"

@@ -14,7 +14,6 @@ const links = [
 const isOpen = ref(false);
 const menuToggle = useTemplateRef<HTMLButtonElement>("menuToggle");
 
-// CAN I GET CITATION
 function closeOnEscape(event: KeyboardEvent) {
   if (!isOpen.value || !menuToggle.value?.getClientRects().length) return;
   isOpen.value = false;
