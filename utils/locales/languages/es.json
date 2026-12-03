@@ -1,4 +1,15 @@
 {
+  "auth": {
+    "first_name": "Nombre",
+    "username": "Nombre de usuario",
+    "password": "Contraseña",
+    "signing_in": "Iniciando sesión…",
+    "signing_up": "Registrando…",
+    "incorrect_details": "Datos incorrectos",
+    "sign_up_failed": "No se pudo completar el registro. Inténtalo de nuevo.",
+    "go_to_sign_in": "Ir a iniciar sesión",
+    "close_dialog": "Cerrar el panel de cuenta"
+  },
   "navbar": {
     "home": "INICIO",
     "menu": "MENÚ",

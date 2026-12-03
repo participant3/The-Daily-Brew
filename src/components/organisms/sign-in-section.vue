@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { translate } from "../../../utils/i18n";
 import { ref } from "vue";
 import { store } from "../../../stores/auth-store";
 import { useAuthSubmit } from "../../composables/use-auth-submit";
@@ -15,13 +16,13 @@ const { submit, submitting, errorMessage } = useAuthSubmit(async () => {
   });
 
   emit("signedIn");
-}, "Invalid username or password, or login unavailable.");
+}, "auth.incorrect_details");
 </script>
 
 <template>
   <form @submit.prevent="submit">
     <div class="auth-dialog__field">
-      <label for="sign-in-username">Username</label>
+      <label for="sign-in-username">{{ translate("auth.username") }}</label>
       <input
         id="sign-in-username"
         v-model.trim="username"
@@ -31,7 +32,7 @@ const { submit, submitting, errorMessage } = useAuthSubmit(async () => {
     </div>
 
     <div class="auth-dialog__field">
-      <label for="sign-in-password">Password</label>
+      <label for="sign-in-password">{{ translate("auth.password") }}</label>
       <input
         id="sign-in-password"
         v-model="password"
@@ -42,9 +43,9 @@ const { submit, submitting, errorMessage } = useAuthSubmit(async () => {
     </div>
 
     <SubmitButton class="auth-dialog__submit" :disabled="submitting">
-      {{ submitting ? "Signing in…" : "Sign in" }}
+      {{ translate(submitting ? "auth.signing_in" : "navbar.sign_in") }}
     </SubmitButton>
 
-    <p v-if="errorMessage" role="alert">{{ errorMessage }}</p>
+    <p v-if="errorMessage" role="alert">{{ translate(errorMessage) }}</p>
   </form>
 </template>

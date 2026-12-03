@@ -16,6 +16,8 @@ export function useAuthSubmit(
       await action();
     } catch {
       errorMessage.value = failureMessage;
+    } finally {
+      submitting.value = false;
     }
   }
 

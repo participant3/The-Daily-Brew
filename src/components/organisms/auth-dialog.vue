@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { translate } from "../../../utils/i18n";
 import { store } from "../../../stores/auth-store";
 import ModalDialog from "../molecules/modal-dialog.vue";
 import SignInSection from "./sign-in-section.vue";
@@ -13,8 +14,8 @@ function close() {
   <div class="auth-dialog">
     <ModalDialog
       :is-open="store.state.authMode !== null"
-      :title="store.state.authMode === 'sign-up' ? 'Sign-up' : 'Sign-in'"
-      close-label="Close account dialog"
+      :title="translate(store.state.authMode === 'sign-up' ? 'navbar.sign_up' : 'navbar.sign_in')"
+      :close-label="translate('auth.close_dialog')"
       @closed="close"
     >
       <SignInSection

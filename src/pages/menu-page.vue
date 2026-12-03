@@ -92,14 +92,21 @@ const filteredProducts = computed(() => {
     }));
 });
 
-onMounted(async () => {
+async function loadProducts() {
+  loading.value = true;
+  errorMessage.value = "";
+
   try {
     products.value = await getProducts();
   } catch (error) {
     errorMessage.value = "Unable to load products.";
     console.error(error);
+  } finally {
+    loading.value = false;
   }
-});
+}
+
+onMounted(loadProducts);
 </script>
 
 <template>
@@ -118,9 +125,10 @@ onMounted(async () => {
     </header>
 
     <p v-if="loading" class="menu__status" role="status">Loading the menu…</p>
-    <p v-else-if="errorMessage" class="menu__status" role="alert">
-      {{ errorMessage }}
-    </p>
+    <div v-else-if="errorMessage" class="menu__status">
+      <p role="alert">{{ errorMessage }}</p>
+      <button type="button" @click="loadProducts">Try again</button>
+    </div>
     <p v-else-if="!products.length" class="menu__status" role="status">
       No products are currently available.
     </p>

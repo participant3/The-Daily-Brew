@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref } from "vue";
+import { translate } from "../../../utils/i18n";
 import { useAuthSubmit } from "../../composables/use-auth-submit";
 import { signUp } from "../../services/auth-service";
 import SubmitButton from "../atoms/submit-button.vue";
@@ -14,13 +15,13 @@ const { submit, submitting, errorMessage } = useAuthSubmit(async () => {
   await signUp(firstName.value, username.value, password.value);
   password.value = "";
   registered.value = true;
-}, "Sign Up failed. Please try again.");
+}, "auth.sign_up_failed");
 </script>
 
 <template>
   <form v-if="!registered" @submit.prevent="submit">
     <div class="auth-dialog__field">
-      <label for="sign-up-first-name">First name</label>
+      <label for="sign-up-first-name">{{ translate("auth.first_name") }}</label>
       <input
         id="sign-up-first-name"
         v-model.trim="firstName"
@@ -30,7 +31,7 @@ const { submit, submitting, errorMessage } = useAuthSubmit(async () => {
     </div>
 
     <div class="auth-dialog__field">
-      <label for="sign-up-username">Username</label>
+      <label for="sign-up-username">{{ translate("auth.username") }}</label>
       <input
         id="sign-up-username"
         v-model.trim="username"
@@ -40,7 +41,7 @@ const { submit, submitting, errorMessage } = useAuthSubmit(async () => {
     </div>
 
     <div class="auth-dialog__field">
-      <label for="sign-up-password">Password</label>
+      <label for="sign-up-password">{{ translate("auth.password") }}</label>
       <input
         id="sign-up-password"
         v-model="password"
@@ -54,13 +55,13 @@ const { submit, submitting, errorMessage } = useAuthSubmit(async () => {
       class="auth-dialog__submit"
       :disabled="submitting || !firstName || !username || !password"
     >
-      {{ submitting ? "Submitting…" : "Sign up" }}
+      {{ translate(submitting ? "auth.signing_up" : "navbar.sign_up") }}
     </SubmitButton>
-    <p v-if="errorMessage" role="alert">{{ errorMessage }}</p>
+    <p v-if="errorMessage" role="alert">{{ translate(errorMessage) }}</p>
   </form>
   <div v-else>
     <button type="button" class="go-to-sign-in" @click="emit('signIn')">
-      Go to Sign In
+      {{ translate("auth.go_to_sign_in") }}
     </button>
   </div>
 </template>

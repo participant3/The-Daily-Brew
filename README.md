@@ -11,69 +11,56 @@ The project focuses on front-end development, reusable components, API integrati
 - **Vite** — Development server and build tool.
 - **SCSS** — Reusable and maintainable styling.
 - **Vue Router** — Navigation between pages.
+- **Vuex** — Authentication state and session restoration.
 - **Reqres** — API integration for product data.
 - **DummyJSON** — Authentication API.
 - **i18next** — Internationalisation and language translation.
 
 ## Features
 
-- Coffee shop landing page.
-- Dynamic menu with products fetched from an API.
-- Product search and category filtering.
-- Product details modal.
-- Customer review carousel.
-- Customer feedback form.
+- Coffee shop landing page, customer review carousel and store information page.
+- Menu with products fetched from Reqres, text search and category filters.
+- Cart with quantity selection, item removal, a running total and order confirmation. Orders update the available quantities in the current menu session.
+- Customer feedback form with a confirmation message.
 - Responsive navigation and hamburger menu.
-- Multilingual support.
-- User authentication.
+- English and Spanish translations.
+- Demo sign-in and sign-up flows via DummyJSON.
 
 ## Getting Started
+
+Use Node.js 20.19+ on the 20.x line or Node.js 22.12+.
 
 ### 1. Clone the repository
 
 ```bash
-git clone <repository-url>
-```
-
-Navigate to the project directory:
-
-```bash
-cd coffee-shop
+git clone https://github.com/participant3/The-Daily-Brew.git
+cd The-Daily-Brew
 ```
 
 ### 2. Install dependencies
 
 ```bash
-npm install
+npm ci
 ```
 
 ### 3. Configure environment variables
 
 The application uses Reqres to fetch product data.
 
-Create a `.env` file in the root directory by copying the provided `.env.example` file:
+Copy `.env.example` to `.env.local` in the repository root.
 
 ```bash
-cp .env.example .env
+cp .env.example .env.local
 ```
 
-Open the `.env` file and provide the required API URL and API key:
+Set the collection records URL and API key in `.env.local`.
 
 ```env
 VITE_REQRES_API_URL=your_api_url
 VITE_REQRES_API_KEY=your_api_key
 ```
 
-The API URL and API key can be obtained from the [Reqres dashboard](https://reqres.in/).
-
-Ensure that your credentials provide access to the required product collection.
-
-**Note:**
-
-- The Menu page will not load products without valid API configuration.
-- Do not commit the `.env` file to the repository.
-- Only use API keys that are safe for frontend usage.
-- Restart the development server after modifying environment variables.
+Use a key with read access to the product collection in the `prod` environment. Vite exposes `VITE_` variables in the browser bundle, so use a key intended for browser use. Restart the dev server after editing the file. [Reqres dashboard](https://reqres.in/)
 
 ### 4. Start the development server
 
@@ -91,18 +78,21 @@ To create a production build:
 npm run build
 ```
 
+The build runs a TypeScript check and writes the production files to `dist/`. Run `npm run preview` to preview that build locally.
+
 ## Project Architecture
 
 The project follows the Atomic Design methodology to organise components into reusable and maintainable structures.
 
 ```text
-coffee-shop/
+The-Daily-Brew/
 ├── src/
 │   ├── assets/
 │   ├── components/
 │   │   ├── atoms/
 │   │   │   └── explore-button.vue
 │   │   ├── molecules/
+│   │   │   ├── modal-dialog.vue
 │   │   │   └── product-card.vue
 │   │   └── organisms/
 │   │       ├── intro-section.vue
@@ -110,10 +100,14 @@ coffee-shop/
 │   │       └── product-grid.vue
 │   ├── pages/
 │   │   ├── home-page.vue
-│   │   └── menu-page.vue
+│   │   ├── menu-page.vue
+│   │   └── our-store.vue
+│   ├── composables/
+│   │   └── use-auth-submit.ts
 │   ├── router/
 │   │   └── index.ts
 │   ├── services/
+│   │   ├── auth-service.ts
 │   │   └── product-service.ts
 │   ├── styles/
 │   │   ├── _mixins.scss
@@ -121,6 +115,11 @@ coffee-shop/
 │   │   └── main.scss
 │   ├── App.vue
 │   └── main.ts
+├── stores/
+│   └── auth-store.ts
+├── utils/
+│   ├── i18n.ts
+│   └── locales/languages/
 ├── .env.example
 ├── .gitignore
 ├── package.json
@@ -137,6 +136,8 @@ coffee-shop/
 - **Pages** — Complete views displayed through Vue Router.
 - **Services** — Functions responsible for communicating with external APIs.
 
+`ModalDialog` provides the shared slide-in panel for authentication, feedback and the cart. Each parent controls whether it is open and provides the content through a slot.
+
 ## SCSS Styling
 
 SCSS is used to maintain consistent and reusable styling throughout the application.
@@ -152,20 +153,6 @@ Component-specific styles are maintained using scoped SCSS.
 ## API Integration
 
 The application uses external APIs for product data and authentication.
-
-- [Reqres](https://reqres.in/) — Product data retrieval.
-- [DummyJSON](https://dummyjson.com/) — User authentication.
-
-## Troubleshooting
-
-### Menu page displays "Unable to load products"
-
-Ensure that:
-
-- The `.env` file exists in the root directory.
-- The API URL and API key are correctly configured.
-- The API credentials have access to the product collection.
-- The development server has been restarted after updating the `.env` file.
 
 ## Learning Objectives
 

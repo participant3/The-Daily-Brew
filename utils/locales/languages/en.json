@@ -1,4 +1,15 @@
 {
+  "auth": {
+    "first_name": "First name",
+    "username": "Username",
+    "password": "Password",
+    "signing_in": "Signing in…",
+    "signing_up": "Signing up…",
+    "incorrect_details": "Incorrect details",
+    "sign_up_failed": "Sign-up failed. Please try again.",
+    "go_to_sign_in": "Go to Sign In",
+    "close_dialog": "Close account dialog"
+  },
   "navbar": {
     "home": "HOME",
     "menu": "MENU",

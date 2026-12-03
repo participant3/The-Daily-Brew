@@ -29,6 +29,7 @@ export async function getProducts(): Promise<Product[]> {
   }
 
   const response = await fetch(API_URL, {
+    signal: AbortSignal.timeout(10_000),
     headers: {
       "x-api-key": API_KEY,
       "X-Reqres-Env": "prod",
