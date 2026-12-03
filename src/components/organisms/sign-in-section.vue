@@ -1,16 +1,20 @@
 <script setup lang="ts">
 import { ref } from "vue";
-import { useAuthStore } from "../../../stores/auth-store";
+import { store } from "../../../stores/auth-store";
 import { useAuthSubmit } from "../../composables/use-auth-submit";
 import SubmitButton from "../atoms/submit-button.vue";
 
-const auth = useAuthStore();
 const emit = defineEmits<{ signedIn: [] }>();
 const username = ref("");
 const password = ref("");
 
 const { submit, submitting, errorMessage } = useAuthSubmit(async () => {
-  if (await auth.signIn(username.value, password.value)) emit("signedIn");
+  await store.dispatch("signIn", {
+    username: username.value,
+    password: password.value,
+  });
+
+  emit("signedIn");
 }, "Invalid username or password, or login unavailable.");
 </script>
 
@@ -36,6 +40,7 @@ const { submit, submitting, errorMessage } = useAuthSubmit(async () => {
     <SubmitButton class="auth-dialog__submit" :disabled="submitting">
       {{ submitting ? "Signing in…" : "Sign in" }}
     </SubmitButton>
+
     <p v-if="errorMessage" role="alert">{{ errorMessage }}</p>
   </form>
 </template>

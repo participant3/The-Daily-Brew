@@ -1,5 +1,5 @@
 import { createApp } from "vue";
-import { createPinia } from "pinia";
+import { store } from "../stores/auth-store";
 import i18next from "i18next";
 
 import en from "../utils/locales/languages/en.json";
@@ -20,7 +20,9 @@ async function startApp() {
     },
   });
 
-  createApp(App).use(createPinia()).use(router).mount("#app");
+  await store.dispatch("restoreSession");
+
+  createApp(App).use(store).use(router).mount("#app");
 }
 
 void startApp();

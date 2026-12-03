@@ -10,8 +10,10 @@ import ModalDialog from "../molecules/modal-dialog.vue";
 const props = defineProps<{
   items: { product: Product; quantity: number }[];
 }>();
+
 const emit = defineEmits<{ placeOrder: []; removeItem: [productId: string] }>();
 const panel = useTemplateRef<InstanceType<typeof ModalDialog>>("panel");
+
 const lines = computed(() =>
   props.items.map((item) => {
     const unitPrice = Math.round(item.product.price * 100);

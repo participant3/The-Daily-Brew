@@ -1,84 +1,90 @@
-import { defineStore } from "pinia";
-import { computed, ref } from "vue";
+import { createStore } from "vuex";
+import type { User } from "../src/types/auth-user";
 import {
+  login,
   getCurrentUser,
   refreshSession,
-  signIn as apiSignIn,
 } from "../src/services/auth-service";
-import type { AuthProfile } from "../src/types/auth-user";
 
-const legacyTokenKey = "daily-brew.demo-access-token";
+type AuthMode = "sign-in" | "sign-up" | null;
 
-function saveTokens(accessToken: string, refreshToken: string) {
-  try {
-    localStorage.setItem("accessToken", accessToken);
-    if (refreshToken) localStorage.setItem("refreshToken", refreshToken);
-    else localStorage.removeItem("refreshToken");
-    localStorage.removeItem(legacyTokenKey);
-  } catch {
-    // The session remains usable in memory when browser storage is unavailable.
-  }
-}
+export const store = createStore({
+  state: {
+    user: null as User | null,
+    authMode: null as AuthMode,
+    accessToken: localStorage.getItem("accessToken") || "",
+    refreshToken: localStorage.getItem("refreshToken") || "",
+  },
 
-export const useAuthStore = defineStore("auth", () => {
-  const user = ref<AuthProfile | null>(null);
-  const authMode = ref<"sign-in" | "sign-up" | null>(null);
-  const isLoggedIn = computed(() => user.value !== null);
-  let sessionVersion = 0;
+  getters: {
+    isAuthenticated(state) {
+      return state.user !== null;
+    },
+  },
 
-  async function signIn(username: string, password: string) {
-    const version = ++sessionVersion;
-    const { accessToken, refreshToken, ...profile } = await apiSignIn(
-      username,
-      password,
-    );
-    if (version !== sessionVersion) return false;
+  mutations: {
+    setAuthMode(state, mode: AuthMode) {
+      state.authMode = mode;
+    },
 
-    user.value = profile;
-    saveTokens(accessToken, refreshToken);
-    return true;
-  }
+    setUser(state, user: User) {
+      state.user = user;
+    },
 
-  function signOut() {
-    sessionVersion++;
-    user.value = null;
-    try {
+    // saving the authentication tokens
+    setTokens(state, tokens) {
+      state.accessToken = tokens.accessToken;
+      state.refreshToken = tokens.refreshToken;
+
+      localStorage.setItem("accessToken", tokens.accessToken);
+      localStorage.setItem("refreshToken", tokens.refreshToken);
+    },
+
+    clearAuth(state) {
+      state.user = null;
+      state.accessToken = "";
+      state.refreshToken = "";
+
       localStorage.removeItem("accessToken");
       localStorage.removeItem("refreshToken");
-      localStorage.removeItem(legacyTokenKey);
-    } catch {}
-  }
+    },
+  },
 
-  async function restoreSession() {
-    const version = sessionVersion;
-    try {
-      let accessToken =
-        localStorage.getItem("accessToken") ??
-        localStorage.getItem(legacyTokenKey);
-      let refreshToken = localStorage.getItem("refreshToken") ?? "";
-      if (!accessToken && !refreshToken) return;
+  actions: {
+    async signIn({ commit }, { username, password }) {
+      const data = await login(username, password);
+      const user = await getCurrentUser(data.accessToken);
 
-      let profile = accessToken ? await getCurrentUser(accessToken) : null;
-      if (version !== sessionVersion) return;
+      commit("setTokens", data);
+      commit("setUser", user);
+    },
 
-      if (!profile && refreshToken) {
-        const tokens = await refreshSession(refreshToken);
-        if (version !== sessionVersion) return;
-        if (tokens) {
-          ({ accessToken, refreshToken } = tokens);
-          profile = await getCurrentUser(accessToken);
+    async refreshAuth({ state, commit }) {
+      const data = await refreshSession(state.refreshToken);
+
+      commit("setTokens", data);
+    },
+
+    async restoreSession({ state, commit, dispatch }) {
+      if (!state.accessToken && !state.refreshToken) return;
+
+      try {
+        const user = await getCurrentUser(state.accessToken);
+        commit("setUser", user);
+      } catch {
+        try {
+          await dispatch("refreshAuth");
+
+          const user = await getCurrentUser(state.accessToken);
+          commit("setUser", user);
+        } catch {
+          commit("clearAuth");
         }
       }
+    },
 
-      if (version !== sessionVersion) return;
-      if (!profile || !accessToken) {
-        signOut();
-        return;
-      }
-      user.value = profile;
-      saveTokens(accessToken, refreshToken);
-    } catch {}
-  }
-
-  return { user, authMode, isLoggedIn, signIn, signOut, restoreSession };
+    signOut({ commit }) {
+      commit("clearAuth");
+    },
+  },
 });

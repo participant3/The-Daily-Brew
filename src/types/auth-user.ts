@@ -1,10 +1,6 @@
-export interface AuthUser {
-  accessToken: string;
-  refreshToken: string;
+export interface User {
+  id: number;
   username: string;
   firstName: string;
-  lastName: string;
   image: string;
 }
-
-export type AuthProfile = Omit<AuthUser, "accessToken" | "refreshToken">;
