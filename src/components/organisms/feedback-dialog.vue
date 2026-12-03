@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref } from "vue";
-import { useSuccessToast } from "../../composables/use-success-toast";
+import { toast } from "vue3-toastify";
+import "vue3-toastify/dist/index.css";
 import { translate } from "../../../utils/i18n";
 
 import ModalDialog from "../molecules/modal-dialog.vue";
@@ -8,7 +9,6 @@ import FeedbackSection from "./feedback-section.vue";
 import baristaImage from "../../assets/barista/barista.png";
 
 const isOpen = ref(false);
-const showSuccess = useSuccessToast();
 
 function open() {
   isOpen.value = true;
@@ -18,7 +18,11 @@ defineExpose({ open });
 
 function confirmFeedback() {
   isOpen.value = false;
-  void showSuccess(translate("feedback_form.confirmation"), 3000);
+  toast.success(translate("feedback_form.confirmation"), {
+    position: toast.POSITION.TOP_RIGHT,
+    autoClose: 3000,
+    hideProgressBar: true,
+  });
 }
 
 </script>

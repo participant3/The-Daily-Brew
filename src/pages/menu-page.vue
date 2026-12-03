@@ -1,12 +1,13 @@
 <script setup lang="ts">
 import { computed, ref, onMounted } from "vue";
+import { toast } from "vue3-toastify";
+import "vue3-toastify/dist/index.css";
 import { translate } from "../../utils/i18n";
 import Snowfall from "../components/atoms/snowfall.vue";
 import MenuFilters from "../components/organisms/menu-filters.vue";
 import OrderCart from "../components/organisms/order-cart.vue";
 import ProductGrid from "../components/organisms/product-grid.vue";
 import { getProducts } from "../services/product-service";
-import { useSuccessToast } from "../composables/use-success-toast";
 import type { Product, ProductCategory } from "../types/product";
 
 const products = ref<Product[]>([]);
@@ -16,7 +17,6 @@ const searchQuery = ref("");
 const selectedCategory = ref<ProductCategory | "all">("all");
 const isCartOpen = ref(false);
 const cartQuantities = ref(new Map<string, number>());
-const showSuccess = useSuccessToast();
 
 function addToCart(productId: string, quantity: number) {
   const product = products.value.find(({ id }) => id === productId);
@@ -45,7 +45,11 @@ function placeOrder() {
   cartQuantities.value.clear();
   isCartOpen.value = false;
 
-  void showSuccess(translate("product_order.confirmation"), 4000);
+  toast.success(translate("product_order.confirmation"), {
+    position: toast.POSITION.TOP_RIGHT,
+    autoClose: 4000,
+    hideProgressBar: true,
+  });
 }
 
 const localizedProducts = computed(() =>
