@@ -1,84 +1,59 @@
-/// send the login credentials to the server
-export async function login(username: string, password: string): Promise<DemoSession> {
-  const response = await fetch("https://dummyjson.com/auth/login", {
+import type { AuthProfile, AuthUser } from "../types/auth-user";
+
+const apiUrl = "https://dummyjson.com";
+
+async function post(path: string, data: Record<string, string | number>) {
+  return fetch(`${apiUrl}${path}`, {
     method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      username,
-      password,
-      expiresInMins: 30,
-    }),
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data),
   });
+}
 
-  if (!response.ok) {
-    throw new Error("Login failed");
+async function readTokens(response: Response) {
+  const { accessToken, refreshToken } = await response.json();
+  if (
+    typeof accessToken !== "string" || !accessToken ||
+    typeof refreshToken !== "string" || !refreshToken
+  ) {
+    throw new Error("Authentication response is missing tokens");
   }
-
-  const { accessToken }: { accessToken?: string } = await response.json();
-  if (typeof accessToken !== "string" || !accessToken.trim()) {
-    throw new Error("Access token is missing");
-  }
-
-  // get the current user's profile
-  const profile = await getCurrentUser(accessToken);
-  if (!profile) throw new Error("Unable to verify the user");
-
-  return { accessToken, ...profile };
+  return { accessToken, refreshToken };
 }
 
-/// can include more user attributes here if incase i want to create the profile page
-export interface DemoProfile {
-  username: string;
-  firstName: string;
-  image: string;
+export async function signIn(username: string, password: string): Promise<AuthUser> {
+  const response = await post("/auth/login", { username, password, expiresInMins: 30 });
+  if (!response.ok) throw new Error("Login failed");
+
+  const tokens = await readTokens(response);
+  const profile = await getCurrentUser(tokens.accessToken);
+  if (!profile) throw new Error("Unable to verify the signed-in user");
+
+  return { ...profile, ...tokens };
 }
 
-export interface DemoSession extends DemoProfile {
-  accessToken: string;
+export async function signUp(firstName: string, lastName: string, username: string, password: string) {
+  const response = await post("/users/add", { firstName, lastName, username, password });
+  if (!response.ok) throw new Error("Registration failed");
 }
 
-export async function getCurrentUser(accessToken: string): Promise<DemoProfile | null> {
-  const profileResponse = await fetch("https://dummyjson.com/auth/me", {
+export async function getCurrentUser(accessToken: string): Promise<AuthProfile | null> {
+  const response = await fetch(`${apiUrl}/auth/me`, {
     headers: { Authorization: `Bearer ${accessToken}` },
   });
+  if (response.status === 401 || response.status === 403) return null;
+  if (!response.ok) throw new Error("Unable to verify the signed-in user");
 
-  if (profileResponse.status === 401 || profileResponse.status === 403)
-    return null;
-
-  if (!profileResponse.ok) {
-    throw new Error("Unable to verify the signed-in user");
-  }
-
-  const profile: Partial<DemoProfile> = await profileResponse.json();
-
-  if (!profile.username) {
+  const { username, firstName, lastName, image }: Partial<AuthProfile> = await response.json();
+  if (typeof username !== "string" || !username) {
     throw new Error("Current user response did not include a username");
   }
-
-  return {
-    username: profile.username,
-    firstName: profile.firstName ?? "",
-    image: typeof profile.image === "string" ? profile.image.trim() : "",
-  };
+  return { username, firstName: firstName ?? "", lastName: lastName ?? "", image: image ?? "" };
 }
 
-/// data to be displayed in the drop down
-
-export interface DemoUser {
-  username: string;
-  firstName: string;
-  lastName: string;
-  password: string;
-}
-
-export async function getDemoUsers(): Promise<DemoUser[]> {
-  const response = await fetch(
-    "https://dummyjson.com/users?limit=0&select=username,firstName,lastName,password",
-  );
-  if (!response.ok) throw new Error("Unable to load demo users");
-
-  const { users }: { users: DemoUser[] } = await response.json();
-  return users;
+export async function refreshSession(refreshToken: string) {
+  const response = await post("/auth/refresh", { refreshToken, expiresInMins: 30 });
+  if ([400, 401, 403].includes(response.status)) return null;
+  if (!response.ok) throw new Error("Unable to refresh the session");
+  return readTokens(response);
 }

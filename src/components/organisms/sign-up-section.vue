@@ -1,72 +1,67 @@
-
 <script setup lang="ts">
-import { ChevronDown } from "lucide-vue-next";
-import { computed, onMounted, ref } from "vue";
-import { useDemoLogin } from "../../composables/use-demo-login";
-import { getDemoUsers, type DemoSession, type DemoUser } from "../../services/auth-service";
-import SelectableRowButton from "../atoms/selectable-row-button.vue";
+import { ref } from "vue";
+import { useAuthSubmit } from "../../composables/use-auth-submit";
+import { signUp } from "../../services/auth-service";
+import SignInUp from "../atoms/sign-in-up.vue";
 import SubmitButton from "../atoms/submit-button.vue";
-import DropdownMenu from "../molecules/dropdown-menu.vue";
 
-const emit = defineEmits<{ signedIn: [session: DemoSession] }>();
-const users = ref<DemoUser[]>([]);
+const emit = defineEmits<{ signIn: [] }>();
+const firstName = ref("");
+const lastName = ref("");
 const username = ref("");
-const loading = ref(true);
-const loadFailed = ref(false);
-const { submit, submitting, errorMessage } = useDemoLogin(
-  (session) => emit("signedIn", session),
-  "Couldn’t sign in as this demo user. Please try again.",
-);
-const selectedUser = computed(() => users.value.find((user) => user.username === username.value));
-const triggerLabel = computed(() =>
-  selectedUser.value ? userLabel(selectedUser.value) : "Select a demo user",
-);
+const password = ref("");
+const registered = ref(false);
 
-function userLabel(user: DemoUser) {
-  return `${user.firstName} ${user.lastName} (${user.username})`;
-}
-
-onMounted(async () => {
-  try {
-    users.value = await getDemoUsers();
-  } catch {
-    loadFailed.value = true;
-  } finally {
-    loading.value = false;
-  }
-});
-
-function signInAsDemoUser() {
-  if (selectedUser.value) {
-    const { username, password } = selectedUser.value;
-    void submit(username, password);
-  }
-}
+const { submit, submitting, errorMessage } = useAuthSubmit(async () => {
+  await signUp(firstName.value, lastName.value, username.value, password.value);
+  password.value = "";
+  registered.value = true;
+}, "Sign Up failed. Please try again.");
 </script>
 
 <template>
-  <p v-if="loading" role="status">Loading demo users…</p>
-  <p v-else-if="loadFailed" role="alert">Couldn’t load demo users. Reopen the popup to try again.</p>
-  <p v-else-if="!users.length" role="status">No demo users are available.</p>
-  <form v-else @submit.prevent="signInAsDemoUser">
-    <DropdownMenu :label="triggerLabel" :disabled="submitting" full-width>
-      <template #trigger>
-        <span>{{ triggerLabel }}</span>
-        <ChevronDown :size="16" aria-hidden="true" />
-      </template>
-      <template #default="{ close }">
-        <SelectableRowButton
-          v-for="user in users"
-          :key="user.username"
-          :label="userLabel(user)"
-          :selected="username === user.username"
-          @click="username = user.username; close()"
-        />
-      </template>
-    </DropdownMenu>
-    <SubmitButton class="auth-dialog__submit" :disabled="submitting || !username">
-      {{ submitting ? "Signing in…" : "Sign in as demo user" }}
+  <form v-if="!registered" @submit.prevent="submit">
+    <p>Use sample details for this DummyJSON registration demo.</p>
+    <input
+      v-model.trim="firstName"
+      aria-label="First name"
+      placeholder="First name"
+      required
+    />
+
+    <input
+      v-model.trim="lastName"
+      aria-label="Last name"
+      placeholder="Last name"
+      required
+    />
+
+    <input
+      v-model.trim="username"
+      aria-label="Username"
+      placeholder="Username"
+      required
+    />
+
+    <input
+      v-model="password"
+      type="password"
+      aria-label="Demo password"
+      placeholder="Demo password"
+      required
+    />
+
+    <SubmitButton
+      class="auth-dialog__submit"
+      :disabled="
+        submitting || !firstName || !lastName || !username || !password
+      "
+    >
+      {{ submitting ? "Submitting…" : "Sign up" }}
     </SubmitButton>
     <p v-if="errorMessage" role="alert">{{ errorMessage }}</p>
   </form>
+  <div v-else>
+    <SignInUp label="Go to Sign In" active @click="emit('signIn')" />
+  </div>
 </template>

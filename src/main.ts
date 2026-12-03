@@ -1,4 +1,5 @@
 import { createApp } from "vue";
+import { createPinia } from "pinia";
 import i18next from "i18next";
 
 import en from "../utils/locales/languages/en.json";
@@ -19,7 +20,7 @@ async function startApp() {
     },
   });
 
-  createApp(App).use(router).mount("#app");
+  createApp(App).use(createPinia()).use(router).mount("#app");
 }
 
 void startApp();

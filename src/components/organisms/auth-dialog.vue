@@ -1,24 +1,21 @@
 <script setup lang="ts">
 import { useTemplateRef, watch } from "vue";
-import { authMode, startDemoSession } from "../../../stores/auth-store";
-import type { DemoSession } from "../../services/auth-service";
+import { useAuthStore } from "../../../stores/auth-store";
 import ModalDialog from "../molecules/modal-dialog.vue";
 import SignInSection from "./sign-in-section.vue";
 import SignUpSection from "./sign-up-section.vue";
 
 const authDialog = useTemplateRef<InstanceType<typeof ModalDialog>>("authDialog");
+const auth = useAuthStore();
 
 watch(
-  authMode,
+  () => auth.authMode,
   (mode) => {
     if (mode) authDialog.value?.open();
   },
   { flush: "post" },
 );
 
-function onSignedIn(session: DemoSession) {
-  if (authDialog.value?.close()) startDemoSession(session);
-}
 </script>
 
 <template>
@@ -27,13 +24,13 @@ function onSignedIn(session: DemoSession) {
     class="auth-dialog"
     heading-id="demo-auth-title"
     close-label="Close account dialog"
-    @closed="authMode = null"
+    @closed="auth.authMode = null"
   >
     <template #heading>
-      <h2 id="demo-auth-title">{{ authMode === "sign-up" ? "Demo sign-up" : "Demo sign-in" }}</h2>
+      <h2 id="demo-auth-title">{{ auth.authMode === "sign-up" ? "Demo sign-up" : "Demo sign-in" }}</h2>
     </template>
-    <SignInSection v-if="authMode === 'sign-in'" @signed-in="onSignedIn" />
-    <SignUpSection v-else-if="authMode === 'sign-up'" @signed-in="onSignedIn" />
+    <SignInSection v-if="auth.authMode === 'sign-in'" @signed-in="authDialog?.close()" />
+    <SignUpSection v-else-if="auth.authMode === 'sign-up'" @sign-in="auth.authMode = 'sign-in'" />
   </ModalDialog>
 </template>
 

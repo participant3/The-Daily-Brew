@@ -1,40 +1,41 @@
 <script setup lang="ts">
 import { ref } from "vue";
-import { useDemoLogin } from "../../composables/use-demo-login";
-import type { DemoSession } from "../../services/auth-service";
+import { useAuthStore } from "../../../stores/auth-store";
+import { useAuthSubmit } from "../../composables/use-auth-submit";
 import SubmitButton from "../atoms/submit-button.vue";
 
+const auth = useAuthStore();
+const emit = defineEmits<{ signedIn: [] }>();
 const username = ref("");
 const password = ref("");
-const emit = defineEmits<{ signedIn: [session: DemoSession] }>();
-const { submit, submitting, errorMessage } = useDemoLogin(
-  (session) => emit("signedIn", session),
-  "Invalid username or password, or login unavailable.",
-);
+
+const { submit, submitting, errorMessage } = useAuthSubmit(async () => {
+  if (await auth.signIn(username.value, password.value)) emit("signedIn");
+}, "Invalid username or password, or login unavailable.");
 </script>
 
 <template>
-  <form @submit.prevent="submit(username, password)">
-    <label for="username">Username</label>
-
+  <form @submit.prevent="submit">
+    <label for="sign-in-username">Username</label>
     <input
-      id="username"
+      id="sign-in-username"
       v-model.trim="username"
-      type="text"
-      autocomplete="off"
+      autocomplete="username"
       required
     />
 
-    <label for="password">Password</label>
-
-    <input id="password" v-model="password" type="password" required />
+    <label for="sign-in-password">Password</label>
+    <input
+      id="sign-in-password"
+      v-model="password"
+      type="password"
+      autocomplete="current-password"
+      required
+    />
 
     <SubmitButton class="auth-dialog__submit" :disabled="submitting">
       {{ submitting ? "Signing in…" : "Sign in" }}
     </SubmitButton>
-
-    <p v-if="errorMessage" role="alert">
-      {{ errorMessage }}
-    </p>
+    <p v-if="errorMessage" role="alert">{{ errorMessage }}</p>
   </form>
 </template>

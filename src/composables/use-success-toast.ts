@@ -12,7 +12,8 @@ export function useSuccessToast() {
     // Toastify clears on Vue's next tick. Wait before creating the new toast.
     await nextTick();
 
-    const navbarBottom = document.querySelector(".nav-bar")?.getBoundingClientRect().bottom ?? 0;
+    const navbarBottom =
+      document.querySelector(".nav-bar")?.getBoundingClientRect().bottom ?? 0;
     toast.success(message, {
       containerId: toastContainer,
       position: toast.POSITION.TOP_RIGHT,

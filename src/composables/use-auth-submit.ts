@@ -1,20 +1,19 @@
 import { ref } from "vue";
-import { login, type DemoSession } from "../services/auth-service";
 
-export function useDemoLogin(
-  onSignedIn: (session: DemoSession) => void,
+export function useAuthSubmit(
+  action: () => Promise<void>,
   failureMessage: string,
 ) {
   const submitting = ref(false);
   const errorMessage = ref("");
 
-  async function submit(username: string, password: string) {
+  async function submit() {
     if (submitting.value) return;
     submitting.value = true;
     errorMessage.value = "";
 
     try {
-      onSignedIn(await login(username, password));
+      await action();
     } catch {
       errorMessage.value = failureMessage;
     } finally {

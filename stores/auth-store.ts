@@ -1,46 +1,84 @@
+import { defineStore } from "pinia";
 import { computed, ref } from "vue";
-import { getCurrentUser, type DemoProfile, type DemoSession } from "../src/services/auth-service";
+import {
+  getCurrentUser,
+  refreshSession,
+  signIn as apiSignIn,
+} from "../src/services/auth-service";
+import type { AuthProfile } from "../src/types/auth-user";
 
-const sessionKey = "daily-brew.demo-access-token";
-const profile = ref<DemoProfile | null>(null);
+const legacyTokenKey = "daily-brew.demo-access-token";
 
-export const demoUser = computed(() => profile.value?.firstName || profile.value?.username || "");
-export const demoUserImage = computed(() => profile.value?.image || "");
-export const authMode = ref<"sign-in" | "sign-up" | null>(null);
-
-export function startDemoSession(session: DemoSession) {
-  const { username, firstName, image } = session;
-  profile.value = { username, firstName, image };
+function saveTokens(accessToken: string, refreshToken: string) {
   try {
-    localStorage.setItem(sessionKey, session.accessToken);
+    localStorage.setItem("accessToken", accessToken);
+    if (refreshToken) localStorage.setItem("refreshToken", refreshToken);
+    else localStorage.removeItem("refreshToken");
+    localStorage.removeItem(legacyTokenKey);
   } catch {
-    // The current visit can still continue when browser storage is unavailable.
+    // The session remains usable in memory when browser storage is unavailable.
   }
 }
 
-export function signOut() {
-  profile.value = null;
-  try {
-    localStorage.removeItem(sessionKey);
-  } catch {
-    // The in-memory session is already cleared.
+export const useAuthStore = defineStore("auth", () => {
+  const user = ref<AuthProfile | null>(null);
+  const authMode = ref<"sign-in" | "sign-up" | null>(null);
+  const isLoggedIn = computed(() => user.value !== null);
+  let sessionVersion = 0;
+
+  async function signIn(username: string, password: string) {
+    const version = ++sessionVersion;
+    const { accessToken, refreshToken, ...profile } = await apiSignIn(
+      username,
+      password,
+    );
+    if (version !== sessionVersion) return false;
+
+    user.value = profile;
+    saveTokens(accessToken, refreshToken);
+    return true;
   }
-}
 
-export async function restoreDemoSession() {
-  try {
-    const accessToken = localStorage.getItem(sessionKey);
-    if (!accessToken) return;
-
-    const currentUser = await getCurrentUser(accessToken);
-    if (localStorage.getItem(sessionKey) !== accessToken) return;
-
-    if (currentUser) {
-      profile.value = currentUser;
-    } else {
-      signOut();
-    }
-  } catch {
-    // Keep the token available for a later reload if verification is temporarily unavailable.
+  function signOut() {
+    sessionVersion++;
+    user.value = null;
+    try {
+      localStorage.removeItem("accessToken");
+      localStorage.removeItem("refreshToken");
+      localStorage.removeItem(legacyTokenKey);
+    } catch {}
   }
-}
+
+  async function restoreSession() {
+    const version = sessionVersion;
+    try {
+      let accessToken =
+        localStorage.getItem("accessToken") ??
+        localStorage.getItem(legacyTokenKey);
+      let refreshToken = localStorage.getItem("refreshToken") ?? "";
+      if (!accessToken && !refreshToken) return;
+
+      let profile = accessToken ? await getCurrentUser(accessToken) : null;
+      if (version !== sessionVersion) return;
+
+      if (!profile && refreshToken) {
+        const tokens = await refreshSession(refreshToken);
+        if (version !== sessionVersion) return;
+        if (tokens) {
+          ({ accessToken, refreshToken } = tokens);
+          profile = await getCurrentUser(accessToken);
+        }
+      }
+
+      if (version !== sessionVersion) return;
+      if (!profile || !accessToken) {
+        signOut();
+        return;
+      }
+      user.value = profile;
+      saveTokens(accessToken, refreshToken);
+    } catch {}
+  }
+
+  return { user, authMode, isLoggedIn, signIn, signOut, restoreSession };
+});
