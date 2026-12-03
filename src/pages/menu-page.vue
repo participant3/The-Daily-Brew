@@ -6,6 +6,7 @@ import MenuFilters from "../components/organisms/menu-filters.vue";
 import OrderCart from "../components/organisms/order-cart.vue";
 import ProductGrid from "../components/organisms/product-grid.vue";
 import { getProducts } from "../services/product-service";
+import { useSuccessToast } from "../composables/use-success-toast";
 import type { Product, ProductCategory } from "../types/product";
 
 const products = ref<Product[]>([]);
@@ -15,17 +16,21 @@ const searchQuery = ref("");
 const selectedCategory = ref<ProductCategory | "all">("all");
 const cart = useTemplateRef<InstanceType<typeof OrderCart>>("cart");
 const cartQuantities = ref(new Map<string, number>());
-const orderPlaced = ref(false);
+const showSuccess = useSuccessToast();
 
 function addToCart(productId: string, quantity: number) {
   const product = products.value.find(({ id }) => id === productId);
   const newQuantity = (cartQuantities.value.get(productId) ?? 0) + quantity;
-  if (!product || !Number.isInteger(quantity) || quantity < 1 || newQuantity > product.availableQuantity) {
+  if (
+    !product ||
+    !Number.isInteger(quantity) ||
+    quantity < 1 ||
+    newQuantity > product.availableQuantity
+  ) {
     return;
   }
 
   cartQuantities.value.set(productId, newQuantity);
-  orderPlaced.value = false;
   cart.value?.open();
 }
 
@@ -36,7 +41,8 @@ function placeOrder() {
     product.availableQuantity -= cartQuantities.value.get(product.id) ?? 0;
   }
   cartQuantities.value.clear();
-  orderPlaced.value = true;
+  cart.value?.close();
+  void showSuccess(translate("product_order.confirmation"), 4000);
 }
 
 const localizedProducts = computed(() =>
@@ -58,8 +64,11 @@ const cartItems = computed(() =>
     return quantity ? [{ product, quantity }] : [];
   }),
 );
-const cartCount = computed(() => cartItems.value.reduce((sum, item) => sum + item.quantity, 0));
+const cartCount = computed(() =>
+  cartItems.value.reduce((sum, item) => sum + item.quantity, 0),
+);
 
+// Search feature
 const filteredProducts = computed(() => {
   const query = searchQuery.value.trim().toLowerCase();
   return localizedProducts.value
@@ -71,7 +80,8 @@ const filteredProducts = computed(() => {
     )
     .map((product) => ({
       ...product,
-      availableQuantity: product.availableQuantity - (cartQuantities.value.get(product.id) ?? 0),
+      availableQuantity:
+        product.availableQuantity - (cartQuantities.value.get(product.id) ?? 0),
     }));
 });
 
@@ -112,12 +122,13 @@ onMounted(async () => {
     <p v-else-if="!filteredProducts.length" class="menu__status" role="status">
       No products match your filters.
     </p>
-    <ProductGrid
-      v-else
-      :products="filteredProducts"
-      @place-order="addToCart"
+    <ProductGrid v-else :products="filteredProducts" @place-order="addToCart" />
+    <OrderCart
+      ref="cart"
+      :items="cartItems"
+      @place-order="placeOrder"
+      @remove-item="cartQuantities.delete($event)"
     />
-    <OrderCart ref="cart" :items="cartItems" :order-placed="orderPlaced" @place-order="placeOrder" />
   </main>
 </template>
 
@@ -158,6 +169,5 @@ onMounted(async () => {
   .menu__header h1 {
     font-size: 34px;
   }
-
 }
 </style>

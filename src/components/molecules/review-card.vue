@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { translate } from "../../../utils/i18n";
 import type { Review } from "../../types/review";
 import StarRating from "../atoms/star-rating.vue";
 
@@ -11,7 +12,7 @@ defineProps<{
   <article class="review-card">
     <StarRating :rating="review.rating" class="review-card__rating" />
 
-    <p class="review-card__description">"{{ review.description }}"</p>
+    <p class="review-card__description">"{{ translate(review.description) }}"</p>
 
     <h4>{{ review.name }}</h4>
   </article>

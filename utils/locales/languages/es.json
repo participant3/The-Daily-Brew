@@ -62,9 +62,10 @@
     "cart": "Tu carrito",
     "view_cart": "Ver carrito",
     "close_cart": "Cerrar carrito",
+    "remove_item": "Quitar del carrito",
     "empty_cart": "Tu carrito está vacío.",
     "total": "Total",
-    "confirmation": "Pedido de demostración realizado"
+    "confirmation": "¡Pedido realizado! Recoge tu pedido en el mostrador"
   },
 
   "descriptor_words": {
@@ -132,5 +133,12 @@
   "promotion_banner": {
     "sign_in": "Inicia sesión y obtén un 5 % de descuento",
     "sign_up": "Regístrate"
+  },
+
+  "reviews": {
+    "sarah": "¡El mejor capuchino que he probado!",
+    "daniel": "Café increíble y un ambiente acogedor.",
+    "priya": "Me encantó el matcha latte.",
+    "emily": "Deliciosos pasteles y un servicio maravilloso."
   }
 }

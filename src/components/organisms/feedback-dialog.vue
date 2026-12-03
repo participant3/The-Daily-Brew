@@ -1,17 +1,14 @@
 <script setup lang="ts">
-import { onMounted, onUnmounted, ref, useTemplateRef } from "vue";
+import { useTemplateRef } from "vue";
+import { useSuccessToast } from "../../composables/use-success-toast";
 import { translate } from "../../../utils/i18n";
 
 import ModalDialog from "../molecules/modal-dialog.vue";
-import FeedbackConfirmation from "../molecules/feedback-confirmation.vue";
 import FeedbackSection from "./feedback-section.vue";
 import baristaImage from "../../assets/barista/barista.png";
 
 const popup = useTemplateRef<InstanceType<typeof ModalDialog>>("popup");
-const showConfirmation = ref(false);
-const navbarHeight = ref(0);
-let confirmationTimer: ReturnType<typeof setTimeout> | undefined;
-let navbarObserver: ResizeObserver | undefined;
+const showSuccess = useSuccessToast();
 
 function open() {
   popup.value?.open();
@@ -21,30 +18,9 @@ defineExpose({ open });
 
 function confirmFeedback() {
   popup.value?.close();
-  showConfirmation.value = true;
-  clearTimeout(confirmationTimer);
-  confirmationTimer = setTimeout(() => {
-    showConfirmation.value = false;
-  }, 3000);
+  void showSuccess(translate("feedback_form.confirmation"), 3000);
 }
 
-onMounted(() => {
-  const navbar = document.querySelector(".nav-bar");
-  if (!navbar) return;
-
-  const measureNavbar = () => {
-    navbarHeight.value = navbar.getBoundingClientRect().height;
-  };
-
-  measureNavbar();
-  navbarObserver = new ResizeObserver(measureNavbar);
-  navbarObserver.observe(navbar);
-});
-
-onUnmounted(() => {
-  clearTimeout(confirmationTimer);
-  navbarObserver?.disconnect();
-});
 </script>
 
 <template>
@@ -68,10 +44,6 @@ onUnmounted(() => {
       />
     </div>
   </ModalDialog>
-  <FeedbackConfirmation
-    :message="showConfirmation ? translate('feedback_form.confirmation') : ''"
-    :style="{ '--feedback-toast-offset': `${navbarHeight}px` }"
-  />
 </template>
 
 <style scoped lang="scss">

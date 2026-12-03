@@ -61,9 +61,10 @@
     "cart": "Your Cart",
     "view_cart": "View Cart",
     "close_cart": "Close cart",
+    "remove_item": "Remove from cart",
     "empty_cart": "Your cart is empty.",
     "total": "Total",
-    "confirmation": "Demo order placed"
+    "confirmation": "Order placed! Collect your order at the counter"
   },
 
   "descriptor_words": {
@@ -130,5 +131,12 @@
   "promotion_banner": {
     "sign_in": "Sign in and get 5% off",
     "sign_up": "Sign up"
+  },
+
+  "reviews": {
+    "sarah": "The best cappuccino I have ever had!",
+    "daniel": "Amazing coffee and a cosy atmosphere.",
+    "priya": "Absolutely loved the matcha latte.",
+    "emily": "Delicious pastries and wonderful service."
   }
 }

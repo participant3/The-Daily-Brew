@@ -41,21 +41,13 @@ function selectReview(index: number) {
 </script>
 
 <template>
-  <section
-    id="reviews"
-    class="review-carousel"
-    aria-labelledby="reviews-heading"
-  >
+  <section id="reviews" class="review-carousel">
     <h2 id="reviews-heading" class="review-carousel__heading">
       {{ translate("review_section.title") }}
     </h2>
 
     <div class="review-carousel__content">
-      <button
-        class="review-carousel__arrow"
-        @click="previousReview"
-        aria-label="Previous review"
-      >
+      <button class="review-carousel__arrow" @click="previousReview">
         <CircleArrowLeft :size="30" aria-hidden="true" />
       </button>
 

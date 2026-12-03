@@ -11,14 +11,18 @@ import SearchBar from "../molecules/search-bar.vue";
 defineProps<{ cartCount: number }>();
 const emit = defineEmits<{ openCart: [] }>();
 const query = defineModel<string>("query", { required: true });
-const category = defineModel<ProductCategory | "all">("category", { required: true });
+const category = defineModel<ProductCategory | "all">("category", {
+  required: true,
+});
 
-const categories = computed<{ id: ProductCategory | "all"; label: string }[]>(() => [
-  { id: "all", label: translate("category_panel.app_products") },
-  { id: "coffee", label: translate("category_panel.coffee") },
-  { id: "tea", label: translate("category_panel.tea") },
-  { id: "pastries", label: translate("category_panel.pastries") },
-]);
+const categories = computed<{ id: ProductCategory | "all"; label: string }[]>(
+  () => [
+    { id: "all", label: translate("category_panel.app_products") },
+    { id: "coffee", label: translate("category_panel.coffee") },
+    { id: "tea", label: translate("category_panel.tea") },
+    { id: "pastries", label: translate("category_panel.pastries") },
+  ],
+);
 </script>
 
 <template>
@@ -31,19 +35,27 @@ const categories = computed<{ id: ProductCategory | "all"; label: string }[]>(()
         :placeholder="translate('menu_section.search_bar')"
         :clear-label="translate('menu_section.clear_search')"
       />
+
+      <!-- View cart -->
       <MenuTriggerButton
         class="menu-filters__cart"
         :label="`${translate('product_order.view_cart')} (${cartCount})`"
         aria-haspopup="dialog"
         @click="emit('openCart')"
       >
-        <template #icon><ShoppingCart :size="18" aria-hidden="true" /></template>
+        <template #icon
+          ><ShoppingCart :size="18" aria-hidden="true"
+        /></template>
       </MenuTriggerButton>
     </div>
 
     <SectionDivider class="menu-filters__divider" />
 
-    <div class="menu-filters__categories" role="group" :aria-label="translate('menu_section.categories')">
+    <div
+      class="menu-filters__categories"
+      role="group"
+      :aria-label="translate('menu_section.categories')"
+    >
       <SelectableRowButton
         v-for="option in categories"
         :key="option.id"
