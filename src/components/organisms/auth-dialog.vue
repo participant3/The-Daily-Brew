@@ -13,15 +13,19 @@ function close() {
   <div class="auth-dialog">
     <ModalDialog
       :is-open="store.state.authMode !== null"
-      aria-labelledby="demo-auth-title"
+      :title="store.state.authMode === 'sign-up' ? 'Sign-up' : 'Sign-in'"
       close-label="Close account dialog"
       @closed="close"
     >
-      <template #heading>
-        <h2 id="demo-auth-title">{{ store.state.authMode === "sign-up" ? "Demo sign-up" : "Demo sign-in" }}</h2>
-      </template>
-      <SignInSection v-if="store.state.authMode === 'sign-in'" @signed-in="close" />
-      <SignUpSection v-else-if="store.state.authMode === 'sign-up'" @sign-in="store.commit('setAuthMode', 'sign-in')" />
+      <SignInSection
+        v-if="store.state.authMode === 'sign-in'"
+        @signed-in="close"
+      />
+
+      <SignUpSection
+        v-else-if="store.state.authMode === 'sign-up'"
+        @sign-in="store.commit('setAuthMode', 'sign-in')"
+      />
     </ModalDialog>
   </div>
 </template>
@@ -30,24 +34,37 @@ function close() {
 @use "../../styles/variables" as v;
 
 .auth-dialog {
-  --modal-padding: #{v.$spacing-lg};
-  --modal-header-spacing: #{v.$spacing-md};
+  :deep(.side-drawer) {
+    gap: v.$spacing-lg;
+    overflow-y: auto;
+    border-inline-start: 1px solid v.$color-secondary;
+    box-shadow: -8px 0 28px rgba(v.$color-primary, 0.22),
+      inset 1px 0 rgba(v.$color-white, 0.55);
+  }
+
+  :deep(.side-drawer__header) {
+    gap: v.$spacing-md;
+  }
 
   :deep(form) {
     display: grid;
-    gap: v.$spacing-sm;
+    gap: v.$spacing-md;
+  }
+
+  :deep(.auth-dialog__field) {
+    display: grid;
+    gap: v.$spacing-xs;
   }
 
   :deep(input) {
+    width: 100%;
+    min-width: 0;
     min-height: 44px;
     padding: v.$spacing-sm v.$spacing-md;
     border: 1px solid v.$color-secondary;
     border-radius: v.$radius-md;
     font: inherit;
-  }
-
-  :deep(.auth-dialog__submit) {
-    margin-top: v.$spacing-sm;
+    box-shadow: inset 0 1px 3px rgba(v.$color-primary, 0.12);
   }
 }
 </style>

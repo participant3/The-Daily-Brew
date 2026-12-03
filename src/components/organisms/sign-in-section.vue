@@ -20,22 +20,26 @@ const { submit, submitting, errorMessage } = useAuthSubmit(async () => {
 
 <template>
   <form @submit.prevent="submit">
-    <label for="sign-in-username">Username</label>
-    <input
-      id="sign-in-username"
-      v-model.trim="username"
-      autocomplete="username"
-      required
-    />
+    <div class="auth-dialog__field">
+      <label for="sign-in-username">Username</label>
+      <input
+        id="sign-in-username"
+        v-model.trim="username"
+        autocomplete="username"
+        required
+      />
+    </div>
 
-    <label for="sign-in-password">Password</label>
-    <input
-      id="sign-in-password"
-      v-model="password"
-      type="password"
-      autocomplete="current-password"
-      required
-    />
+    <div class="auth-dialog__field">
+      <label for="sign-in-password">Password</label>
+      <input
+        id="sign-in-password"
+        v-model="password"
+        type="password"
+        autocomplete="current-password"
+        required
+      />
+    </div>
 
     <SubmitButton class="auth-dialog__submit" :disabled="submitting">
       {{ submitting ? "Signing in…" : "Sign in" }}

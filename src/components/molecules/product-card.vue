@@ -8,61 +8,77 @@ import QuantitySelector from "./quantity-selector.vue";
 const props = defineProps<{
   product: Product;
 }>();
+
 const emit = defineEmits<{ placeOrder: [quantity: number] }>();
-const requestedQuantity = ref(1);
-const quantity = computed({
-  get: () => Math.min(requestedQuantity.value, props.product.availableQuantity),
-  set: (value) => { requestedQuantity.value = value; },
+
+const quantity = ref(1);
+
+const isSoldOut = computed(() => props.product.availableQuantity === 0);
+
+const stockLabel = computed(() => {
+  const stock = props.product.availableQuantity;
+
+  if (stock === 0) {
+    return translate("descriptor_words.sold_out");
+  }
+
+  if (stock === 1) {
+    return `${stock} ${translate("descriptor_words.available_one")}`;
+  }
+
+  return `${stock} ${translate("descriptor_words.available")}`;
 });
 
 function placeOrder() {
-  if (quantity.value < 1) return;
+  if (quantity.value < 1 || quantity.value > props.product.availableQuantity) {
+    return;
+  }
+
   emit("placeOrder", quantity.value);
-  requestedQuantity.value = 1;
+  quantity.value = 1;
 }
 </script>
 
 <template>
   <article class="product-card">
-    <img class="product-card__image" :src="product.image" />
+    <img class="product-card__image" :src="product.image" :alt="product.name" />
+
     <div class="product-card__labels">
       <span class="product-card__category">
-        {{ translate(`descriptor_words.${product.category}`, product.category) }}
+        {{
+          translate(`descriptor_words.${product.category}`, product.category)
+        }}
       </span>
+
       <span v-if="product.bestSeller" class="product-card__badge">
         {{ translate("descriptor_words.best_seller") }}
       </span>
     </div>
 
     <h2 class="product-card__name">{{ product.name }}</h2>
-    <p class="product-card__description">{{ product.description }}</p>
+
+    <p class="product-card__description">
+      {{ product.description }}
+    </p>
 
     <footer class="product-card__footer">
-      <strong class="product-card__price"
-        >RM {{ product.price.toFixed(2) }}</strong
-      >
+      <strong class="product-card__price">
+        RM {{ product.price.toFixed(2) }}
+      </strong>
+
       <span
-        :class="
-          product.availableQuantity === 0
-            ? 'product-card__sold'
-            : 'product-card__available'
-        "
+        :class="isSoldOut ? 'product-card__sold' : 'product-card__available'"
       >
-        {{
-          product.availableQuantity === 0
-            ? translate("descriptor_words.sold_out")
-            : `${product.availableQuantity} ${translate(
-                product.availableQuantity === 1
-                  ? "descriptor_words.available_one"
-                  : "descriptor_words.available",
-              )}`
-        }}
+        {{ stockLabel }}
       </span>
     </footer>
 
     <form class="product-card__order" @submit.prevent="placeOrder">
       <QuantitySelector v-model="quantity" :max="product.availableQuantity" />
-      <SubmitButton :disabled="quantity < 1">
+
+      <SubmitButton
+        :disabled="quantity < 1 || quantity > product.availableQuantity"
+      >
         {{ translate("product_order.place_order") }}
       </SubmitButton>
     </form>
@@ -155,11 +171,6 @@ function placeOrder() {
 
 .product-card__price {
   font-size: 18px;
-}
-
-.product-card__stock {
-  color: #6b584b;
-  font-size: 12px;
 }
 
 .product-card__order {

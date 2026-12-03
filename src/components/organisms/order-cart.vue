@@ -41,15 +41,10 @@ function formatPrice(cents: number) {
 <template>
   <ModalDialog
     :is-open="props.isOpen"
-    class="order-cart"
-    heading-id="order-cart-title"
+    :title="translate('product_order.cart')"
     :close-label="translate('product_order.close_cart')"
     @closed="emit('closed')"
   >
-    <template v-slot:heading>
-      <h2>{{ translate("product_order.cart") }}</h2>
-    </template>
-
     <SectionDivider class="order-cart__divider" />
 
     <div class="order-cart__body">

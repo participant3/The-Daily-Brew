@@ -6,7 +6,6 @@ import { translate } from "../../../utils/i18n";
 
 import ModalDialog from "../molecules/modal-dialog.vue";
 import FeedbackSection from "./feedback-section.vue";
-import baristaImage from "../../assets/barista/barista.png";
 
 const isOpen = ref(false);
 
@@ -31,23 +30,11 @@ function confirmFeedback() {
   <div class="feedback-dialog">
     <ModalDialog
       :is-open="isOpen"
-      aria-labelledby="experience-feedback-heading"
+      :title="translate('feedback_form.feedback_form_title')"
       close-label="Close feedback popup"
       @closed="isOpen = false"
     >
-      <div class="feedback-dialog__content">
-        <FeedbackSection
-          class="feedback-dialog__form"
-          @submitted="confirmFeedback"
-        />
-        <img
-          class="feedback-dialog__image"
-          :src="baristaImage"
-          alt="Barista"
-          width="281"
-          height="350"
-        />
-      </div>
+      <FeedbackSection @submitted="confirmFeedback" />
     </ModalDialog>
   </div>
 </template>
@@ -56,39 +43,25 @@ function confirmFeedback() {
 @use "../../styles/variables" as v;
 
 .feedback-dialog {
-  --modal-width: 800px;
-  --modal-border-color: #{v.$color-cream};
-  --modal-header-padding: #{v.$spacing-md} #{v.$spacing-md} 0;
-
-  &__content {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 38%);
-    align-items: center;
-    padding-inline-end: v.$spacing-xl;
+  :deep(.side-drawer) {
+    width: 480px;
+    gap: v.$spacing-lg;
+    overflow-y: auto;
+    border-inline-start: 1px solid v.$color-cream;
+    background: v.$color-white;
+    color: v.$color-primary;
+    box-shadow: -8px 0 28px rgba(v.$color-primary, 0.22);
   }
 
-  &__form {
-    width: 100%;
+  :deep(.side-drawer__header) {
+    gap: v.$spacing-md;
   }
 
-  &__image {
-    display: block;
-    width: 100%;
-    max-width: 281px;
-    height: auto;
-    justify-self: center;
-    border-radius: v.$radius-lg;
-
-    @media (max-width: 800px) {
-      display: none;
-    }
-  }
 }
 
 @media (max-width: 800px) {
-  .feedback-dialog__content {
-    grid-template-columns: minmax(0, 1fr);
-    padding-inline-end: 0;
+  .feedback-dialog :deep(.side-drawer) {
+    padding: v.$spacing-md;
   }
 }
 </style>

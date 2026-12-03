@@ -22,12 +22,7 @@ function addToCart(productId: string, quantity: number) {
   const product = products.value.find(({ id }) => id === productId);
   const newQuantity = (cartQuantities.value.get(productId) ?? 0) + quantity;
 
-  if (
-    !product ||
-    !Number.isInteger(quantity) ||
-    quantity < 1 ||
-    newQuantity > product.availableQuantity
-  ) {
+  if (!product || quantity < 1 || newQuantity > product.availableQuantity) {
     return;
   }
 
@@ -36,10 +31,12 @@ function addToCart(productId: string, quantity: number) {
 }
 
 function placeOrder() {
-  if (!cartQuantities.value.size) return;
+  if (cartQuantities.value.size === 0) return;
 
   for (const product of products.value) {
-    product.availableQuantity -= cartQuantities.value.get(product.id) ?? 0;
+    const quantity = cartQuantities.value.get(product.id) ?? 0;
+
+    product.availableQuantity = product.availableQuantity - quantity;
   }
 
   cartQuantities.value.clear();
@@ -52,7 +49,7 @@ function placeOrder() {
   });
 }
 
-const localizedProducts = computed(() =>
+const allAvailableProducts = computed(() =>
   products.value.map((product) => {
     if (!product.key) return product;
 
@@ -66,11 +63,14 @@ const localizedProducts = computed(() =>
 );
 
 const cartItems = computed(() =>
-  localizedProducts.value.flatMap((product) => {
-    const quantity = cartQuantities.value.get(product.id);
-    return quantity ? [{ product, quantity }] : [];
-  }),
+  allAvailableProducts.value
+    .filter((product) => cartQuantities.value.has(product.id))
+    .map((product) => ({
+      product: product,
+      quantity: cartQuantities.value.get(product.id) ?? 0,
+    })),
 );
+
 const cartCount = computed(() =>
   cartItems.value.reduce((sum, item) => sum + item.quantity, 0),
 );
@@ -78,7 +78,7 @@ const cartCount = computed(() =>
 // Search feature
 const filteredProducts = computed(() => {
   const query = searchQuery.value.trim().toLowerCase();
-  return localizedProducts.value
+  return allAvailableProducts.value
     .filter(
       (product) =>
         (selectedCategory.value === "all" ||
@@ -98,8 +98,6 @@ onMounted(async () => {
   } catch (error) {
     errorMessage.value = "Unable to load products.";
     console.error(error);
-  } finally {
-    loading.value = false;
   }
 });
 </script>
@@ -131,12 +129,12 @@ onMounted(async () => {
     </p>
     <ProductGrid v-else :products="filteredProducts" @place-order="addToCart" />
     <OrderCart
-  :is-open="isCartOpen"
-  :items="cartItems"
-  @closed="isCartOpen = false"
-  @place-order="placeOrder"
-  @remove-item="cartQuantities.delete($event)"
-/>
+      :is-open="isCartOpen"
+      :items="cartItems"
+      @closed="isCartOpen = false"
+      @place-order="placeOrder"
+      @remove-item="cartQuantities.delete($event)"
+    />
   </main>
 </template>
 

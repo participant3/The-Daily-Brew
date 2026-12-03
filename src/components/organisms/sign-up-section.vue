@@ -19,27 +19,36 @@ const { submit, submitting, errorMessage } = useAuthSubmit(async () => {
 
 <template>
   <form v-if="!registered" @submit.prevent="submit">
-    <input
-      v-model.trim="firstName"
-      aria-label="First name"
-      placeholder="First name"
-      required
-    />
+    <div class="auth-dialog__field">
+      <label for="sign-up-first-name">First name</label>
+      <input
+        id="sign-up-first-name"
+        v-model.trim="firstName"
+        autocomplete="given-name"
+        required
+      />
+    </div>
 
-    <input
-      v-model.trim="username"
-      aria-label="Username"
-      placeholder="Username"
-      required
-    />
+    <div class="auth-dialog__field">
+      <label for="sign-up-username">Username</label>
+      <input
+        id="sign-up-username"
+        v-model.trim="username"
+        autocomplete="username"
+        required
+      />
+    </div>
 
-    <input
-      v-model="password"
-      type="password"
-      aria-label="Demo password"
-      placeholder="Demo password"
-      required
-    />
+    <div class="auth-dialog__field">
+      <label for="sign-up-password">Password</label>
+      <input
+        id="sign-up-password"
+        v-model="password"
+        type="password"
+        autocomplete="new-password"
+        required
+      />
+    </div>
 
     <SubmitButton
       class="auth-dialog__submit"

@@ -3,6 +3,9 @@ import { Minus, Plus } from "lucide-vue-next";
 import { translate } from "../../../utils/i18n";
 
 defineProps<{ max: number }>();
+
+//used to keep the selected quantity synchronized between the quantity selector (child) and the product component (parent)
+// there is a v-bind in the parent components
 const quantity = defineModel<number>({ required: true });
 </script>
 

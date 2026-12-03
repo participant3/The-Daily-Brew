@@ -23,13 +23,11 @@ const initialFeedback: Feedback = {
 };
 
 const feedback = ref<Feedback>({ ...initialFeedback });
-const feedbacks = ref<Feedback[]>([]);
 const canSubmit = computed(() => questions.every(({ field }) => feedback.value[field] > 0));
 
 function submitFeedback() {
   if (!canSubmit.value) return;
 
-  feedbacks.value.push({ ...feedback.value });
   feedback.value = { ...initialFeedback };
   emit("submitted");
 }
@@ -37,10 +35,6 @@ function submitFeedback() {
 
 <template>
   <form class="feedback-section" @submit.prevent="submitFeedback">
-    <h2 id="experience-feedback-heading">
-      {{ translate("feedback_form.feedback_form_title") }}
-    </h2>
-
     <RatingSelector
       v-for="question in questions"
       :key="question.field"
@@ -64,14 +58,6 @@ function submitFeedback() {
 @use "../../styles/variables" as v;
 
 .feedback-section {
-  padding: v.$spacing-sm clamp(16px, 5vw, #{v.$spacing-xl}) v.$spacing-lg;
-  max-width: 800px;
-  margin: auto;
-  h2 {
-    color: v.$color-primary;
-    margin-bottom: 24px;
-  }
-
   &__input {
     width: 100%;
     min-height: 100px;
@@ -84,7 +70,7 @@ function submitFeedback() {
   }
 
   &__submit {
-    margin: 20px 0;
+    margin-top: v.$spacing-md;
   }
 }
 </style>

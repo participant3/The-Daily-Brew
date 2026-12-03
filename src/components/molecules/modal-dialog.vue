@@ -1,12 +1,9 @@
 <script setup lang="ts">
 import CloseButton from "../atoms/close-button.vue";
 
-defineOptions({
-  inheritAttrs: false,
-});
-
 defineProps<{
   isOpen: boolean;
+  title: string;
   closeLabel: string;
 }>();
 
@@ -16,62 +13,58 @@ const emit = defineEmits<{
 </script>
 
 <template>
-  <div
-    v-if="isOpen"
-    class="modal-overlay"
-    @click.self="emit('closed')"
-    @keydown.esc.stop="emit('closed')"
-  >
-    <div class="modal-dialog" v-bind="$attrs" role="dialog" aria-modal="true">
-      <div class="modal-dialog__header">
-        <slot name="heading" />
+  <Transition name="slide">
+    <aside v-if="isOpen" class="side-drawer" :aria-label="title">
+      <div class="side-drawer__header">
+        <h2>{{ title }}</h2>
 
-        <CloseButton
-          class="modal-dialog__close"
-          :label="closeLabel"
-          @click="emit('closed')"
-        />
+        <CloseButton :label="closeLabel" @click="emit('closed')" />
       </div>
 
       <slot />
-    </div>
-  </div>
+    </aside>
+  </Transition>
 </template>
 
 <style scoped lang="scss">
 @use "../../styles/variables" as v;
 
-.modal-overlay {
+.side-drawer {
   position: fixed;
-  inset: 0;
+  top: 0;
+  right: 0;
+  width: 400px;
+  max-width: 100%;
+  height: 100dvh;
+  box-sizing: border-box;
+  padding: v.$spacing-lg;
+  background: #d8c5a1;
   z-index: 1000;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(v.$color-primary, 0.55);
-}
 
-.modal-dialog {
-  width: min(var(--modal-width, 420px), calc(100% - 2rem));
-  max-height: calc(100dvh - 2rem);
-  padding: var(--modal-padding, 0);
-  border: 1px solid v.$color-secondary;
-  border-radius: v.$radius-lg;
-  background: v.$color-white;
-  color: v.$color-primary;
-  text-align: left;
+  display: flex;
+  flex-direction: column;
 
   &__header {
     display: flex;
     align-items: center;
-    gap: v.$spacing-sm;
-    padding: var(--modal-header-padding, 0);
-    margin-bottom: var(--modal-header-spacing, 0);
+    justify-content: space-between;
   }
+}
 
-  &__close {
-    margin-inline-start: auto;
-    flex-shrink: 0;
+.slide-enter-active,
+.slide-leave-active {
+  transition: transform 0.22s ease;
+}
+
+.slide-enter-from,
+.slide-leave-to {
+  transform: translateX(100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide-enter-active,
+  .slide-leave-active {
+    transition: none;
   }
 }
 </style>
