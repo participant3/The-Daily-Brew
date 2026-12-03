@@ -1,14 +1,16 @@
-import { readonly, ref } from "vue";
-import { getCurrentUser, type DemoSession } from "../src/services/auth-service";
+import { computed, ref } from "vue";
+import { getCurrentUser, type DemoProfile, type DemoSession } from "../src/services/auth-service";
 
 const sessionKey = "daily-brew.demo-access-token";
-const displayName = ref("");
+const profile = ref<DemoProfile | null>(null);
 
-export const demoUser = readonly(displayName);
+export const demoUser = computed(() => profile.value?.firstName || profile.value?.username || "");
+export const demoUserImage = computed(() => profile.value?.image || "");
 export const authMode = ref<"sign-in" | "sign-up" | null>(null);
 
 export function startDemoSession(session: DemoSession) {
-  displayName.value = session.firstName || session.username;
+  const { username, firstName, image } = session;
+  profile.value = { username, firstName, image };
   try {
     localStorage.setItem(sessionKey, session.accessToken);
   } catch {
@@ -17,7 +19,7 @@ export function startDemoSession(session: DemoSession) {
 }
 
 export function signOut() {
-  displayName.value = "";
+  profile.value = null;
   try {
     localStorage.removeItem(sessionKey);
   } catch {
@@ -30,11 +32,11 @@ export async function restoreDemoSession() {
     const accessToken = localStorage.getItem(sessionKey);
     if (!accessToken) return;
 
-    const profile = await getCurrentUser(accessToken);
+    const currentUser = await getCurrentUser(accessToken);
     if (localStorage.getItem(sessionKey) !== accessToken) return;
 
-    if (profile) {
-      displayName.value = profile.firstName || profile.username;
+    if (currentUser) {
+      profile.value = currentUser;
     } else {
       signOut();
     }

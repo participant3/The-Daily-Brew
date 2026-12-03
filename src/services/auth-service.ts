@@ -1,5 +1,5 @@
 /// send the login credentials to the server
-export async function login(username: string, password: string) {
+export async function login(username: string, password: string): Promise<DemoSession> {
   const response = await fetch("https://dummyjson.com/auth/login", {
     method: "POST",
     headers: {
@@ -29,13 +29,17 @@ export async function login(username: string, password: string) {
 }
 
 /// can include more user attributes here if incase i want to create the profile page
-export interface DemoSession {
-  accessToken: string;
+export interface DemoProfile {
   username: string;
   firstName: string;
+  image: string;
 }
 
-export async function getCurrentUser(accessToken: string) {
+export interface DemoSession extends DemoProfile {
+  accessToken: string;
+}
+
+export async function getCurrentUser(accessToken: string): Promise<DemoProfile | null> {
   const profileResponse = await fetch("https://dummyjson.com/auth/me", {
     headers: { Authorization: `Bearer ${accessToken}` },
   });
@@ -47,14 +51,17 @@ export async function getCurrentUser(accessToken: string) {
     throw new Error("Unable to verify the signed-in user");
   }
 
-  const profile: { username?: string; firstName?: string } =
-    await profileResponse.json();
+  const profile: Partial<DemoProfile> = await profileResponse.json();
 
   if (!profile.username) {
     throw new Error("Current user response did not include a username");
   }
 
-  return { username: profile.username, firstName: profile.firstName ?? "" };
+  return {
+    username: profile.username,
+    firstName: profile.firstName ?? "",
+    image: typeof profile.image === "string" ? profile.image.trim() : "",
+  };
 }
 
 /// data to be displayed in the drop down

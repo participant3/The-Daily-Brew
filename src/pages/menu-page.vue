@@ -1,8 +1,6 @@
 <script setup lang="ts">
-import { ShoppingCart } from "lucide-vue-next";
 import { computed, ref, onMounted, useTemplateRef } from "vue";
 import { translate } from "../../utils/i18n";
-import MenuTriggerButton from "../components/atoms/menu-trigger-button.vue";
 import Snowfall from "../components/atoms/snowfall.vue";
 import MenuFilters from "../components/organisms/menu-filters.vue";
 import OrderCart from "../components/organisms/order-cart.vue";
@@ -99,15 +97,9 @@ onMounted(async () => {
         v-model:category="selectedCategory"
         v-model:query="searchQuery"
         class="menu__filters"
+        :cart-count="cartCount"
+        @open-cart="cart?.open()"
       />
-      <MenuTriggerButton
-        class="menu__cart"
-        :label="`${translate('product_order.view_cart')} (${cartCount})`"
-        aria-haspopup="dialog"
-        @click="cart?.open()"
-      >
-        <template #icon><ShoppingCart :size="18" aria-hidden="true" /></template>
-      </MenuTriggerButton>
     </header>
 
     <p v-if="loading" class="menu__status" role="status">Loading the menu…</p>
@@ -150,10 +142,6 @@ onMounted(async () => {
 
 .menu__filters {
   margin-top: v.$spacing-lg;
-}
-
-.menu__cart {
-  margin-top: v.$spacing-md;
 }
 
 .menu__status {

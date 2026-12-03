@@ -1,13 +1,17 @@
 <script setup lang="ts">
 import { UserRound } from "lucide-vue-next";
+import { ref, watch } from "vue";
 import { useRouter } from "vue-router";
-import { authMode, demoUser, signOut } from "../../../stores/auth-store";
+import { authMode, demoUser, demoUserImage, signOut } from "../../../stores/auth-store";
 import { translate } from "../../../utils/i18n";
 import SelectableRowButton from "../atoms/selectable-row-button.vue";
 import DropdownMenu from "./dropdown-menu.vue";
 
 const router = useRouter();
 const emit = defineEmits<{ signedOut: [] }>();
+const imageFailed = ref(false);
+
+watch(demoUserImage, () => { imageFailed.value = false; });
 
 function signOutAndGoHome(close: () => void) {
   close();
@@ -23,7 +27,16 @@ function signOutAndGoHome(close: () => void) {
     :tooltip="translate('navbar.user_profile')"
   >
     <template #trigger>
-      <UserRound :size="20" aria-hidden="true" />
+      <img
+        v-if="demoUserImage && !imageFailed"
+        class="profile-dropdown__avatar"
+        :src="demoUserImage"
+        alt=""
+        width="26"
+        height="26"
+        @error="imageFailed = true"
+      />
+      <UserRound v-else :size="20" aria-hidden="true" />
       <span v-if="demoUser">{{ demoUser }}</span>
     </template>
 
@@ -46,3 +59,10 @@ function signOutAndGoHome(close: () => void) {
     </template>
   </DropdownMenu>
 </template>
+
+<style scoped lang="scss">
+.profile-dropdown__avatar {
+  border-radius: 50%;
+  object-fit: cover;
+}
+</style>

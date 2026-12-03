@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { CircleArrowLeft, CircleArrowRight } from "lucide-vue-next";
 import { ref, computed } from "vue";
 import ReviewCard from "../molecules/review-card.vue";
 import { reviews } from "../../data/reviews";
@@ -55,7 +56,7 @@ function selectReview(index: number) {
         @click="previousReview"
         aria-label="Previous review"
       >
-        ❮
+        <CircleArrowLeft :size="30" aria-hidden="true" />
       </button>
 
       <div class="review-carousel__slide" aria-live="polite">
@@ -69,7 +70,7 @@ function selectReview(index: number) {
         @click="nextReview"
         aria-label="Next review"
       >
-        ❯
+        <CircleArrowRight :size="30" aria-hidden="true" />
       </button>
     </div>
 
@@ -131,9 +132,11 @@ function selectReview(index: number) {
   }
 
   &__arrow {
+    display: grid;
+    place-items: center;
     flex: 0 0 44px;
     height: 44px;
-    border: 1px solid v.$color-secondary;
+    border: 0;
     border-radius: 50%;
     background: v.$color-background;
     color: v.$color-primary;

@@ -46,7 +46,7 @@ function closeOnEscape(event: KeyboardEvent) {
         {{ translate(link.label) }}
       </RouterLink>
       <div class="nav-bar__pickers">
-        <LanguageButton />
+        <LanguageButton class="nav-bar__language" />
         <ProfileDropdown @signed-out="isOpen = false" />
       </div>
     </div>
@@ -130,6 +130,12 @@ function closeOnEscape(event: KeyboardEvent) {
 
   .nav-bar__pickers {
     grid-template-columns: 1fr;
+  }
+
+  .nav-bar__language :deep(.dropdown-menu__options) {
+    position: static;
+    max-height: none;
+    margin-top: v.$spacing-sm;
   }
 }
 </style>
