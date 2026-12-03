@@ -1,9 +1,10 @@
 <script setup lang="ts">
-import { ref, useTemplateRef } from "vue";
+import { ref, useTemplateRef } from "vue"; // used to manage the reactive state of the hamburger menu
 import { translate } from "../../../utils/i18n";
 import LanguageButton from "../molecules/language-button.vue";
 import ProfileDropdown from "../molecules/profile-dropdown.vue";
 
+// routing with n8n translation
 const links = [
   { to: "/", label: "navbar.home" },
   { to: "/menu", label: "navbar.menu" },
@@ -13,16 +14,20 @@ const links = [
 const isOpen = ref(false);
 const menuToggle = useTemplateRef<HTMLButtonElement>("menuToggle");
 
+// CAN I GET CITATION
 function closeOnEscape(event: KeyboardEvent) {
   if (!isOpen.value || !menuToggle.value?.getClientRects().length) return;
-  event.preventDefault();
   isOpen.value = false;
   menuToggle.value.focus();
 }
 </script>
 
 <template>
-  <nav class="nav-bar" aria-label="Main navigation" @keydown.esc="closeOnEscape">
+  <nav
+    class="nav-bar"
+    aria-label="Main navigation"
+    @keydown.esc="closeOnEscape"
+  >
     <h2 class="nav-bar__logo">The Daily Brew.</h2>
 
     <button
@@ -76,15 +81,21 @@ function closeOnEscape(event: KeyboardEvent) {
 .nav-bar__links {
   display: flex;
   align-items: center;
-  gap: clamp(16px, 2.5vw, #{v.$spacing-xl});
+  gap: v.$spacing-xl;
   margin-right: 5%;
   font-weight: 900;
 }
 
+// controls the layout of your language selector and profile dropdown inside the navigation bar.
 .nav-bar__pickers {
-  display: grid;
-  grid-template-columns: repeat(2, max-content);
-  gap: v.$spacing-sm;
+  display: flex;
+  gap: v.$spacing-xl;
+}
+
+@media (width < 900px) {
+  .nav-bar__pickers {
+    flex-direction: column;
+  }
 }
 
 .nav-bar__links a:hover,
@@ -132,6 +143,7 @@ function closeOnEscape(event: KeyboardEvent) {
     grid-template-columns: 1fr;
   }
 
+  // prevent the profile and language dropdown from overlapping
   .nav-bar__language :deep(.dropdown-menu__options) {
     position: static;
     max-height: none;
