@@ -5,6 +5,7 @@ import spanishFlag from "../../assets/flag/spain-flag.jpg";
 import englishFlag from "../../assets/flag/us-flag.webp";
 import SelectableRowButton from "../atoms/selectable-row-button.vue";
 import DropdownMenu from "./dropdown-menu.vue";
+import { ChevronDown } from "lucide-vue-next";
 
 const languages = [
   { code: "en", label: "English", flag: englishFlag },
@@ -16,7 +17,7 @@ const activeLanguage = computed(() =>
 );
 
 function selectLanguage(code: "en" | "es", close: () => void) {
-  void changeLanguage(code);
+  void changeLanguage(code); // immiediateluy closes the menu
   close();
 }
 </script>
@@ -24,13 +25,13 @@ function selectLanguage(code: "en" | "es", close: () => void) {
 <template>
   <DropdownMenu
     class="language-picker"
-    :label="`${translate('navbar.language')}: ${activeLanguage.label}`"
+    :label="activeLanguage.label"
     :tooltip="translate('navbar.choose_language')"
   >
     <template #trigger>
       <img class="language-picker__flag" :src="activeLanguage.flag" alt="" />
       {{ activeLanguage.label }}
-      <span class="language-picker__chevron" aria-hidden="true"></span>
+      <ChevronDown :size="14" aria-hidden="true" />
     </template>
 
     <template #default="{ close }">
@@ -54,21 +55,11 @@ function selectLanguage(code: "en" | "es", close: () => void) {
 @use "../../styles/variables" as v;
 
 .language-picker {
-  --dropdown-trigger-padding: #{v.$spacing-sm} #{v.$spacing-lg};
-
   &__flag {
     width: 22px;
     height: 15px;
     object-fit: cover;
     border-radius: v.$radius-sm;
-  }
-
-  &__chevron {
-    width: 6px;
-    height: 6px;
-    border-right: 1px solid currentColor;
-    border-bottom: 1px solid currentColor;
-    transform: rotate(45deg);
   }
 }
 </style>
