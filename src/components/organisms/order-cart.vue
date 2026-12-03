@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Trash2 } from "lucide-vue-next";
-import { computed, useTemplateRef } from "vue";
+import { computed } from "vue";
 import { translate } from "../../../utils/i18n";
 import type { Product } from "../../types/product";
 import ExploreButton from "../atoms/explore-button.vue";
@@ -8,11 +8,15 @@ import SectionDivider from "../atoms/section-divider.vue";
 import ModalDialog from "../molecules/modal-dialog.vue";
 
 const props = defineProps<{
+  isOpen: boolean;
   items: { product: Product; quantity: number }[];
 }>();
 
-const emit = defineEmits<{ placeOrder: []; removeItem: [productId: string] }>();
-const panel = useTemplateRef<InstanceType<typeof ModalDialog>>("panel");
+const emit = defineEmits<{
+  placeOrder: [];
+  removeItem: [productId: string];
+  closed: [];
+}>();
 
 const lines = computed(() =>
   props.items.map((item) => {
@@ -32,30 +36,22 @@ const total = computed(() => {
 function formatPrice(cents: number) {
   return `RM ${(cents / 100).toFixed(2)}`;
 }
-
-function open() {
-  panel.value?.open();
-}
-
-function close() {
-  panel.value?.close();
-}
-
-defineExpose({ open, close });
 </script>
 
 <template>
   <ModalDialog
-    ref="panel"
+    :is-open="props.isOpen"
     class="order-cart"
     heading-id="order-cart-title"
     :close-label="translate('product_order.close_cart')"
+    @closed="emit('closed')"
   >
-    <template #heading>
-      <h2 id="order-cart-title">{{ translate("product_order.cart") }}</h2>
+    <template v-slot:heading>
+      <h2>{{ translate("product_order.cart") }}</h2>
     </template>
 
     <SectionDivider class="order-cart__divider" />
+
     <div class="order-cart__body">
       <ul v-if="lines.length" class="order-cart__items">
         <li
@@ -67,8 +63,10 @@ defineExpose({ open, close });
             <strong>{{ line.product.name }}</strong>
             <p>{{ line.quantity }} × {{ formatPrice(line.unitPrice) }}</p>
           </div>
+
           <div class="order-cart__item-actions">
             <strong>{{ formatPrice(line.subtotal) }}</strong>
+
             <button
               type="button"
               class="order-cart__remove"
@@ -80,6 +78,7 @@ defineExpose({ open, close });
           </div>
         </li>
       </ul>
+
       <p v-else>
         {{ translate("product_order.empty_cart") }}
       </p>
@@ -87,10 +86,12 @@ defineExpose({ open, close });
 
     <footer class="order-cart__footer">
       <SectionDivider class="order-cart__divider" />
+
       <div class="order-cart__total">
         <strong>{{ translate("product_order.total") }}</strong>
         <strong aria-live="polite">{{ formatPrice(total) }}</strong>
       </div>
+
       <ExploreButton
         class="order-cart__checkout"
         type="button"
@@ -105,23 +106,24 @@ defineExpose({ open, close });
 <style scoped lang="scss">
 @use "../../styles/variables" as v;
 
-dialog.order-cart {
+:deep(.order-cart) {
   --modal-width: 400px;
   --modal-padding: #{v.$spacing-lg};
 
-  inset: 0 0 0 auto;
+  position: absolute;
+  top: 0;
+  right: 0;
   margin: 0;
   height: 100dvh;
   max-height: none;
   width: min(var(--modal-width), 100%);
   max-width: 100%;
+  box-sizing: border-box;
   border-radius: v.$radius-lg 0 0 v.$radius-lg;
-  background: rgba(v.$color-background-panel, 1);
+  background: #d8c5a1;
 
-  &[open] {
-    display: flex;
-    flex-direction: column;
-  }
+  display: flex;
+  flex-direction: column;
 }
 
 .order-cart__divider {
@@ -164,7 +166,6 @@ dialog.order-cart {
 .order-cart__item-actions {
   display: flex;
   flex-shrink: 0;
-  align-items: center;
   gap: v.$spacing-xs;
 }
 
@@ -181,7 +182,6 @@ dialog.order-cart {
   &:hover,
   &:focus-visible {
     background: #fbeaea;
-    color: #a01a1a;
   }
 }
 
@@ -198,7 +198,7 @@ dialog.order-cart {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .order-cart[open] {
+  :deep(.order-cart) {
     animation: slide-in 220ms ease-out;
   }
 

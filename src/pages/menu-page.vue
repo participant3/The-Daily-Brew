@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, onMounted, useTemplateRef } from "vue";
+import { computed, ref, onMounted } from "vue";
 import { translate } from "../../utils/i18n";
 import Snowfall from "../components/atoms/snowfall.vue";
 import MenuFilters from "../components/organisms/menu-filters.vue";
@@ -14,13 +14,14 @@ const loading = ref(true);
 const errorMessage = ref("");
 const searchQuery = ref("");
 const selectedCategory = ref<ProductCategory | "all">("all");
-const cart = useTemplateRef<InstanceType<typeof OrderCart>>("cart");
+const isCartOpen = ref(false);
 const cartQuantities = ref(new Map<string, number>());
 const showSuccess = useSuccessToast();
 
 function addToCart(productId: string, quantity: number) {
   const product = products.value.find(({ id }) => id === productId);
   const newQuantity = (cartQuantities.value.get(productId) ?? 0) + quantity;
+
   if (
     !product ||
     !Number.isInteger(quantity) ||
@@ -31,7 +32,7 @@ function addToCart(productId: string, quantity: number) {
   }
 
   cartQuantities.value.set(productId, newQuantity);
-  cart.value?.open();
+  isCartOpen.value = true;
 }
 
 function placeOrder() {
@@ -40,8 +41,10 @@ function placeOrder() {
   for (const product of products.value) {
     product.availableQuantity -= cartQuantities.value.get(product.id) ?? 0;
   }
+
   cartQuantities.value.clear();
-  cart.value?.close();
+  isCartOpen.value = false;
+
   void showSuccess(translate("product_order.confirmation"), 4000);
 }
 
@@ -108,7 +111,7 @@ onMounted(async () => {
         v-model:query="searchQuery"
         class="menu__filters"
         :cart-count="cartCount"
-        @open-cart="cart?.open()"
+        @open-cart="isCartOpen = true"
       />
     </header>
 
@@ -124,11 +127,12 @@ onMounted(async () => {
     </p>
     <ProductGrid v-else :products="filteredProducts" @place-order="addToCart" />
     <OrderCart
-      ref="cart"
-      :items="cartItems"
-      @place-order="placeOrder"
-      @remove-item="cartQuantities.delete($event)"
-    />
+  :is-open="isCartOpen"
+  :items="cartItems"
+  @closed="isCartOpen = false"
+  @place-order="placeOrder"
+  @remove-item="cartQuantities.delete($event)"
+/>
   </main>
 </template>
 

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useTemplateRef } from "vue";
+import { ref } from "vue";
 import { useSuccessToast } from "../../composables/use-success-toast";
 import { translate } from "../../../utils/i18n";
 
@@ -7,43 +7,45 @@ import ModalDialog from "../molecules/modal-dialog.vue";
 import FeedbackSection from "./feedback-section.vue";
 import baristaImage from "../../assets/barista/barista.png";
 
-const popup = useTemplateRef<InstanceType<typeof ModalDialog>>("popup");
+const isOpen = ref(false);
 const showSuccess = useSuccessToast();
 
 function open() {
-  popup.value?.open();
+  isOpen.value = true;
 }
 
 defineExpose({ open });
 
 function confirmFeedback() {
-  popup.value?.close();
+  isOpen.value = false;
   void showSuccess(translate("feedback_form.confirmation"), 3000);
 }
 
 </script>
 
 <template>
-  <ModalDialog
-    ref="popup"
-    class="feedback-dialog"
-    heading-id="experience-feedback-heading"
-    close-label="Close feedback popup"
-  >
-    <div class="feedback-dialog__content">
-      <FeedbackSection
-        class="feedback-dialog__form"
-        @submitted="confirmFeedback"
-      />
-      <img
-        class="feedback-dialog__image"
-        :src="baristaImage"
-        alt="Barista"
-        width="281"
-        height="350"
-      />
-    </div>
-  </ModalDialog>
+  <div class="feedback-dialog">
+    <ModalDialog
+      :is-open="isOpen"
+      aria-labelledby="experience-feedback-heading"
+      close-label="Close feedback popup"
+      @closed="isOpen = false"
+    >
+      <div class="feedback-dialog__content">
+        <FeedbackSection
+          class="feedback-dialog__form"
+          @submitted="confirmFeedback"
+        />
+        <img
+          class="feedback-dialog__image"
+          :src="baristaImage"
+          alt="Barista"
+          width="281"
+          height="350"
+        />
+      </div>
+    </ModalDialog>
+  </div>
 </template>
 
 <style scoped lang="scss">
