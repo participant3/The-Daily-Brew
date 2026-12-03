@@ -64,7 +64,7 @@ onUnmounted(() => document.removeEventListener("pointerdown", onOutsidePress));
       :disabled="disabled"
       @click="toggle"
     >
-      <slot name="trigger" /> // this acts as a placeholder for any img
+      <slot name="trigger" />
     </button>
 
     <div

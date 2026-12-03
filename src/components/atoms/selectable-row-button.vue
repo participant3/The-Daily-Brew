@@ -1,4 +1,8 @@
+// I used this for the filterbutton options
+
 <script setup lang="ts">
+import { Check } from "lucide-vue-next";
+
 defineProps<{
   label: string;
   selected?: boolean;
@@ -16,7 +20,8 @@ defineProps<{
       <slot name="icon" />
       {{ label }}
     </span>
-    <span v-if="selected" aria-hidden="true">✓</span>
+
+    <Check v-if="selected" :size="18" aria-hidden="true" />
   </button>
 </template>
 

@@ -1,3 +1,5 @@
+// this is the button I used for cart
+
 <script setup lang="ts">
 import { Menu } from "lucide-vue-next";
 
@@ -40,5 +42,4 @@ defineProps<{ label: string }>();
   outline: 2px solid v.$color-primary;
   outline-offset: 2px;
 }
-
 </style>

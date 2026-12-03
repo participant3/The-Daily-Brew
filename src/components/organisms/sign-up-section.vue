@@ -2,7 +2,6 @@
 import { ref } from "vue";
 import { useAuthSubmit } from "../../composables/use-auth-submit";
 import { signUp } from "../../services/auth-service";
-import SignInUp from "../atoms/sign-in-up.vue";
 import SubmitButton from "../atoms/submit-button.vue";
 
 const emit = defineEmits<{ signIn: [] }>();
@@ -51,6 +50,20 @@ const { submit, submitting, errorMessage } = useAuthSubmit(async () => {
     <p v-if="errorMessage" role="alert">{{ errorMessage }}</p>
   </form>
   <div v-else>
-    <SignInUp label="Go to Sign In" active @click="emit('signIn')" />
+    <button type="button" class="go-to-sign-in" @click="emit('signIn')">
+      Go to Sign In
+    </button>
   </div>
 </template>
+
+<style scoped lang="scss">
+@use "../../styles/variables" as v;
+
+.go-to-sign-in {
+  padding: 12px 24px;
+  border: none;
+  border-radius: v.$radius-md;
+  background-color: v.$color-primary;
+  color: v.$color-white;
+}
+</style>

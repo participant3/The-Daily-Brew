@@ -14,7 +14,7 @@ const links = [
 const isOpen = ref(false);
 const menuToggle = useTemplateRef<HTMLButtonElement>("menuToggle");
 
-function closeOnEscape(event: KeyboardEvent) {
+function closeOnEscape() {
   if (!isOpen.value || !menuToggle.value?.getClientRects().length) return;
   isOpen.value = false;
   menuToggle.value.focus();
