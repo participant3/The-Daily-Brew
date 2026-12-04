@@ -39,19 +39,12 @@ cd The-Daily-Brew
 
 ### 2. Install dependencies
 
-```bash
-npm ci
-```
+npm install
 
 ### 3. Configure environment variables
 
 The application uses Reqres to fetch product data.
-
 Copy `.env.example` to `.env.local` in the repository root.
-
-```bash
-cp .env.example .env.local
-```
 
 Set the collection records URL and API key in `.env.local`.
 
