@@ -59,6 +59,7 @@ export const store = createStore({
       commit("setUser", user);
     },
 
+    // refreshes and get the new tokens
     async refreshAuth({ state, commit }) {
       const data = await refreshSession(state.refreshToken);
 

@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import CloseButton from "../atoms/close-button.vue";
+import { onMounted, onUnmounted } from "vue";
 
-defineProps<{
+const props = defineProps<{
   isOpen: boolean;
   title: string;
   closeLabel: string;
@@ -10,6 +11,20 @@ defineProps<{
 const emit = defineEmits<{
   closed: [];
 }>();
+
+function closeOnEscape(event: KeyboardEvent) {
+  if (event.key === "Escape" && props.isOpen) {
+    emit("closed");
+  }
+}
+
+onMounted(() => {
+  window.addEventListener("keydown", closeOnEscape);
+});
+
+onUnmounted(() => {
+  window.removeEventListener("keydown", closeOnEscape);
+});
 </script>
 
 <template>
