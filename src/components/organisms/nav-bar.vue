@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, useTemplateRef } from "vue"; // used to manage the reactive state of the hamburger menu
+import { ref, onMounted, onUnmounted } from "vue"; // used to manage the reactive state of the hamburger menu
 import { translate } from "../../../utils/i18n";
 import LanguageButton from "../molecules/language-button.vue";
 import ProfileDropdown from "../molecules/profile-dropdown.vue";
@@ -12,13 +12,20 @@ const links = [
 ];
 
 const isOpen = ref(false);
-const menuToggle = useTemplateRef<HTMLButtonElement>("menuToggle");
 
-function closeOnEscape() {
-  if (!isOpen.value || !menuToggle.value?.getClientRects().length) return;
-  isOpen.value = false;
-  menuToggle.value.focus();
+function closeOnEscape(event: KeyboardEvent) {
+  if (event.key === "Escape" && isOpen.value) {
+    isOpen.value = false;
+  }
 }
+
+onMounted(() => {
+  window.addEventListener("keydown", closeOnEscape);
+});
+
+onUnmounted(() => {
+  window.removeEventListener("keydown", closeOnEscape);
+});
 </script>
 
 <template>
