@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Trash2 } from "lucide-vue-next";
 import { computed } from "vue";
-import { translate } from "../../../utils/i18n";
+import { language, translate } from "../../../utils/i18n";
 import type { Product } from "../../types/product";
 import ExploreButton from "../atoms/explore-button.vue";
 import SectionDivider from "../atoms/section-divider.vue";
@@ -17,6 +17,16 @@ const emit = defineEmits<{
   removeItem: [productId: string];
   closed: [];
 }>();
+
+const formattedDate = computed(() => {
+  if (!props.isOpen) return "";
+
+  return new Date().toLocaleDateString(language.value, {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  });
+});
 
 const lines = computed(() =>
   props.items.map((item) => {
@@ -40,11 +50,13 @@ function formatPrice(cents: number) {
 
 <template>
   <ModalDialog
+    class="order-cart-drawer"
     :is-open="props.isOpen"
     :title="translate('product_order.cart')"
     :close-label="translate('product_order.close_cart')"
     @closed="emit('closed')"
   >
+    <p class="order-cart__date">{{ formattedDate }}</p>
     <SectionDivider class="order-cart__divider" />
 
     <div class="order-cart__body">
@@ -101,6 +113,10 @@ function formatPrice(cents: number) {
 <style scoped lang="scss">
 @use "../../styles/variables" as v;
 
+.order-cart-drawer {
+  box-shadow: -8px 0 28px rgba(v.$color-primary, 0.22);
+}
+
 :deep(.order-cart) {
   --modal-width: 400px;
   --modal-padding: #{v.$spacing-lg};
@@ -119,6 +135,11 @@ function formatPrice(cents: number) {
 
   display: flex;
   flex-direction: column;
+}
+
+.order-cart__date {
+  margin-top: v.$spacing-xs;
+  font-size: 14px;
 }
 
 .order-cart__divider {

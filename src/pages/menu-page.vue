@@ -9,6 +9,7 @@ import OrderCart from "../components/organisms/order-cart.vue";
 import ProductGrid from "../components/organisms/product-grid.vue";
 import { getProducts } from "../services/product-service";
 import type { Product, ProductCategory } from "../types/product";
+import { store } from "../../stores/auth-store";
 
 const products = ref<Product[]>([]);
 const loading = ref(true);
@@ -31,6 +32,8 @@ function addToCart(productId: string, quantity: number) {
 }
 
 function placeOrder() {
+  const user = store.state.user;
+
   if (cartQuantities.value.size === 0) return;
 
   for (const product of products.value) {

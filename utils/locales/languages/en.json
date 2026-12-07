@@ -68,7 +68,8 @@
     "quantity": "Quantity",
     "decrease": "Decrease quantity",
     "increase": "Increase quantity",
-    "place_order": "Place Order",
+    "place_order": "Place order",
+    "add_cart": "Add to cart",
     "cart": "Your Cart",
     "view_cart": "View Cart",
     "close_cart": "Close cart",
@@ -86,7 +87,8 @@
     "available_one": "available",
     "pastries": "PASTRIES",
     "tea": "TEA",
-    "coffee": "COFFEE"
+    "coffee": "COFFEE",
+    "date": "Date"
   },
 
   "products": {

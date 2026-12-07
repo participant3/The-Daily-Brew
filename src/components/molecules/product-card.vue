@@ -79,7 +79,7 @@ function placeOrder() {
       <SubmitButton
         :disabled="quantity < 1 || quantity > product.availableQuantity"
       >
-        {{ translate("product_order.place_order") }}
+        {{ translate("product_order.add_cart") }}
       </SubmitButton>
     </form>
   </article>
