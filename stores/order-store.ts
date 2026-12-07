@@ -1,38 +1,45 @@
-import { createStore } from "veux";
+import { createStore } from "vuex";
 import type { Order } from "../src/types/order";
+
 export const orderStore = createStore({
   state: {
-    orders: [] as Order,
+    orders: [] as Order[],
   },
 
   getters: {
-    getUserOrder: (state) => (userID: number) => {
-      return state.orders.filter((order) => order.userID === userID);
-    },
+    getPurchasedQuantity: (state) => (productId: string) =>
+      state.orders.reduce(
+        (total, order) =>
+          order.items.reduce(
+            (quantity, item) =>
+              item.productId === productId ? quantity + item.quantity : quantity,
+            total,
+          ),
+        0,
+      ),
   },
 
   mutations: {
-    addOrder(state, order: Order[]) {
-      state.orders.push(order);
-    },
-
     setOrders(state, orders: Order[]) {
       state.orders = orders;
+    },
+
+    addOrder(state, order: Order) {
+      state.orders.push(order);
     },
   },
 
   actions: {
     saveOrder({ commit, state }, order: Order) {
+      localStorage.setItem("orders", JSON.stringify([...state.orders, order]));
       commit("addOrder", order);
-
-      localStorage.setItem("orders", JSON.stringify(state.orders));
     },
 
     restoreOrders({ commit }) {
-      const stored = localStorage.getItem("orders");
+      const storedOrders = localStorage.getItem("orders");
 
-      if (stored) {
-        commit("setOrders", JSON.parse(stored));
+      if (storedOrders) {
+        commit("setOrders", JSON.parse(storedOrders));
       }
     },
   },

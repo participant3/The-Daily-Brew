@@ -9,6 +9,9 @@ import OrderCart from "../components/organisms/order-cart.vue";
 import ProductGrid from "../components/organisms/product-grid.vue";
 import { getProducts } from "../services/product-service";
 import type { Product, ProductCategory } from "../types/product";
+import type { Order } from "../types/order";
+import { cartStore } from "../../stores/cart-store";
+import { orderStore } from "../../stores/order-store";
 import { store } from "../../stores/auth-store";
 
 const products = ref<Product[]>([]);
@@ -17,46 +20,135 @@ const errorMessage = ref("");
 const searchQuery = ref("");
 const selectedCategory = ref<ProductCategory | "all">("all");
 const isCartOpen = ref(false);
-const cartQuantities = ref(new Map<string, number>());
+const isPlacingOrder = ref(false);
 
+// Get the quantity of a product in the cart
+function getCartQuantity(productId: string) {
+  const item = cartStore.state.cartItems.find(
+    (item) => item.productId === productId,
+  );
+  return item?.quantity ?? 0;
+}
+
+// Calculate remaining product availability
+function getAvailableQuantity(product: Product) {
+  const purchasedQuantity = orderStore.getters.getPurchasedQuantity(product.id);
+  return Math.max(0, product.availableQuantity - purchasedQuantity);
+}
+
+// Add a product to the cart
 function addToCart(productId: string, quantity: number) {
-  const product = products.value.find(({ id }) => id === productId);
-  const newQuantity = (cartQuantities.value.get(productId) ?? 0) + quantity;
+  const product = products.value.find((product) => product.id === productId);
 
-  if (!product || quantity < 1 || newQuantity > product.availableQuantity) {
-    return;
-  }
+  if (!product || !Number.isInteger(quantity) || quantity < 1) return;
+  if (isPlacingOrder.value) return;
 
-  cartQuantities.value.set(productId, newQuantity);
+  const currentQuantity = getCartQuantity(productId);
+
+  if (currentQuantity + quantity > getAvailableQuantity(product)) return;
+
+  cartStore.commit("addToCart", {
+    productId: product.id,
+    name: product.name,
+    price: product.price,
+    quantity,
+  });
+  cartStore.dispatch("saveCart");
+  // opens the cart
   isCartOpen.value = true;
 }
 
-function placeOrder() {
-  const user = store.state.user;
-
-  if (cartQuantities.value.size === 0) return;
-
-  for (const product of products.value) {
-    const quantity = cartQuantities.value.get(product.id) ?? 0;
-
-    product.availableQuantity = product.availableQuantity - quantity;
-  }
-
-  cartQuantities.value.clear();
-  isCartOpen.value = false;
-
-  toast.success(translate("product_order.confirmation"), {
-    position: toast.POSITION.TOP_RIGHT,
-    autoClose: 4000,
-    hideProgressBar: true,
-  });
+// Remove a product from the cart
+function removeFromCart(productId: string) {
+  if (isPlacingOrder.value) return;
+  cartStore.commit("removeItem", productId);
+  cartStore.dispatch("saveCart");
 }
 
+// Place an order
+async function placeOrder() {
+  if (isPlacingOrder.value) return;
+  const user = store.state.user;
+  if (!user) {
+    isCartOpen.value = false;
+    toast.info("Please sign in to place an order.");
+    store.commit("setAuthMode", "sign-in");
+
+    return;
+  }
+
+  if (cartStore.state.cartItems.length === 0) return;
+
+  if (
+    loading.value ||
+    errorMessage.value ||
+    cartItems.value.length !== cartStore.state.cartItems.length ||
+    cartItems.value.some(
+      ({ product, quantity }) =>
+        !Number.isInteger(quantity) ||
+        quantity < 1 ||
+        quantity > getAvailableQuantity(product),
+    )
+  ) {
+    toast.error("Please check your cart and product availability.");
+    return;
+  }
+
+  const order: Order = {
+    id: crypto.randomUUID(),
+    userID: user.id,
+    date: new Date().toISOString(),
+
+    items: cartItems.value.map(({ product, quantity }) => ({
+      productId: product.id,
+      name: product.name,
+      price: product.price,
+      quantity,
+    })),
+
+    totalAmount: cartItems.value.reduce(
+      (total, item) => total + item.product.price * item.quantity,
+      0,
+    ),
+  };
+
+  isPlacingOrder.value = true;
+
+  try {
+    await orderStore.dispatch("saveOrder", order);
+  } catch (error) {
+    toast.error("Unable to save your order.");
+    console.error(error);
+    isPlacingOrder.value = false;
+    return;
+  }
+
+  cartStore.commit("clearCart");
+  isCartOpen.value = false;
+
+  try {
+    await cartStore.dispatch("saveCart");
+
+    toast.success(translate("product_order.confirmation"), {
+      position: toast.POSITION.TOP_RIGHT,
+      autoClose: 4000,
+      hideProgressBar: true,
+    });
+  } catch (error) {
+    toast.error("Order saved, but unable to update the saved cart.");
+    console.error(error);
+  } finally {
+    isPlacingOrder.value = false;
+  }
+}
+
+// Translate product information
 const allAvailableProducts = computed(() =>
   products.value.map((product) => {
     if (!product.key) return product;
 
     const key = `products.${product.key}`;
+
     return {
       ...product,
       name: translate(`${key}.name`, product.name),
@@ -65,22 +157,25 @@ const allAvailableProducts = computed(() =>
   }),
 );
 
+// Retrieve products currently in the cart
 const cartItems = computed(() =>
   allAvailableProducts.value
-    .filter((product) => cartQuantities.value.has(product.id))
+    .filter((product) => getCartQuantity(product.id) > 0)
     .map((product) => ({
       product: product,
-      quantity: cartQuantities.value.get(product.id) ?? 0,
+      quantity: getCartQuantity(product.id),
     })),
 );
 
+// Calculate the total number of items in the cart
 const cartCount = computed(() =>
-  cartItems.value.reduce((sum, item) => sum + item.quantity, 0),
+  cartStore.state.cartItems.reduce((sum, item) => sum + item.quantity, 0),
 );
 
-// Search feature
+// Search and category filtering
 const filteredProducts = computed(() => {
   const query = searchQuery.value.trim().toLowerCase();
+
   return allAvailableProducts.value
     .filter(
       (product) =>
@@ -90,11 +185,14 @@ const filteredProducts = computed(() => {
     )
     .map((product) => ({
       ...product,
-      availableQuantity:
-        product.availableQuantity - (cartQuantities.value.get(product.id) ?? 0),
+      availableQuantity: Math.max(
+        0,
+        getAvailableQuantity(product) - getCartQuantity(product.id),
+      ),
     }));
 });
 
+// Fetch products from the API
 async function loadProducts() {
   loading.value = true;
   errorMessage.value = "";
@@ -115,6 +213,7 @@ onMounted(loadProducts);
 <template>
   <main class="menu">
     <Snowfall />
+
     <header class="menu__header">
       <h1>{{ translate("descriptor_words.our_menu") }}</h1>
 
@@ -128,23 +227,28 @@ onMounted(loadProducts);
     </header>
 
     <p v-if="loading" class="menu__status" role="status">Loading the menu…</p>
+
     <div v-else-if="errorMessage" class="menu__status">
       <p role="alert">{{ errorMessage }}</p>
       <button type="button" @click="loadProducts">Try again</button>
     </div>
+
     <p v-else-if="!products.length" class="menu__status" role="status">
       No products are currently available.
     </p>
+
     <p v-else-if="!filteredProducts.length" class="menu__status" role="status">
       No products match your filters.
     </p>
+
     <ProductGrid v-else :products="filteredProducts" @place-order="addToCart" />
+
     <OrderCart
       :is-open="isCartOpen"
       :items="cartItems"
       @closed="isCartOpen = false"
       @place-order="placeOrder"
-      @remove-item="cartQuantities.delete($event)"
+      @remove-item="removeFromCart"
     />
   </main>
 </template>

@@ -8,7 +8,11 @@
     "incorrect_details": "Datos incorrectos",
     "sign_up_failed": "No se pudo completar el registro. Inténtalo de nuevo.",
     "go_to_sign_in": "Ir a iniciar sesión",
-    "close_dialog": "Cerrar el panel de cuenta"
+    "close_dialog": "Cerrar el panel de cuenta",
+    "no_account": "¿No tienes una cuenta?",
+    "sign_in": "¡Inicia sesión!",
+    "sign_up": "¡Regístrate!",
+    "already_have_account": "¿Ya tienes una cuenta?"
   },
   "navbar": {
     "home": "INICIO",
@@ -77,7 +81,9 @@
     "remove_item": "Quitar del carrito",
     "empty_cart": "Tu carrito está vacío.",
     "total": "Total",
-    "confirmation": "¡Pedido realizado! Recoge tu pedido en el mostrador"
+    "confirmation": "¡Pedido realizado! Recoge tu pedido en el mostrador",
+    "subtotal": "Subtotal",
+    "tax": "Impuesto"
   },
 
   "descriptor_words": {

@@ -53,7 +53,7 @@ onUnmounted(() => {
   height: 100dvh;
   box-sizing: border-box;
   padding: v.$spacing-lg;
-  background: #d8c5a1;
+  background: var(--side-drawer-background, #d8c5a1);
   z-index: 1000;
 
   display: flex;

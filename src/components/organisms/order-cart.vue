@@ -43,6 +43,14 @@ const total = computed(() => {
   return sum;
 });
 
+const tax = computed(() => {
+  return total.value * 0.06;
+});
+
+const amountToPay = computed(() => {
+  return total.value + tax.value;
+});
+
 function formatPrice(cents: number) {
   return `RM ${(cents / 100).toFixed(2)}`;
 }
@@ -95,8 +103,22 @@ function formatPrice(cents: number) {
       <SectionDivider class="order-cart__divider" />
 
       <div class="order-cart__total">
+        <span>{{ translate("product_order.subtotal") }}</span>
+        <span>{{ formatPrice(total) }}</span>
+      </div>
+
+      <div class="order-cart__total">
+        <span>{{ translate("product_order.tax") }} (6%)</span>
+        <span>{{ formatPrice(tax) }}</span>
+      </div>
+
+      <SectionDivider class="order-cart__divider" />
+
+      <div class="order-cart__total">
         <strong>{{ translate("product_order.total") }}</strong>
-        <strong aria-live="polite">{{ formatPrice(total) }}</strong>
+        <strong aria-live="polite">
+          {{ formatPrice(amountToPay) }}
+        </strong>
       </div>
 
       <ExploreButton
@@ -114,7 +136,8 @@ function formatPrice(cents: number) {
 @use "../../styles/variables" as v;
 
 .order-cart-drawer {
-  box-shadow: -8px 0 28px rgba(v.$color-primary, 0.22);
+  --side-drawer-background: #efe2ca;
+  box-shadow: -8px 0 28px rgba(v.$color-primary, 0.5);
 }
 
 :deep(.order-cart) {
@@ -131,7 +154,6 @@ function formatPrice(cents: number) {
   max-width: 100%;
   box-sizing: border-box;
   border-radius: v.$radius-lg 0 0 v.$radius-lg;
-  background: #d8c5a1;
 
   display: flex;
   flex-direction: column;

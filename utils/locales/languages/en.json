@@ -8,8 +8,13 @@
     "incorrect_details": "Incorrect details",
     "sign_up_failed": "Sign-up failed. Please try again.",
     "go_to_sign_in": "Go to Sign In",
-    "close_dialog": "Close account dialog"
+    "close_dialog": "Close account dialog",
+    "no_account": "Dont have an account?",
+    "sign_in": "Sign In!",
+    "sign_up": "Sign Up!",
+    "already_have_account": "Already have an account?"
   },
+
   "navbar": {
     "home": "HOME",
     "menu": "MENU",
@@ -76,7 +81,9 @@
     "remove_item": "Remove from cart",
     "empty_cart": "Your cart is empty.",
     "total": "Total",
-    "confirmation": "Order placed! Collect your order at the counter"
+    "confirmation": "Order placed! Collect your order at the counter",
+    "subtotal": "Subtotal",
+    "tax": "Tax"
   },
 
   "descriptor_words": {

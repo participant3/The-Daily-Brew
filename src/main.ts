@@ -1,5 +1,8 @@
 import { createApp } from "vue";
 import { store } from "../stores/auth-store";
+import { cartStore } from "../stores/cart-store";
+import { orderStore } from "../stores/order-store";
+
 import i18next from "i18next";
 
 import en from "../utils/locales/languages/en.json";
@@ -21,6 +24,8 @@ async function startApp() {
   });
 
   await store.dispatch("restoreSession");
+  orderStore.dispatch("restoreOrders");
+  cartStore.dispatch("restoreCart");
 
   createApp(App).use(store).use(router).mount("#app");
 }

@@ -4,6 +4,7 @@ import { ref } from "vue";
 import { store } from "../../../stores/auth-store";
 import { useAuthSubmit } from "../../composables/use-auth-submit";
 import SubmitButton from "../atoms/submit-button.vue";
+import SectionDivider from "../atoms/section-divider.vue";
 
 const emit = defineEmits<{ signedIn: [] }>();
 const username = ref("");
@@ -46,6 +47,34 @@ const { submit, submitting, errorMessage } = useAuthSubmit(async () => {
       {{ translate(submitting ? "auth.signing_in" : "navbar.sign_in") }}
     </SubmitButton>
 
+    <SectionDivider class="order-cart__divider" />
+
+    <div class="auth-dialog__switch">
+      <span>{{ translate("auth.no_account") }}</span>
+      <a
+        href="#"
+        class="auth-dialog__switch-link"
+        @click.prevent="store.commit('setAuthMode', 'sign-up')"
+      >
+        {{ translate("auth.sign_up") }}
+      </a>
+    </div>
+
     <p v-if="errorMessage" role="alert">{{ translate(errorMessage) }}</p>
   </form>
 </template>
+
+<style scoped lang="scss">
+@use "../../styles/variables" as v;
+
+.auth-dialog__switch-link {
+  font-weight: bold;
+  margin-left: 1.5%;
+  color: v.$color-primary;
+  text-decoration: underline;
+  &:hover {
+    color: #1a5fb3;
+  }
+  cursor: pointer;
+}
+</style>

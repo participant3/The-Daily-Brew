@@ -4,6 +4,7 @@ import { translate } from "../../../utils/i18n";
 import { useAuthSubmit } from "../../composables/use-auth-submit";
 import { signUp } from "../../services/auth-service";
 import SubmitButton from "../atoms/submit-button.vue";
+import SectionDivider from "../atoms/section-divider.vue";
 
 const emit = defineEmits<{ signIn: [] }>();
 const firstName = ref("");
@@ -57,6 +58,20 @@ const { submit, submitting, errorMessage } = useAuthSubmit(async () => {
     >
       {{ translate(submitting ? "auth.signing_up" : "navbar.sign_up") }}
     </SubmitButton>
+
+    <SectionDivider class="order-cart__divider" />
+
+    <div class="auth-dialog__switch">
+      <span>{{ translate("auth.already_have_account") }}</span>
+      <a
+        href="#"
+        class="auth-dialog__switch-link"
+        @click.prevent="emit('signIn')"
+      >
+        {{ translate("auth.sign_in") }}
+      </a>
+    </div>
+
     <p v-if="errorMessage" role="alert">{{ translate(errorMessage) }}</p>
   </form>
   <div v-else>
@@ -75,5 +90,17 @@ const { submit, submitting, errorMessage } = useAuthSubmit(async () => {
   border-radius: v.$radius-md;
   background-color: v.$color-primary;
   color: v.$color-white;
+}
+
+.auth-dialog__switch-link {
+  font-weight: bold;
+  margin-left: 1.5%;
+  color: v.$color-primary;
+  text-decoration: underline;
+  cursor: pointer;
+
+  &:hover {
+    color: #2563eb;
+  }
 }
 </style>
