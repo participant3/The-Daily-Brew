@@ -14,10 +14,17 @@
     "sign_up": "¡Regístrate!",
     "already_have_account": "¿Ya tienes una cuenta?"
   },
+  "profile": {
+    "previous_orders": "Pedidos anteriores",
+    "no_orders": "No has comprado nada en The Daily Brew.",
+    "go_to_menu": "Ir al menú",
+    "order_total": "Total",
+    "each": "por unidad"
+  },
   "navbar": {
     "home": "INICIO",
     "menu": "MENÚ",
-    "reviews": "RESEÑAS",
+    "our_store": "NUESTRA TIENDA",
     "language": "Idioma",
     "choose_language": "Elegir idioma",
     "user_profile": "Perfil de usuario",

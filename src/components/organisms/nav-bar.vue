@@ -8,7 +8,7 @@ import ProfileDropdown from "../molecules/profile-dropdown.vue";
 const links = [
   { to: "/", label: "navbar.home" },
   { to: "/menu", label: "navbar.menu" },
-  { to: "/#reviews", label: "navbar.reviews" },
+  { to: "/store", label: "navbar.our_store" },
 ];
 
 const isOpen = ref(false);

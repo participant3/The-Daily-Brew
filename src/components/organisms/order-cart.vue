@@ -2,6 +2,7 @@
 import { Trash2 } from "lucide-vue-next";
 import { computed } from "vue";
 import { language, translate } from "../../../utils/i18n";
+import { getOrderTax } from "../../../utils/order-totals";
 import type { Product } from "../../types/product";
 import ExploreButton from "../atoms/explore-button.vue";
 import SectionDivider from "../atoms/section-divider.vue";
@@ -44,7 +45,7 @@ const total = computed(() => {
 });
 
 const tax = computed(() => {
-  return total.value * 0.06;
+  return getOrderTax(total.value);
 });
 
 const amountToPay = computed(() => {

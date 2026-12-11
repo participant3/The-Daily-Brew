@@ -19,6 +19,11 @@ watch(demoUserImage, () => {
   imageFailed.value = false;
 });
 
+function goToProfile(close: () => void) {
+  close();
+  void router.push({ name: "order-history" });
+}
+
 function signOutAndGoHome(close: () => void) {
   close();
   void store.dispatch("signOut");
@@ -49,11 +54,16 @@ function signOutAndGoHome(close: () => void) {
     </template>
 
     <template #default="{ close }">
-      <SelectableRowButton
-        v-if="store.getters.isAuthenticated"
-        :label="translate('navbar.sign_out')"
-        @click="signOutAndGoHome(close)"
-      />
+      <template v-if="store.getters.isAuthenticated">
+        <SelectableRowButton
+          :label="translate('navbar.profile')"
+          @click="goToProfile(close)"
+        />
+        <SelectableRowButton
+          :label="translate('navbar.sign_out')"
+          @click="signOutAndGoHome(close)"
+        />
+      </template>
 
       <template v-else>
         <SelectableRowButton

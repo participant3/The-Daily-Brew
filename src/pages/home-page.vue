@@ -2,7 +2,6 @@
 import { useTemplateRef } from "vue";
 import FeedbackDialog from "../components/organisms/feedback-dialog.vue";
 import IntroSection from "../components/organisms/intro-section.vue";
-import ReviewCarousel from "../components/organisms/review-carousel.vue";
 
 const feedbackDialog =
   useTemplateRef<InstanceType<typeof FeedbackDialog>>("feedbackDialog");
@@ -10,6 +9,6 @@ const feedbackDialog =
 
 <template>
   <IntroSection />
-  <ReviewCarousel @open-feedback="feedbackDialog?.open()" />
+  <RouterView @open-feedback="feedbackDialog?.open()" />
   <FeedbackDialog ref="feedbackDialog" />
 </template>

@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import { computed, ref, onMounted } from "vue";
+import { useRouter } from "vue-router";
 import { toast } from "vue3-toastify";
 import "vue3-toastify/dist/index.css";
 import { translate } from "../../utils/i18n";
+import { getOrderSubtotal, getOrderTax } from "../../utils/order-totals";
 import Snowfall from "../components/atoms/snowfall.vue";
 import MenuFilters from "../components/organisms/menu-filters.vue";
 import OrderCart from "../components/organisms/order-cart.vue";
@@ -14,6 +16,7 @@ import { cartStore } from "../../stores/cart-store";
 import { orderStore } from "../../stores/order-store";
 import { store } from "../../stores/auth-store";
 
+const router = useRouter();
 const products = ref<Product[]>([]);
 const loading = ref(true);
 const errorMessage = ref("");
@@ -94,22 +97,23 @@ async function placeOrder() {
     return;
   }
 
+  const items = cartItems.value.map(({ product, quantity }) => ({
+    productId: product.id,
+    name: product.name,
+    price: product.price,
+    quantity,
+  }));
+  const subtotal = getOrderSubtotal(items);
+  const tax = getOrderTax(subtotal);
+
   const order: Order = {
     id: crypto.randomUUID(),
     userID: user.id,
     date: new Date().toISOString(),
 
-    items: cartItems.value.map(({ product, quantity }) => ({
-      productId: product.id,
-      name: product.name,
-      price: product.price,
-      quantity,
-    })),
-
-    totalAmount: cartItems.value.reduce(
-      (total, item) => total + item.product.price * item.quantity,
-      0,
-    ),
+    items,
+    taxAmount: tax / 100,
+    totalAmount: (subtotal + tax) / 100,
   };
 
   isPlacingOrder.value = true;
@@ -140,6 +144,8 @@ async function placeOrder() {
   } finally {
     isPlacingOrder.value = false;
   }
+
+  await router.push({ name: "home" });
 }
 
 // Translate product information

@@ -5,5 +5,6 @@ export interface Order {
   userID: number;
   date: string;
   items: OrderItem[];
+  taxAmount?: number;
   totalAmount: number;
 }

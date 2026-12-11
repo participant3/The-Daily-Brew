@@ -1,40 +1,46 @@
-import { createRouter, createWebHistory } from 'vue-router'
+import { createRouter, createWebHistory } from "vue-router";
 
-import HomePage from '../pages/home-page.vue'
-import MenuPage from '../pages/menu-page.vue'
-import OurStore from '../pages/our-store.vue'
+import OrderHistory from "../components/organisms/order-history.vue";
+import ReviewCarousel from "../components/organisms/review-carousel.vue";
+import HomePage from "../pages/home-page.vue";
+import MenuPage from "../pages/menu-page.vue";
+import OurStore from "../pages/our-store.vue";
+import Profile from "../pages/profile_page.vue";
 
 const router = createRouter({
-    history: createWebHistory(),
+  history: createWebHistory(),
 
-    scrollBehavior(to, _from, savedPosition) {
-        if (savedPosition) return savedPosition
-
-        if (to.hash === '#reviews') {
-            const headerHeight = document.querySelector('.nav-bar')?.getBoundingClientRect().height ?? 0
-            return { el: to.hash, top: headerHeight }
-        }
-
-        return { top: 0 }
+  routes: [
+    {
+      path: "/",
+      component: HomePage,
+      children: [
+        { path: "", name: "home", component: ReviewCarousel },
+        { path: "reviews", name: "reviews", component: ReviewCarousel },
+      ],
     },
+    {
+      path: "/menu",
+      name: "menu",
+      component: MenuPage,
+    },
+    {
+      path: "/store",
+      name: "our-store",
+      component: OurStore,
+    },
+    {
+      path: "/profile",
+      component: Profile,
+      children: [
+        { path: "order-history", name: "order-history", component: OrderHistory },
+      ],
+    },
+    {
+      path: "/menu/profile",
+      redirect: { name: "order-history" },
+    },
+  ],
+});
 
-    routes: [
-        {
-            path: '/',
-            name: 'home',
-            component: HomePage
-        },
-        {
-            path: '/menu',
-            name: 'menu',
-            component: MenuPage
-        },
-        {
-            path: '/store',
-            name: 'store',
-            component: OurStore
-        }
-    ]
-})
-
-export default router
+export default router;

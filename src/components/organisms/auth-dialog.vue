@@ -14,7 +14,13 @@ function close() {
   <div class="auth-dialog">
     <ModalDialog
       :is-open="store.state.authMode !== null"
-      :title="translate(store.state.authMode === 'sign-up' ? 'navbar.sign_up' : 'navbar.sign_in')"
+      :title="
+        translate(
+          store.state.authMode === 'sign-up'
+            ? 'navbar.sign_up'
+            : 'navbar.sign_in',
+        )
+      "
       :close-label="translate('auth.close_dialog')"
       @closed="close"
     >
@@ -39,7 +45,8 @@ function close() {
     gap: v.$spacing-lg;
     overflow-y: auto;
     border-inline-start: 1px solid v.$color-secondary;
-    box-shadow: -8px 0 28px rgba(v.$color-primary, 0.22),
+    box-shadow:
+      -8px 0 28px rgba(v.$color-primary, 0.22),
       inset 1px 0 rgba(v.$color-white, 0.55);
   }
 

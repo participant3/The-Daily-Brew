@@ -15,17 +15,24 @@
     "already_have_account": "Already have an account?"
   },
 
+  "profile": {
+    "previous_orders": "Previous orders",
+    "no_orders": "You have not purchased anything from The Daily Brew.",
+    "go_to_menu": "Go to Menu Page",
+    "order_total": "Total",
+    "each": "each"
+  },
   "navbar": {
     "home": "HOME",
     "menu": "MENU",
-    "reviews": "REVIEWS",
+    "our_store": "OUR STORE",
     "language": "Language",
     "choose_language": "Choose Language",
     "user_profile": "User Profile",
     "profile": "Profile",
     "sign_in": "Sign In",
     "sign_up": "Sign Up",
-    "sign_out": "Sign Out"
+    "sign_out": "Log out"
   },
   "intro_section": {
     "hook": "FRESHLY BREWED EVERY DAY.",

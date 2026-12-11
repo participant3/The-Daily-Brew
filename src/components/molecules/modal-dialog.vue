@@ -19,6 +19,7 @@ function closeOnEscape(event: KeyboardEvent) {
 }
 
 onMounted(() => {
+
   window.addEventListener("keydown", closeOnEscape);
 });
 

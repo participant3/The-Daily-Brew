@@ -41,8 +41,17 @@ function onOutsidePress(event: PointerEvent) {
   }
 }
 
-//dropdown component has mounted, this listens to mouse events
-onMounted(() => document.addEventListener("pointerdown", onOutsidePress));
+onMounted(() => {
+  console.log("Dropdown component has mounted");
+
+  document.addEventListener("pointerdown", onOutsidePress);
+
+  console.log("Pointerdown event listener has been registered");
+});
+
+
+
+
 onUnmounted(() => document.removeEventListener("pointerdown", onOutsidePress));
 </script>
 

@@ -7,6 +7,9 @@ export const orderStore = createStore({
   },
 
   getters: {
+    getOrdersByUser: (state) => (userId: number) =>
+      state.orders.filter((order) => order.userID === userId),
+
     getPurchasedQuantity: (state) => (productId: string) =>
       state.orders.reduce(
         (total, order) =>
