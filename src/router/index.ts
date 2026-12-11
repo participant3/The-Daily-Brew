@@ -1,7 +1,5 @@
 import { createRouter, createWebHistory } from "vue-router";
 
-import OrderHistory from "../components/organisms/order-history.vue";
-import ReviewCarousel from "../components/organisms/review-carousel.vue";
 import Profile from "../pages/profile_page.vue";
 
 const router = createRouter({
@@ -10,11 +8,8 @@ const router = createRouter({
   routes: [
     {
       path: "/",
+      name: "home",
       component: () => import("../pages/home-page.vue"),
-      children: [
-        { path: "", name: "home", component: ReviewCarousel },
-        { path: "reviews", name: "reviews", component: ReviewCarousel },
-      ],
     },
     {
       path: "/menu",

@@ -2,8 +2,15 @@
 import { translate } from "../../../utils/i18n";
 import { store } from "../../../stores/auth-store";
 import ModalDialog from "../molecules/modal-dialog.vue";
-import SignInSection from "./sign-in-section.vue";
-import SignUpSection from "./sign-up-section.vue";
+
+import { defineAsyncComponent } from "vue";
+const SignInSection = defineAsyncComponent (
+  () => import("./sign-in-section.vue"));
+
+
+const SignUpSection = defineAsyncComponent(
+  () => import("./sign-up-section.vue")
+)
 
 function close() {
   store.commit("setAuthMode", null);
