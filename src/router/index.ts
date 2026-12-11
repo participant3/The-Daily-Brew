@@ -2,9 +2,6 @@ import { createRouter, createWebHistory } from "vue-router";
 
 import OrderHistory from "../components/organisms/order-history.vue";
 import ReviewCarousel from "../components/organisms/review-carousel.vue";
-import HomePage from "../pages/home-page.vue";
-import MenuPage from "../pages/menu-page.vue";
-import OurStore from "../pages/our-store.vue";
 import Profile from "../pages/profile_page.vue";
 
 const router = createRouter({
@@ -13,7 +10,7 @@ const router = createRouter({
   routes: [
     {
       path: "/",
-      component: HomePage,
+      component: () => import("../pages/home-page.vue"),
       children: [
         { path: "", name: "home", component: ReviewCarousel },
         { path: "reviews", name: "reviews", component: ReviewCarousel },
@@ -22,18 +19,20 @@ const router = createRouter({
     {
       path: "/menu",
       name: "menu",
-      component: MenuPage,
+      component: () => import("../pages/menu-page.vue"),
     },
     {
       path: "/store",
       name: "our-store",
-      component: OurStore,
+      component: () => import("../pages/our-store.vue"),
     },
     {
       path: "/profile",
       component: Profile,
       children: [
-        { path: "order-history", name: "order-history", component: OrderHistory },
+        { path: "order-history", 
+          name: "order-history", 
+          component: () => import("../components/organisms/order-history.vue") },
       ],
     },
     {

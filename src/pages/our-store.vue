@@ -1,5 +1,8 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import OurStore from "../components/organisms/our-store.vue";
+
+</script>
 
 <template>
-  <h1>Our Store</h1>
+  <OurStore/>
 </template>
