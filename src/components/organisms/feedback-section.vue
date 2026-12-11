@@ -1,18 +1,13 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
+import { store } from "../../../stores/auth-store";
+import { feedbackStore } from "../../../stores/feedback-store";
 import { translate } from "../../../utils/i18n.ts";
 import SubmitButton from "../atoms/submit-button.vue";
 import RatingSelector from "../molecules/rating-selector.vue";
-import type { Feedback } from "../../types/feedback";
+import { feedbackQuestions, type Feedback } from "../../types/feedback";
 
 const emit = defineEmits<{ submitted: [] }>();
-
-const questions = [
-  { field: "starCount", label: "feedback_form.question_one" },
-  { field: "rateAmbience", label: "feedback_form.question_two" },
-  { field: "rateQuality", label: "feedback_form.question_three" },
-  { field: "rateService", label: "feedback_form.question_four" },
-] as const;
 
 const initialFeedback: Feedback = {
   starCount: 0,
@@ -23,11 +18,34 @@ const initialFeedback: Feedback = {
 };
 
 const feedback = ref<Feedback>({ ...initialFeedback });
-const canSubmit = computed(() => questions.every(({ field }) => feedback.value[field] > 0));
+const isSubmitting = ref(false);
+const saveFailed = ref(false);
+const canSubmit = computed(() =>
+  feedbackQuestions.every(({ field }) => feedback.value[field] > 0),
+);
 
-function submitFeedback() {
-  if (!canSubmit.value) return;
+async function submitFeedback() {
+  if (!canSubmit.value || isSubmitting.value) return;
 
+  saveFailed.value = false;
+  const user = store.state.user;
+  if (user) {
+    isSubmitting.value = true;
+    try {
+      await feedbackStore.dispatch("saveFeedback", {
+        ...feedback.value,
+        feedback: feedback.value.feedback.trim(),
+        id: crypto.randomUUID(),
+        userID: user.id,
+        date: new Date().toISOString(),
+      });
+    } catch {
+      saveFailed.value = true;
+      return;
+    } finally {
+      isSubmitting.value = false;
+    }
+  }
   feedback.value = { ...initialFeedback };
   emit("submitted");
 }
@@ -36,7 +54,7 @@ function submitFeedback() {
 <template>
   <form class="feedback-section" @submit.prevent="submitFeedback">
     <RatingSelector
-      v-for="question in questions"
+      v-for="question in feedbackQuestions"
       :key="question.field"
       v-model="feedback[question.field]"
       :question="translate(question.label)"
@@ -48,7 +66,8 @@ function submitFeedback() {
       class="feedback-section__input"
     />
 
-    <SubmitButton class="feedback-section__submit" :disabled="!canSubmit">
+    <p v-if="saveFailed" role="alert">{{ translate("feedback_form.save_failed") }}</p>
+    <SubmitButton class="feedback-section__submit" :disabled="!canSubmit || isSubmitting">
       {{ translate("feedback_form.submit_feedback") }}
     </SubmitButton>
   </form>

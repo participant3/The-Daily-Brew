@@ -23,6 +23,7 @@ function openMenu() {
       </h1>
 
       <ExploreButton
+        class = "open-menu-button"
         :text="translate('explore_our_menu_button.explore_our_menu_button')"
         @click="openMenu"
       />
@@ -48,6 +49,7 @@ function openMenu() {
   gap: v.$spacing-xl;
   min-height: 600px;
 }
+
 
 .intro-section-content {
   flex: 1;
@@ -82,6 +84,10 @@ function openMenu() {
   flex-wrap: wrap;
   gap: v.$spacing-sm;
   margin-top: v.$spacing-sm;
+}
+
+.open-menu-button {
+  font-family: v.$font-heading;
 }
 
 .intro-section-image {

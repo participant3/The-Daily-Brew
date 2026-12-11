@@ -17,6 +17,7 @@
 
   "profile": {
     "previous_orders": "Previous orders",
+    "previous_feedback": "Your feedback",
     "no_orders": "You have not purchased anything from The Daily Brew.",
     "go_to_menu": "Go to Menu Page",
     "order_total": "Total",
@@ -59,6 +60,7 @@
     "question_four": "How was our service?",
     "share_experience": "Share your experience...",
     "submit_feedback": "Submit feedback",
+    "save_failed": "We couldn’t save your feedback. Please try again.",
     "confirmation": "Thank you for your feedback. We value your opinion"
   },
 

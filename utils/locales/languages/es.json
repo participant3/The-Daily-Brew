@@ -16,6 +16,7 @@
   },
   "profile": {
     "previous_orders": "Pedidos anteriores",
+    "previous_feedback": "Tus comentarios",
     "no_orders": "No has comprado nada en The Daily Brew.",
     "go_to_menu": "Ir al menú",
     "order_total": "Total",
@@ -59,6 +60,7 @@
     "question_four": "¿Cómo fue nuestro servicio?",
     "share_experience": "Comparte tu experiencia...",
     "submit_feedback": "Enviar opinión",
+    "save_failed": "No pudimos guardar tus comentarios. Inténtalo de nuevo.",
     "confirmation": "Gracias por tus comentarios. Valoramos tu opinión"
   },
 
