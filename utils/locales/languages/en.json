@@ -35,6 +35,14 @@
     "sign_up": "Sign Up",
     "sign_out": "Log out"
   },
+  "our_store": {
+    "title": "Our Store",
+    "welcome": "Come in for a cup of coffee, a pastry, and a place to slow down.",
+    "gallery_title": "Inside The Daily Brew",
+    "interior": "Inside the café",
+    "front": "The shopfront",
+    "pastries": "Coffee and pastries"
+  },
   "intro_section": {
     "hook": "FRESHLY BREWED EVERY DAY.",
     "title_msg": "Life begins after coffee."

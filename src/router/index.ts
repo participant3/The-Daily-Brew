@@ -32,7 +32,9 @@ const router = createRouter({
     },
     {
       path: "/menu/profile",
-      redirect: { name: "order-history" },
+      redirect: { 
+        name: "order-history" 
+      },
     },
   ],
 });

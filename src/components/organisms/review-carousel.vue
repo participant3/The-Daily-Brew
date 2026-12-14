@@ -53,7 +53,11 @@ function selectReview(index: number) {
 
       <div class="review-carousel__slide" aria-live="polite">
         <Transition name="slide" mode="out-in">
-          <ReviewCard :key="currentReview.id" :review="currentReview" />
+          <ReviewCard
+            :key="currentReview.id"
+            :review="currentReview"
+            class="review-carousel__card"
+          />
         </Transition>
       </div>
 
@@ -80,6 +84,7 @@ function selectReview(index: number) {
     <SectionDivider class="review-carousel__line" />
 
     <ExploreButton
+      class="review-carousel__feedback-button"
       :text="translate('rate_experience_button.rate_experience')"
       variant="light"
       type="button"
@@ -121,6 +126,13 @@ function selectReview(index: number) {
     flex: 1;
     min-width: 0;
     overflow: hidden;
+    padding: 6px clamp(8px, 2vw, 16px) 20px;
+  }
+
+  &__card {
+    box-shadow:
+      0 12px 24px -8px rgba(v.$color-primary, 0.48),
+      0 3px 8px rgba(v.$color-primary, 0.2);
   }
 
   &__arrow {
@@ -132,9 +144,11 @@ function selectReview(index: number) {
     border-radius: 50%;
     background: v.$color-background;
     color: v.$color-primary;
+    box-shadow: 0 3px 8px rgba(v.$color-primary, 0.26);
 
     &:hover {
       background: v.$color-cream;
+      box-shadow: 0 5px 12px rgba(v.$color-primary, 0.34);
     }
   }
 
@@ -164,6 +178,10 @@ function selectReview(index: number) {
 .review-carousel__line {
   width: min(100%, 800px);
   margin: 24px auto 32px;
+}
+
+.review-carousel__feedback-button {
+  font-family: v.$font-heading;
 }
 
 .slide-enter-active,

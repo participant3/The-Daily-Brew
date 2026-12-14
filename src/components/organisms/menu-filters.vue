@@ -8,8 +8,8 @@ import SectionDivider from "../atoms/section-divider.vue";
 import SelectableRowButton from "../atoms/selectable-row-button.vue";
 import SearchBar from "../molecules/search-bar.vue";
 
-defineProps<{ cartCount: number }>();
-const emit = defineEmits<{ openCart: [] }>();
+defineProps<{ cartCount: number; cartOpen: boolean }>();
+const emit = defineEmits<{ toggleCart: [] }>();
 const query = defineModel<string>("query", { required: true });
 const category = defineModel<ProductCategory | "all">("category", {
   required: true,
@@ -40,8 +40,9 @@ const categories = computed<{ id: ProductCategory | "all"; label: string }[]>(
       <MenuTriggerButton
         class="menu-filters__cart"
         :label="`${translate('product_order.view_cart')} (${cartCount})`"
-        aria-haspopup="dialog"
-        @click="emit('openCart')"
+        :aria-expanded="cartOpen"
+        :aria-controls="cartOpen ? 'order-cart' : undefined"
+        @click="emit('toggleCart')"
       >
         <template #icon
           ><ShoppingCart :size="18" aria-hidden="true"

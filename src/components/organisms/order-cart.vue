@@ -6,10 +6,9 @@ import { getOrderTax } from "../../../utils/order-totals";
 import type { Product } from "../../types/product";
 import ExploreButton from "../atoms/explore-button.vue";
 import SectionDivider from "../atoms/section-divider.vue";
-import ModalDialog from "../molecules/modal-dialog.vue";
+import CloseButton from "../atoms/close-button.vue";
 
 const props = defineProps<{
-  isOpen: boolean;
   items: { product: Product; quantity: number }[];
 }>();
 
@@ -20,9 +19,8 @@ const emit = defineEmits<{
 }>();
 
 const formattedDate = computed(() => {
-  if (!props.isOpen) return "";
-
   return new Date().toLocaleDateString(language.value, {
+    timeZone: "UTC",
     year: "numeric",
     month: "long",
     day: "numeric",
@@ -58,13 +56,15 @@ function formatPrice(cents: number) {
 </script>
 
 <template>
-  <ModalDialog
-    class="order-cart-drawer"
-    :is-open="props.isOpen"
-    :title="translate('product_order.cart')"
-    :close-label="translate('product_order.close_cart')"
-    @closed="emit('closed')"
-  >
+  <section id="order-cart" class="order-cart" aria-labelledby="order-cart-title">
+    <header class="order-cart__header">
+      <h2 id="order-cart-title">{{ translate("product_order.cart") }}</h2>
+      <CloseButton
+        :label="translate('product_order.close_cart')"
+        plain
+        @click="emit('closed')"
+      />
+    </header>
     <p class="order-cart__date">{{ formattedDate }}</p>
     <SectionDivider class="order-cart__divider" />
 
@@ -130,34 +130,28 @@ function formatPrice(cents: number) {
         @click="emit('placeOrder')"
       />
     </footer>
-  </ModalDialog>
+  </section>
 </template>
 
 <style scoped lang="scss">
 @use "../../styles/variables" as v;
 
-.order-cart-drawer {
-  --side-drawer-background: #efe2ca;
-  box-shadow: -8px 0 28px rgba(v.$color-primary, 0.5);
+.order-cart {
+  padding: v.$spacing-lg;
+  border: 1px solid #e7dbce;
+  border-radius: v.$radius-lg;
+  background: #efe2ca;
 }
 
-:deep(.order-cart) {
-  --modal-width: 400px;
-  --modal-padding: #{v.$spacing-lg};
-
-  position: absolute;
-  top: 0;
-  right: 0;
-  margin: 0;
-  height: 100dvh;
-  max-height: none;
-  width: min(var(--modal-width), 100%);
-  max-width: 100%;
-  box-sizing: border-box;
-  border-radius: v.$radius-lg 0 0 v.$radius-lg;
-
+.order-cart__header {
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: v.$spacing-sm;
+}
+
+.order-cart__header h2 {
+  overflow-wrap: anywhere;
 }
 
 .order-cart__date {
@@ -166,13 +160,11 @@ function formatPrice(cents: number) {
 }
 
 .order-cart__divider {
-  flex-shrink: 0;
   margin: v.$spacing-md 0;
 }
 
 .order-cart__body {
-  flex: 1;
-  min-height: 0;
+  max-height: 40dvh;
   overflow-y: auto;
 }
 
@@ -204,7 +196,8 @@ function formatPrice(cents: number) {
 
 .order-cart__item-actions {
   display: flex;
-  flex-shrink: 0;
+  flex-wrap: wrap;
+  justify-content: flex-end;
   gap: v.$spacing-xs;
 }
 
@@ -233,18 +226,6 @@ function formatPrice(cents: number) {
     opacity: 0.55;
     cursor: not-allowed;
     box-shadow: none;
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  :deep(.order-cart) {
-    animation: slide-in 220ms ease-out;
-  }
-
-  @keyframes slide-in {
-    from {
-      transform: translateX(100%);
-    }
   }
 }
 </style>

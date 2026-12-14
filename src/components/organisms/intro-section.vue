@@ -96,6 +96,9 @@ function openMenu() {
   aspect-ratio: 1;
   object-fit: cover;
   border-radius: v.$radius-lg;
+  box-shadow:
+    0 18px 36px -12px rgba(v.$color-primary, 0.38),
+    0 4px 10px rgba(v.$color-primary, 0.12);
 }
 
 @media (max-width: 1024px) {

@@ -213,7 +213,10 @@ async function loadProducts() {
   }
 }
 
-onMounted(loadProducts);
+onMounted(
+  
+  
+  loadProducts);
 </script>
 
 <template>
@@ -228,34 +231,40 @@ onMounted(loadProducts);
         v-model:query="searchQuery"
         class="menu__filters"
         :cart-count="cartCount"
-        @open-cart="isCartOpen = true"
+        :cart-open="isCartOpen"
+        @toggle-cart="isCartOpen = !isCartOpen"
       />
     </header>
 
-    <p v-if="loading" class="menu__status" role="status">Loading the menu…</p>
+    <div class="menu__layout" :class="{ 'menu__layout--cart-open': isCartOpen }">
+      <OrderCart
+        v-if="isCartOpen"
+        class="menu__cart"
+        :items="cartItems"
+        @closed="isCartOpen = false"
+        @place-order="placeOrder"
+        @remove-item="removeFromCart"
+      />
 
-    <div v-else-if="errorMessage" class="menu__status">
-      <p role="alert">{{ errorMessage }}</p>
-      <button type="button" @click="loadProducts">Try again</button>
+      <div class="menu__products">
+        <p v-if="loading" class="menu__status" role="status">Loading the menu…</p>
+
+        <div v-else-if="errorMessage" class="menu__status">
+          <p role="alert">{{ errorMessage }}</p>
+          <button type="button" @click="loadProducts">Try again</button>
+        </div>
+
+        <p v-else-if="!products.length" class="menu__status" role="status">
+          No products are currently available.
+        </p>
+
+        <p v-else-if="!filteredProducts.length" class="menu__status" role="status">
+          No products match your filters.
+        </p>
+
+        <ProductGrid v-else :products="filteredProducts" @place-order="addToCart" />
+      </div>
     </div>
-
-    <p v-else-if="!products.length" class="menu__status" role="status">
-      No products are currently available.
-    </p>
-
-    <p v-else-if="!filteredProducts.length" class="menu__status" role="status">
-      No products match your filters.
-    </p>
-
-    <ProductGrid v-else :products="filteredProducts" @place-order="addToCart" />
-
-    <OrderCart
-      :is-open="isCartOpen"
-      :items="cartItems"
-      @closed="isCartOpen = false"
-      @place-order="placeOrder"
-      @remove-item="removeFromCart"
-    />
   </main>
 </template>
 
@@ -266,6 +275,39 @@ onMounted(loadProducts);
   max-width: 980px;
   margin-inline: auto;
   padding: 48px v.$spacing-lg 64px;
+}
+
+.menu__layout {
+  display: grid;
+  gap: v.$spacing-lg;
+  align-items: start;
+}
+
+.menu__products {
+  min-width: 0;
+}
+
+@media (min-width: 960px) {
+  .menu:has(.menu__layout--cart-open) {
+    max-width: 1280px;
+  }
+
+  .menu__layout--cart-open {
+    grid-template-columns: minmax(0, 1fr) minmax(320px, 32%);
+    grid-template-areas: "products cart";
+  }
+
+  .menu__layout--cart-open .menu__products {
+    grid-area: products;
+  }
+
+  .menu__cart {
+    grid-area: cart;
+  }
+
+  .menu__layout--cart-open :deep(.product-grid) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .menu__header {

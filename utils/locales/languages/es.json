@@ -35,6 +35,14 @@
     "sign_out": "Cerrar sesión"
   },
 
+  "our_store": {
+    "title": "Nuestra tienda",
+    "welcome": "Pasa por un café y algo dulce, y tómate un momento para descansar.",
+    "gallery_title": "Conoce The Daily Brew",
+    "interior": "Dentro de la cafetería",
+    "front": "La fachada",
+    "pastries": "Algo dulce y el café"
+  },
   "intro_section": {
     "hook": "CAFÉ RECIÉN HECHO TODOS LOS DÍAS.",
     "title_msg": "La vida comienza después del café."

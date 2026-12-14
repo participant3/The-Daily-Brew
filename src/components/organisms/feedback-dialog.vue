@@ -1,12 +1,14 @@
 <script setup lang="ts">
-import { ref } from "vue";
+import { defineAsyncComponent, ref } from "vue";
 import { toast } from "vue3-toastify";
 import "vue3-toastify/dist/index.css";
 import { translate } from "../../../utils/i18n";
 
 import ModalDialog from "../molecules/modal-dialog.vue";
-import FeedbackSection from "./feedback-section.vue";
 
+const FeedbackSection = defineAsyncComponent(
+  () => import("./feedback-section.vue")
+)
 const isOpen = ref(false);
 
 function open() {
