@@ -8,8 +8,7 @@ defineProps<{
 <template>
   <button
     class="explore-button"
-    :class="{ 'explore-button--light': variant === 'light' }"
-  >
+    :class="{ 'explore-button--light': variant === 'light' }"  >
     {{ text }}
   </button>
 </template>

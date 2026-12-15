@@ -7,19 +7,17 @@ defineProps<{ label: string }>();
 </script>
 
 <template>
-  <button type="button" class="menu-trigger-button">
+  <button type="button" class="cart-button">
     <slot name="icon">
       <Menu :size="18" aria-hidden="true" />
-    </slot>
-    {{ label }}
-    <slot name="indicator" />
+    </slot> {{ label }} <slot name="indicator" />
   </button>
 </template>
 
 <style scoped lang="scss">
 @use "../../styles/variables" as v;
 
-.menu-trigger-button {
+.cart-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -34,11 +32,11 @@ defineProps<{ label: string }>();
   box-shadow: 0 2px 6px rgba(v.$color-primary, 0.1);
 }
 
-.menu-trigger-button:hover {
+.cart-button:hover {
   background: v.$color-cream;
 }
 
-.menu-trigger-button:focus-visible {
+.cart-button:focus-visible {
   outline: 2px solid v.$color-primary;
   outline-offset: 2px;
 }

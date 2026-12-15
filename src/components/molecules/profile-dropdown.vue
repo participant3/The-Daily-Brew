@@ -9,9 +9,7 @@ import DropdownMenu from "./dropdown-menu.vue";
 
 const router = useRouter();
 const emit = defineEmits<{ signedOut: [] }>();
-
 const imageFailed = ref(false);
-
 const demoUser = computed(() => store.state.auth.user?.firstName || "");
 const demoUserImage = computed(() => store.state.auth.user?.image || "");
 

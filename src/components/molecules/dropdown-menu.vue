@@ -43,9 +43,7 @@ function onOutsidePress(event: PointerEvent) {
 
 onMounted(() => {
   console.log("Dropdown component has mounted");
-
   document.addEventListener("pointerdown", onOutsidePress);
-
   console.log("Pointerdown event listener has been registered");
 });
 

@@ -67,8 +67,7 @@ function placeOrder() {
       </strong>
 
       <span
-        :class="isSoldOut ? 'product-card__sold' : 'product-card__available'"
-      >
+        :class="isSoldOut ? 'product-card__sold' : 'product-card__available'">
         {{ stockLabel }}
       </span>
     </footer>

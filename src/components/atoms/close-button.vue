@@ -1,5 +1,5 @@
 <script setup lang="ts">
-defineProps<{ label: string; plain?: boolean }>();
+defineProps<{ plain?: boolean }>();
 </script>
 
 <template>
@@ -7,7 +7,7 @@ defineProps<{ label: string; plain?: boolean }>();
     type="button"
     class="close-button"
     :class="{ 'close-button--plain': plain }"
-    :aria-label="label"
+    aria-label="Close"
   >
     &times;
   </button>

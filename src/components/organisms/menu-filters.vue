@@ -3,7 +3,7 @@ import { ShoppingCart } from "lucide-vue-next";
 import { computed } from "vue";
 import { translate } from "../../../utils/i18n";
 import type { ProductCategory } from "../../types/product";
-import MenuTriggerButton from "../atoms/menu-trigger-button.vue";
+import CartButton from "../atoms/cart-button.vue";
 import SectionDivider from "../atoms/section-divider.vue";
 import SelectableRowButton from "../atoms/selectable-row-button.vue";
 import SearchBar from "../molecules/search-bar.vue";
@@ -37,7 +37,7 @@ const categories = computed<{ id: ProductCategory | "all"; label: string }[]>(
       />
 
       <!-- View cart -->
-      <MenuTriggerButton
+      <CartButton
         class="menu-filters__cart"
         :label="`${translate('product_order.view_cart')} (${cartCount})`"
         :aria-expanded="cartOpen"
@@ -47,7 +47,7 @@ const categories = computed<{ id: ProductCategory | "all"; label: string }[]>(
         <template #icon
           ><ShoppingCart :size="18" aria-hidden="true"
         /></template>
-      </MenuTriggerButton>
+      </CartButton>
     </div>
 
     <SectionDivider class="menu-filters__divider" />
