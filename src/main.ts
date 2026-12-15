@@ -1,8 +1,5 @@
 import { createApp } from "vue";
-import { store } from "../stores/auth-store";
-import { cartStore } from "../stores/cart-store";
-import { orderStore } from "../stores/order-store";
-import { feedbackStore } from "../stores/feedback-store";
+import { store } from "../stores";
 
 import i18next from "i18next";
 
@@ -12,7 +9,7 @@ import es from "../utils/locales/languages/es.json";
 import "../utils/i18n.ts";
 import "./styles/main.scss";
 import App from "./App.vue";
-import router from "./router";
+import router from "./router/index.ts";
 
 async function startApp() {
   await i18next.init({
@@ -24,10 +21,10 @@ async function startApp() {
     },
   });
 
-  await store.dispatch("restoreSession");
-  orderStore.dispatch("restoreOrders");
-  feedbackStore.dispatch("restoreFeedback");
-  cartStore.dispatch("restoreCart");
+  await store.dispatch("auth/restoreSession");
+  store.dispatch("orders/restoreOrders");
+  store.dispatch("feedback/restoreFeedback");
+  store.dispatch("cart/restoreCart");
 
   createApp(App).use(store).use(router).mount("#app");
 }

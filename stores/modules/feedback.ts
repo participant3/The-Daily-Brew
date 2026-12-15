@@ -1,9 +1,16 @@
-import { createStore } from "vuex";
-import type { SavedFeedback } from "../src/types/feedback";
+import type { Module } from "vuex";
+import type { RootState } from "../index";
+import type { SavedFeedback } from "../../src/types/feedback";
 
-export const feedbackStore = createStore({
+export interface FeedbackState {
+  entries: SavedFeedback[];
+}
+
+const feedback: Module<FeedbackState, RootState> = {
+  namespaced: true,
+
   state: {
-    entries: [] as SavedFeedback[],
+    entries: [],
   },
 
   getters: {
@@ -29,4 +36,6 @@ export const feedbackStore = createStore({
       if (stored) commit("setFeedback", JSON.parse(stored));
     },
   },
-});
+};
+
+export default feedback;

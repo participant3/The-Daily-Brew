@@ -59,30 +59,25 @@ export const store = createStore({
       commit("setUser", user);
     },
 
-    // refreshes and get the new tokens
-    async refreshAuth({ state, commit }) {
+
+    async restoreSession({ state, commit }) {
+  if (!state.accessToken && !state.refreshToken) return;
+
+  try {
+    const user = await getCurrentUser(state.accessToken);
+    commit("setUser", user);
+  } catch {
+    try {
       const data = await refreshSession(state.refreshToken);
-
       commit("setTokens", data);
-    },
 
-    async restoreSession({ state, commit, dispatch }) {
-      if (!state.accessToken && !state.refreshToken) return;
-
-      try {
-        const user = await getCurrentUser(state.accessToken);
-        commit("setUser", user);
-      } catch {
-        try {
-          await dispatch("refreshAuth");
-
-          const user = await getCurrentUser(state.accessToken);
-          commit("setUser", user);
-        } catch {
-          commit("clearAuth");
-        }
-      }
-    },
+      const user = await getCurrentUser(state.accessToken);
+      commit("setUser", user);
+    } catch {
+      commit("clearAuth");
+    }
+  }
+},
 
     signOut({ commit }) {
       commit("clearAuth");

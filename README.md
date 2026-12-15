@@ -11,7 +11,7 @@ The project focuses on front-end development, reusable components, API integrati
 - **Vite** — Development server and build tool.
 - **SCSS** — Reusable and maintainable styling.
 - **Vue Router** — Navigation between pages.
-- **Vuex** — Authentication state and session restoration.
+- **Vuex** — One store with namespaced modules for authentication, cart, orders and feedback.
 - **Reqres** — API integration for product data.
 - **DummyJSON** — Authentication API.
 - **i18next** — Internationalisation and language translation.
@@ -109,7 +109,12 @@ The-Daily-Brew/
 │   ├── App.vue
 │   └── main.ts
 ├── stores/
-│   └── auth-store.ts
+│   ├── index.ts
+│   └── modules/
+│       ├── auth.ts
+│       ├── cart.ts
+│       ├── feedback.ts
+│       └── orders.ts
 ├── utils/
 │   ├── i18n.ts
 │   └── locales/languages/

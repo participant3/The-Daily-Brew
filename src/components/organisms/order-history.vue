@@ -1,9 +1,7 @@
 <script setup lang="ts">
 import { computed } from "vue";
 import { useRouter } from "vue-router";
-import { store } from "../../../stores/auth-store";
-import { feedbackStore } from "../../../stores/feedback-store";
-import { orderStore } from "../../../stores/order-store";
+import { store } from "../../../stores";
 import { language, translate } from "../../../utils/i18n";
 import { feedbackQuestions } from "../../types/feedback";
 import type { SavedFeedback } from "../../types/feedback";
@@ -15,15 +13,15 @@ import TransactionCard from "../atoms/transaction-card.vue";
 
 const router = useRouter();
 const previousFeedback = computed<SavedFeedback[]>(() => {
-  const user = store.state.user;
-  return user ? feedbackStore.getters.getFeedbackByUser(user.id) : [];
+  const user = store.state.auth.user;
+  return user ? store.getters["feedback/getFeedbackByUser"](user.id) : [];
 });
 
 const previousOrders = computed(() => {
-  const user = store.state.user;
+  const user = store.state.auth.user;
   if (!user) return [];
 
-  const orders: Order[] = orderStore.getters.getOrdersByUser(user.id);
+  const orders: Order[] = store.getters["orders/getOrdersByUser"](user.id);
   return orders.sort(
     (first, second) => Date.parse(second.date) - Date.parse(first.date),
   );
@@ -40,7 +38,7 @@ const previousOrders = computed(() => {
       </li>
     </ul>
   </section>
-  <div v-else-if="store.getters.isAuthenticated" class="profile-orders">
+  <div v-else-if="store.getters['auth/isAuthenticated']" class="profile-orders">
     <p>{{ translate("profile.no_orders") }}</p>
     <ExploreButton
       class="profile-orders__menu-button"

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { translate } from "../../../utils/i18n";
 import { ref } from "vue";
-import { store } from "../../../stores/auth-store";
+import { store } from "../../../stores";
 import { useAuthSubmit } from "../../composables/use-auth-submit";
 import SubmitButton from "../atoms/submit-button.vue";
 import SectionDivider from "../atoms/section-divider.vue";
@@ -11,7 +11,7 @@ const username = ref("");
 const password = ref("");
 
 const { submit, submitting, errorMessage } = useAuthSubmit(async () => {
-  await store.dispatch("signIn", {
+  await store.dispatch("auth/signIn", {
     username: username.value,
     password: password.value,
   });
@@ -54,7 +54,7 @@ const { submit, submitting, errorMessage } = useAuthSubmit(async () => {
       <a
         href="#"
         class="auth-dialog__switch-link"
-        @click.prevent="store.commit('setAuthMode', 'sign-up')"
+        @click.prevent="store.commit('auth/setAuthMode', 'sign-up')"
       >
         {{ translate("auth.sign_up") }}
       </a>

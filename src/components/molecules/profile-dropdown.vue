@@ -2,7 +2,7 @@
 import { UserRound } from "lucide-vue-next";
 import { computed, ref, watch } from "vue";
 import { useRouter } from "vue-router";
-import { store } from "../../../stores/auth-store";
+import { store } from "../../../stores";
 import { translate } from "../../../utils/i18n";
 import SelectableRowButton from "../atoms/selectable-row-button.vue";
 import DropdownMenu from "./dropdown-menu.vue";
@@ -12,8 +12,8 @@ const emit = defineEmits<{ signedOut: [] }>();
 
 const imageFailed = ref(false);
 
-const demoUser = computed(() => store.state.user?.firstName || "");
-const demoUserImage = computed(() => store.state.user?.image || "");
+const demoUser = computed(() => store.state.auth.user?.firstName || "");
+const demoUserImage = computed(() => store.state.auth.user?.image || "");
 
 watch(demoUserImage, () => {
   imageFailed.value = false;
@@ -26,7 +26,7 @@ function goToProfile(close: () => void) {
 
 function signOutAndGoHome(close: () => void) {
   close();
-  void store.dispatch("signOut");
+  void store.dispatch("auth/signOut");
   emit("signedOut");
   void router.replace({ name: "home" });
 }
@@ -54,7 +54,7 @@ function signOutAndGoHome(close: () => void) {
     </template>
 
     <template #default="{ close }">
-      <template v-if="store.getters.isAuthenticated">
+      <template v-if="store.getters['auth/isAuthenticated']">
         <SelectableRowButton
           :label="translate('navbar.profile')"
           @click="goToProfile(close)"
@@ -70,7 +70,7 @@ function signOutAndGoHome(close: () => void) {
           :label="translate('navbar.sign_in')"
           @click="
             close();
-            store.commit('setAuthMode', 'sign-in');
+            store.commit('auth/setAuthMode', 'sign-in');
           "
         />
 
@@ -78,7 +78,7 @@ function signOutAndGoHome(close: () => void) {
           :label="translate('navbar.sign_up')"
           @click="
             close();
-            store.commit('setAuthMode', 'sign-up');
+            store.commit('auth/setAuthMode', 'sign-up');
           "
         />
       </template>

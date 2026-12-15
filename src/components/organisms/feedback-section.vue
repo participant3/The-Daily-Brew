@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
-import { store } from "../../../stores/auth-store";
-import { feedbackStore } from "../../../stores/feedback-store";
+import { store } from "../../../stores";
 import { translate } from "../../../utils/i18n.ts";
 import SubmitButton from "../atoms/submit-button.vue";
 import RatingSelector from "../molecules/rating-selector.vue";
@@ -28,11 +27,11 @@ async function submitFeedback() {
   if (!canSubmit.value || isSubmitting.value) return;
 
   saveFailed.value = false;
-  const user = store.state.user;
+  const user = store.state.auth.user;
   if (user) {
     isSubmitting.value = true;
     try {
-      await feedbackStore.dispatch("saveFeedback", {
+      await store.dispatch("feedback/saveFeedback", {
         ...feedback.value,
         feedback: feedback.value.feedback.trim(),
         id: crypto.randomUUID(),

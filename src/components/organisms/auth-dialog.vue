@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { translate } from "../../../utils/i18n";
-import { store } from "../../../stores/auth-store";
+import { store } from "../../../stores";
 import ModalDialog from "../molecules/modal-dialog.vue";
 
 import { defineAsyncComponent } from "vue";
@@ -13,17 +13,17 @@ const SignUpSection = defineAsyncComponent(
 )
 
 function close() {
-  store.commit("setAuthMode", null);
+  store.commit("auth/setAuthMode", null);
 }
 </script>
 
 <template>
   <div class="auth-dialog">
     <ModalDialog
-      :is-open="store.state.authMode !== null"
+      :is-open="store.state.auth.authMode !== null"
       :title="
         translate(
-          store.state.authMode === 'sign-up'
+          store.state.auth.authMode === 'sign-up'
             ? 'navbar.sign_up'
             : 'navbar.sign_in',
         )
@@ -32,13 +32,13 @@ function close() {
       @closed="close"
     >
       <SignInSection
-        v-if="store.state.authMode === 'sign-in'"
+        v-if="store.state.auth.authMode === 'sign-in'"
         @signed-in="close"
       />
 
       <SignUpSection
-        v-else-if="store.state.authMode === 'sign-up'"
-        @sign-in="store.commit('setAuthMode', 'sign-in')"
+        v-else-if="store.state.auth.authMode === 'sign-up'"
+        @sign-in="store.commit('auth/setAuthMode', 'sign-in')"
       />
     </ModalDialog>
   </div>

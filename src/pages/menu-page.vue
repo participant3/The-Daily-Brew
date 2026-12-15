@@ -12,9 +12,7 @@ import ProductGrid from "../components/organisms/product-grid.vue";
 import { getProducts } from "../services/product-service";
 import type { Product, ProductCategory } from "../types/product";
 import type { Order } from "../types/order";
-import { cartStore } from "../../stores/cart-store";
-import { orderStore } from "../../stores/order-store";
-import { store } from "../../stores/auth-store";
+import { store } from "../../stores";
 
 const router = useRouter();
 const products = ref<Product[]>([]);
@@ -27,7 +25,7 @@ const isPlacingOrder = ref(false);
 
 // Get the quantity of a product in the cart
 function getCartQuantity(productId: string) {
-  const item = cartStore.state.cartItems.find(
+  const item = store.state.cart.cartItems.find(
     (item) => item.productId === productId,
   );
   return item?.quantity ?? 0;
@@ -35,7 +33,7 @@ function getCartQuantity(productId: string) {
 
 // Calculate remaining product availability
 function getAvailableQuantity(product: Product) {
-  const purchasedQuantity = orderStore.getters.getPurchasedQuantity(product.id);
+  const purchasedQuantity = store.getters["orders/getPurchasedQuantity"](product.id);
   return Math.max(0, product.availableQuantity - purchasedQuantity);
 }
 
@@ -50,13 +48,13 @@ function addToCart(productId: string, quantity: number) {
 
   if (currentQuantity + quantity > getAvailableQuantity(product)) return;
 
-  cartStore.commit("addToCart", {
+  store.commit("cart/addToCart", {
     productId: product.id,
     name: product.name,
     price: product.price,
     quantity,
   });
-  cartStore.dispatch("saveCart");
+  store.dispatch("cart/saveCart");
   // opens the cart
   isCartOpen.value = true;
 }
@@ -64,28 +62,28 @@ function addToCart(productId: string, quantity: number) {
 // Remove a product from the cart
 function removeFromCart(productId: string) {
   if (isPlacingOrder.value) return;
-  cartStore.commit("removeItem", productId);
-  cartStore.dispatch("saveCart");
+  store.commit("cart/removeItem", productId);
+  store.dispatch("cart/saveCart");
 }
 
 // Place an order
 async function placeOrder() {
   if (isPlacingOrder.value) return;
-  const user = store.state.user;
+  const user = store.state.auth.user;
   if (!user) {
     isCartOpen.value = false;
     toast.info("Please sign in to place an order.");
-    store.commit("setAuthMode", "sign-in");
+    store.commit("auth/setAuthMode", "sign-in");
 
     return;
   }
 
-  if (cartStore.state.cartItems.length === 0) return;
+  if (store.state.cart.cartItems.length === 0) return;
 
   if (
     loading.value ||
     errorMessage.value ||
-    cartItems.value.length !== cartStore.state.cartItems.length ||
+    cartItems.value.length !== store.state.cart.cartItems.length ||
     cartItems.value.some(
       ({ product, quantity }) =>
         !Number.isInteger(quantity) ||
@@ -119,7 +117,7 @@ async function placeOrder() {
   isPlacingOrder.value = true;
 
   try {
-    await orderStore.dispatch("saveOrder", order);
+    await store.dispatch("orders/saveOrder", order);
   } catch (error) {
     toast.error("Unable to save your order.");
     console.error(error);
@@ -127,11 +125,11 @@ async function placeOrder() {
     return;
   }
 
-  cartStore.commit("clearCart");
+  store.commit("cart/clearCart");
   isCartOpen.value = false;
 
   try {
-    await cartStore.dispatch("saveCart");
+    await store.dispatch("cart/saveCart");
 
     toast.success(translate("product_order.confirmation"), {
       position: toast.POSITION.TOP_RIGHT,
@@ -175,7 +173,7 @@ const cartItems = computed(() =>
 
 // Calculate the total number of items in the cart
 const cartCount = computed(() =>
-  cartStore.state.cartItems.reduce((sum, item) => sum + item.quantity, 0),
+  store.state.cart.cartItems.reduce((sum, item) => sum + item.quantity, 0),
 );
 
 // Search and category filtering

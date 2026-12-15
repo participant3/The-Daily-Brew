@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed } from "vue";
-import { store } from "../../../stores/auth-store";
+import { store } from "../../../stores";
 
-const firstName = computed(() => store.state.user?.firstName);
+const firstName = computed(() => store.state.auth.user?.firstName);
 </script>
 
 <template>

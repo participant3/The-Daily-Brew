@@ -1,9 +1,16 @@
-import { createStore } from "vuex";
-import type { OrderItem } from "../src/types/order-item";
+import type { Module } from "vuex";
+import type { RootState } from "../index";
+import type { OrderItem } from "../../src/types/order-item";
 
-export const cartStore = createStore({
+export interface CartState {
+  cartItems: OrderItem[];
+}
+
+const cart: Module<CartState, RootState> = {
+  namespaced: true,
+
   state: {
-    cartItems: [] as OrderItem[],
+    cartItems: [],
   },
 
   mutations: {
@@ -47,4 +54,6 @@ export const cartStore = createStore({
       localStorage.setItem("cartItems", JSON.stringify(state.cartItems));
     },
   },
-});
+};
+
+export default cart;
