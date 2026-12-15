@@ -9,7 +9,7 @@ import type { Order } from "../../types/order";
 import ExploreButton from "../atoms/explore-button.vue";
 import SectionDivider from "../atoms/section-divider.vue";
 import StarRating from "../atoms/star-rating.vue";
-import TransactionCard from "../atoms/transaction-card.vue";
+import TransactionCard from "../molecules/transaction-card.vue";
 
 const router = useRouter();
 const previousFeedback = computed<SavedFeedback[]>(() => {

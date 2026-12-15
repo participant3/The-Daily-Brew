@@ -14,8 +14,8 @@ defineProps<{
     type="button"
     class="selectable-row-button"
     :class="{ selected }"
-    :aria-pressed="selected"
-  >
+    :aria-pressed="selected">
+    
     <span class="selectable-row-button__label">
       <slot name="icon" />
       {{ label }}
