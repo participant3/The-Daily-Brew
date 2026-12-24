@@ -74,7 +74,6 @@ async function placeOrder() {
     isCartOpen.value = false;
     toast.info("Please sign in to place an order.");
     store.commit("auth/setAuthMode", "sign-in");
-
     return;
   }
 

@@ -41,18 +41,12 @@ function placeOrder() {
 
 <template>
   <article class="product-card">
+    <span v-if="product.bestSeller" class="product-card__badge">
+        ⭐ {{ translate("descriptor_words.best_seller") }}
+    </span>
     <img class="product-card__image" :src="product.image" :alt="product.name" />
 
     <div class="product-card__labels">
-      <span class="product-card__category">
-        {{
-          translate(`descriptor_words.${product.category}`, product.category)
-        }}
-      </span>
-
-      <span v-if="product.bestSeller" class="product-card__badge">
-        {{ translate("descriptor_words.best_seller") }}
-      </span>
     </div>
 
     <h2 class="product-card__name">{{ product.name }}</h2>
@@ -66,8 +60,7 @@ function placeOrder() {
         RM {{ product.price.toFixed(2) }}
       </strong>
 
-      <span
-        :class="isSoldOut ? 'product-card__sold' : 'product-card__available'">
+      <span :class="isSoldOut ? 'product_sold' : 'product_available'">
         {{ stockLabel }}
       </span>
     </footer>
@@ -88,6 +81,7 @@ function placeOrder() {
 @use "../../styles/variables" as v;
 
 .product-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   padding: v.$spacing-lg;
@@ -100,13 +94,18 @@ function placeOrder() {
     transform 180ms ease,
     box-shadow 180ms ease;
 
-  &__available {
-    color: green;
-  }
+    .product_available {
+      color: green;
+      font-size: 14px
+    }
 
-  &__sold {
-    color: rgb(160, 26, 26);
-  }
+
+    .product_sold {
+      color: rgb(160, 26, 26);
+      font-size: 14px
+    }
+
+
 }
 
 @media (hover: hover) {
@@ -144,9 +143,16 @@ function placeOrder() {
 }
 
 .product-card__badge {
-  padding: v.$spacing-xs v.$spacing-sm;
-  border-radius: v.$radius-md;
-  background: #f4e8d7;
+  position: absolute;
+  top: 30px;
+  right: 30px;
+  z-index: 1;
+  padding: 3px 12px;
+  border-radius: 20px;
+  background-color: v.$color-brown;
+  color: v.$color-white;
+  font-size: 12px;
+  font-weight: 600;
 }
 
 .product-card__name {
@@ -158,7 +164,7 @@ function placeOrder() {
 .product-card__description {
   margin-bottom: v.$spacing-lg;
   color: #6b584b;
-  font-size: 14px;
+  font-size: 13px;
   line-height: 1.55;
 }
 
@@ -169,7 +175,7 @@ function placeOrder() {
 }
 
 .product-card__price {
-  font-size: 18px;
+  font-size: 14px;
 }
 
 .product-card__order {

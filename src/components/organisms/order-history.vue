@@ -84,12 +84,18 @@ const previousOrders = computed(() => {
     padding: 12px v.$spacing-xl;
     font-size: 20px;
   }
+}
 
-  &__list {
-    display: grid;
-    gap: v.$spacing-lg;
-    padding: 0;
-    list-style: none;
+.profile-orders__list,
+.profile-feedback__list {
+  display: grid;
+  grid-template-columns: minmax(0, 340px);
+  gap: v.$spacing-lg;
+  padding: 0;
+  list-style: none;
+
+  @media (min-width: 700px) {
+    grid-template-columns: repeat(2, minmax(0, 340px));
   }
 }
 
@@ -97,12 +103,6 @@ const previousOrders = computed(() => {
   display: grid;
   gap: v.$spacing-md;
   margin-top: v.$spacing-xl;
-
-  &__list {
-    display: grid;
-    gap: v.$spacing-lg;
-    list-style: none;
-  }
 
   &__card {
     padding: v.$spacing-md;

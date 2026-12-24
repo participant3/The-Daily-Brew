@@ -74,9 +74,10 @@ onUnmounted(() => {
   top: 0;
   z-index: 10;
   padding: v.$spacing-lg;
-  background-color: v.$color-brown;
-  color: v.$color-white;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  background-color: rgba(v.$color-background-panel, 0.97);
+  color: v.$color-brown;
+  // color: v.$color-white;
+  box-shadow: 11px 16px 17px rgba(0, 0, 0, 0.15);
 }
 
 .nav-bar__logo {

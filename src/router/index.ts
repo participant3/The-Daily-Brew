@@ -25,9 +25,12 @@ const router = createRouter({
       path: "/profile",
       component: Profile,
       children: [
-        { path: "order-history", 
-          name: "order-history", 
-          component: () => import("../components/organisms/order-history.vue") },
+        { path: "", redirect: { name: "order-history" } },
+        {
+          path: "order-history",
+          name: "order-history",
+          component: () => import("../components/organisms/order-history.vue"),
+        },
       ],
     },
     {

@@ -49,7 +49,8 @@
   },
 
   "explore_our_menu_button": {
-    "explore_our_menu_button": "Explora nuestro menú"
+    "explore_our_menu_button": "Explora nuestro menú",
+     "buy_now": "Comprar Ahora!"
   },
 
   "review_section": {
@@ -66,7 +67,7 @@
     "question_two": "¿Cómo fue el ambiente?",
     "question_three": "¿Cómo fue la calidad de nuestra comida y bebidas?",
     "question_four": "¿Cómo fue nuestro servicio?",
-    "share_experience": "Comparte tu experiencia...",
+    "share_experience": "Comparte tu experiencia (Opcional)...",
     "submit_feedback": "Enviar opinión",
     "save_failed": "No pudimos guardar tus comentarios. Inténtalo de nuevo.",
     "confirmation": "Gracias por tus comentarios. Valoramos tu opinión"
@@ -176,5 +177,9 @@
     "daniel": "Café increíble y un ambiente acogedor.",
     "priya": "Me encantó el matcha latte.",
     "emily": "Deliciosos pasteles y un servicio maravilloso."
-  }
+  }, 
+
+  "footer": {
+  "footer_description": "¡Síguenos, hazte miembro y consigue increíbles descuentos!"
+}
 }

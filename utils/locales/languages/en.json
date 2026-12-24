@@ -49,7 +49,8 @@
   },
 
   "explore_our_menu_button": {
-    "explore_our_menu_button": "Explore our menu"
+    "explore_our_menu_button": "Explore our menu",
+    "buy_now": "Buy Now!"
   },
 
   "review_section": {
@@ -66,7 +67,7 @@
     "question_two": "How was the ambience?",
     "question_three": "How was the quality of our food and drinks?",
     "question_four": "How was our service?",
-    "share_experience": "Share your experience...",
+    "share_experience": "Share your experience (Optional) ...",
     "submit_feedback": "Submit feedback",
     "save_failed": "We couldn’t save your feedback. Please try again.",
     "confirmation": "Thank you for your feedback. We value your opinion"
@@ -175,5 +176,10 @@
     "daniel": "Amazing coffee and a cosy atmosphere.",
     "priya": "Absolutely loved the matcha latte.",
     "emily": "Delicious pastries and wonderful service."
+  }, 
+
+  "footer":{
+    "footer_description": "Follow us, become a member and win awesome discounts!"
   }
+
 }

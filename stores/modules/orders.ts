@@ -13,21 +13,24 @@ const orders: Module<OrdersState, RootState> = {
     orders: [],
   },
 
- getters: {
-  getPurchasedQuantity: (state) => (productId: string) => {
-    let total = 0;
+  getters: {
+    getOrdersByUser: (state) => (userId: number) =>
+      state.orders.filter((order) => order.userID === userId),
 
-    for (const order of state.orders) {
-      for (const item of order.items) {
-        if (item.productId === productId) {
-          total += item.quantity;
+    getPurchasedQuantity: (state) => (productId: string) => {
+      let total = 0;
+
+      for (const order of state.orders) {
+        for (const item of order.items) {
+          if (item.productId === productId) {
+            total += item.quantity;
+          }
         }
       }
-    }
 
-    return total;
+      return total;
+    },
   },
-},
 
   mutations: {
     setOrders(state, orders: Order[]) {

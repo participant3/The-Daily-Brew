@@ -1,20 +1,15 @@
 <script setup lang="ts">
-import { computed } from "vue";
 import { changeLanguage, language, translate } from "../../../utils/i18n";
 import spanishFlag from "../../assets/flag/spain-flag.jpg";
 import englishFlag from "../../assets/flag/us-flag.webp";
 import SelectableRowButton from "../atoms/selectable-row-button.vue";
 import DropdownMenu from "./dropdown-menu.vue";
-import { ChevronDown } from "lucide-vue-next";
+import { Globe } from "lucide-vue-next";
 
 const languages = [
   { code: "en", label: "English", flag: englishFlag },
   { code: "es", label: "Español", flag: spanishFlag },
 ] as const;
-
-const activeLanguage = computed(() =>
-  language.value === "es" ? languages[1] : languages[0],
-);
 
 function selectLanguage(code: "en" | "es", close: () => void) {
   void changeLanguage(code); // immiediateluy closes the menu
@@ -25,13 +20,11 @@ function selectLanguage(code: "en" | "es", close: () => void) {
 <template>
   <DropdownMenu
     class="language-picker"
-    :label="activeLanguage.label"
-    :tooltip="translate('navbar.choose_language')"
+    :label="translate('navbar.choose_language')"
+    :tooltip="translate('navbar.language')"
   >
     <template #trigger>
-      <img class="language-picker__flag" :src="activeLanguage.flag" alt="" />
-      {{ activeLanguage.label }}
-      <ChevronDown :size="14" aria-hidden="true" />
+      <Globe :size="20" aria-hidden="true" />
     </template>
 
     <template #default="{ close }">
@@ -55,6 +48,31 @@ function selectLanguage(code: "en" | "es", close: () => void) {
 @use "../../styles/variables" as v;
 
 .language-picker {
+  :deep(.dropdown-menu__trigger) {
+    border: none;
+    background: transparent;
+    color: inherit;
+  }
+
+  :deep(.dropdown-menu__trigger:enabled:hover) {
+    background: transparent;
+  }
+
+  :deep(.dropdown-menu__trigger[aria-expanded="false"]:is(:hover, :focus-visible)::after) {
+    content: attr(data-tooltip);
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: v.$spacing-xs v.$spacing-sm;
+    border-radius: v.$radius-sm;
+    background: v.$color-brown;
+    color: v.$color-white;
+    font-size: 12px;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
   &__flag {
     width: 22px;
     height: 15px;

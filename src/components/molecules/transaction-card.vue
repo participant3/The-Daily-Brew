@@ -6,13 +6,16 @@ import type { Order } from "../../types/order";
 
 const props = defineProps<{ order: Order }>();
 
-const total = computed(() => {
+const amounts = computed(() => {
   const { order } = props;
-  if (order.taxAmount !== undefined) return order.totalAmount;
+  if (order.taxAmount !== undefined) {
+    return { tax: order.taxAmount, total: order.totalAmount };
+  }
 
   // Older orders saved only the subtotal.
   const subtotal = getOrderSubtotal(order.items);
-  return (subtotal + getOrderTax(subtotal)) / 100;
+  const tax = getOrderTax(subtotal);
+  return { tax: tax / 100, total: (subtotal + tax) / 100 };
 });
 
 function formatPrice(ringgit: number) {
@@ -35,9 +38,14 @@ function formatPrice(ringgit: number) {
       </li>
     </ul>
 
+    <p class="transaction-card__tax">
+      <span>{{ translate("product_order.tax") }} (6%)</span>
+      <span>{{ formatPrice(amounts.tax) }}</span>
+    </p>
+
     <p class="transaction-card__total">
       <span>{{ translate("profile.order_total") }}</span>
-      <strong>{{ formatPrice(total) }}</strong>
+      <strong>{{ formatPrice(amounts.total) }}</strong>
     </p>
   </article>
 </template>
@@ -65,11 +73,16 @@ function formatPrice(ringgit: number) {
   }
 
   &__items li,
+  &__tax,
   &__total {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     gap: v.$spacing-xs v.$spacing-md;
+  }
+
+  &__tax {
+    margin-bottom: v.$spacing-sm;
   }
 
   &__total {

@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import ExploreButton from "../atoms/explore-button.vue";
-import SectionDivider from "../atoms/section-divider.vue";
 import CoffeeImage from "../../assets/coffee/coffee.png";
 import { useRouter } from "vue-router";
 import { translate } from "../../../utils/i18n.ts";
@@ -24,11 +23,11 @@ function openMenu() {
 
       <ExploreButton
         class = "open-menu-button"
-        :text="translate('explore_our_menu_button.explore_our_menu_button')"
+        :text="translate('explore_our_menu_button.buy_now')"
         @click="openMenu"
       />
 
-      <SectionDivider class="intro-section__divider" />
+  
     </div>
 
     <img
@@ -59,6 +58,7 @@ function openMenu() {
 .intro-section-subtitle {
   color: v.$color-secondary;
   font-family: v.$font-body;
+  font-weight: 900;
   font-size: 20px;
   line-height: 1.6;
   margin-bottom: v.$spacing-md;
@@ -87,6 +87,7 @@ function openMenu() {
 }
 
 .open-menu-button {
+  
   font-family: v.$font-heading;
 }
 

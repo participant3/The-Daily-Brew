@@ -25,7 +25,7 @@ const photos = [
         <h1 id="store-title">{{ translate("our_store.title") }}</h1>
         <p>{{ translate("our_store.welcome") }}</p>
         <ExploreButton
-          class="store-hero__menu-button"
+          variant="pill"
           :text="translate('explore_our_menu_button.explore_our_menu_button')"
           @click="router.push({ name: 'menu' })"
         />
@@ -104,22 +104,6 @@ const photos = [
     max-width: 34ch;
     font-size: clamp(16px, 2vw, 20px);
     line-height: 1.6;
-  }
-}
-
-.store-hero__menu-button {
-  background-color: #fbf0dd;
-  color: v.$color-primary;
-  font-family: v.$font-heading;
-  padding-inline: min(#{v.$spacing-dxl}, 22vw);
-
-  &:hover {
-    background-color: v.$color-white;
-  }
-
-  &:focus-visible {
-    outline: 2px solid v.$color-white;
-    outline-offset: 4px;
   }
 }
 

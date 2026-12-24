@@ -4,7 +4,6 @@ import { ref, computed } from "vue";
 import ReviewCard from "../molecules/review-card.vue";
 import { reviews } from "../../data/reviews";
 import ExploreButton from "../atoms/explore-button.vue";
-import SectionDivider from "../atoms/section-divider.vue";
 import { translate } from "../../../utils/i18n.ts";
 
 const emit = defineEmits<{
@@ -81,12 +80,12 @@ function selectReview(index: number) {
       />
     </div>
 
-    <SectionDivider class="review-carousel__line" />
+
 
     <ExploreButton
       class="review-carousel__feedback-button"
       :text="translate('rate_experience_button.rate_experience')"
-      variant="light"
+      variant="pill"
       type="button"
       aria-haspopup="dialog"
       @click="emit('open-feedback')"
@@ -180,8 +179,8 @@ function selectReview(index: number) {
   margin: 24px auto 32px;
 }
 
-.review-carousel__feedback-button {
-  font-family: v.$font-heading;
+.review-carousel .review-carousel__feedback-button {
+  margin: 24px auto 32px;
 }
 
 .slide-enter-active,

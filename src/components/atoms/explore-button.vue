@@ -1,14 +1,15 @@
 <script setup lang="ts">
 defineProps<{
   text: string;
-  variant?: "light";
+  variant?: "pill";
 }>();
 </script>
 
 <template>
   <button
     class="explore-button"
-    :class="{ 'explore-button--light': variant === 'light' }"  >
+    :class="{ 'explore-button--pill': variant === 'pill' }"
+  >
     {{ text }}
   </button>
 </template>
@@ -31,18 +32,19 @@ defineProps<{
     background-color: v.$color-secondary;
   }
 
-  &--light {
+  &--pill {
     min-height: 48px;
     padding: v.$spacing-sm v.$spacing-xl;
     border: 1px solid #fbf0dd;
     border-radius: 999px;
-    background-color: #fbf0dd;
-    color: v.$color-primary;
+    background-color: v.$color-secondary;
+    font-family: v.$font-heading;
     font-size: 16px;
     font-weight: 700;
 
     &:hover {
-      background-color: v.$color-white;
+      background-color: #fbf0dd;
+      color: v.$color-primary;
     }
 
     &:focus-visible {

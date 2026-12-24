@@ -1,14 +1,25 @@
 <script setup lang="ts">
 import { computed } from "vue";
 import { store } from "../../../stores";
+import { translate } from "../../../utils/i18n";
+import ExploreButton from "../atoms/explore-button.vue";
 
-const firstName = computed(() => store.state.auth.user?.firstName);
+const user = computed(() => store.state.auth.user);
 </script>
 
 <template>
   <main class="profile-page">
-    <h1>Hi {{ firstName }}!</h1>
-    <RouterView />
+    <template v-if="user">
+      <h1>Hi {{ user.firstName }}!</h1>
+      <RouterView />
+    </template>
+    <template v-else>
+      <h1>{{ translate("navbar.profile") }}</h1>
+      <ExploreButton
+        :text="translate('navbar.sign_in')"
+        @click="store.commit('auth/setAuthMode', 'sign-in')"
+      />
+    </template>
   </main>
 </template>
 
