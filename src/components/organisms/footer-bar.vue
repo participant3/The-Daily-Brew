@@ -5,6 +5,7 @@ import {
   Linkedin,
   Instagram,
 } from "lucide-vue-next";
+import { translate } from "../../../utils/i18n";
 
 const icons = [Facebook, Twitter, Linkedin, Instagram];
 
@@ -31,7 +32,7 @@ const currentYear = new Date().getFullYear();
     <h3>The Daily Brew</h3>
 
     <p class="footer__description">
-     Follow us, become a member and win awesome discounts!
+      {{ translate("footer.footer_description") }}
     </p>
 
     <hr class="footer__separator" />

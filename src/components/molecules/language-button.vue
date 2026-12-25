@@ -2,7 +2,7 @@
 import { changeLanguage, language, translate } from "../../../utils/i18n";
 import spanishFlag from "../../assets/flag/spain-flag.jpg";
 import englishFlag from "../../assets/flag/us-flag.webp";
-import SelectableRowButton from "../atoms/selectable-row-button.vue";
+import SelectableRowButton from "../atoms/select-filter.vue";
 import DropdownMenu from "./dropdown-menu.vue";
 import { Globe } from "lucide-vue-next";
 

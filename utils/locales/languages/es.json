@@ -17,6 +17,7 @@
   "profile": {
     "previous_orders": "Pedidos anteriores",
     "previous_feedback": "Tus comentarios",
+    "comment": "Comentario",
     "no_orders": "No has comprado nada en The Daily Brew.",
     "go_to_menu": "Ir al menú",
     "order_total": "Total",
@@ -51,6 +52,26 @@
   "explore_our_menu_button": {
     "explore_our_menu_button": "Explora nuestro menú",
      "buy_now": "Comprar Ahora!"
+  },
+
+  "best_coffee": {
+    "title": "Nuestros cafés favoritos",
+    "iced_coffee": {
+      "name": "Café con hielo",
+      "alt": "Crema mezclándose con el café en un vaso alto con hielo"
+    },
+    "cappuccino": {
+      "name": "Capuchino",
+      "alt": "Taza con un corazón de espuma junto a unas ramas de canela"
+    },
+    "whipped_coffee": {
+      "name": "Café batido",
+      "alt": "Taza de vidrio con leche, hielo y una capa espesa de espuma de café"
+    },
+    "espresso": {
+      "name": "Café expreso",
+      "alt": "Taza con crema dorada rodeada de granos de café tostados"
+    }
   },
 
   "review_section": {

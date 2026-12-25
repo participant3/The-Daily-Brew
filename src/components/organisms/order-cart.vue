@@ -6,7 +6,6 @@ import { getOrderTax } from "../../../utils/order-totals";
 import type { Product } from "../../types/product";
 import ExploreButton from "../atoms/explore-button.vue";
 import SectionDivider from "../atoms/section-divider.vue";
-import CloseButton from "../atoms/close-button.vue";
 
 const props = defineProps<{
   items: { product: Product; quantity: number }[];
@@ -15,7 +14,6 @@ const props = defineProps<{
 const emit = defineEmits<{
   placeOrder: [];
   removeItem: [productId: string];
-  closed: [];
 }>();
 
 const formattedDate = computed(() => {
@@ -56,15 +54,7 @@ function formatPrice(cents: number) {
 </script>
 
 <template>
-  <section id="order-cart" class="order-cart" aria-labelledby="order-cart-title">
-    <header class="order-cart__header">
-      <h2 id="order-cart-title">{{ translate("product_order.cart") }}</h2>
-      <CloseButton
-        :label="translate('product_order.close_cart')"
-        plain
-        @click="emit('closed')"
-      />
-    </header>
+  <div class="order-cart">
     <p class="order-cart__date">{{ formattedDate }}</p>
     <SectionDivider class="order-cart__divider" />
 
@@ -130,27 +120,17 @@ function formatPrice(cents: number) {
         @click="emit('placeOrder')"
       />
     </footer>
-  </section>
+  </div>
 </template>
 
 <style scoped lang="scss">
 @use "../../styles/variables" as v;
 
 .order-cart {
-  padding: v.$spacing-lg;
-  border: 1px solid #e7dbce;
-  border-radius: v.$radius-lg;
-  background: #efe2ca;
-}
-
-.order-cart__header {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: v.$spacing-sm;
-}
-
-.order-cart__header h2 {
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
   overflow-wrap: anywhere;
 }
 
@@ -164,7 +144,8 @@ function formatPrice(cents: number) {
 }
 
 .order-cart__body {
-  max-height: 40dvh;
+  flex: 1;
+  min-height: 8rem;
   overflow-y: auto;
 }
 

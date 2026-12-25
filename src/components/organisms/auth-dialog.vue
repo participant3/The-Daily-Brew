@@ -22,10 +22,7 @@ function close() {
     <ModalDialog
       :is-open="store.state.auth.authMode !== null"
       :title="
-        translate(
-          store.state.auth.authMode === 'sign-up'
-            ? 'navbar.sign_up'
-            : 'navbar.sign_in',
+        translate(store.state.auth.authMode === 'sign-up' ? 'navbar.sign_up' : 'navbar.sign_in',
         )
       "
       :close-label="translate('auth.close_dialog')"
@@ -48,19 +45,6 @@ function close() {
 @use "../../styles/variables" as v;
 
 .auth-dialog {
-  :deep(.side-drawer) {
-    gap: v.$spacing-lg;
-    overflow-y: auto;
-    border-inline-start: 1px solid v.$color-secondary;
-    box-shadow:
-      -8px 0 28px rgba(v.$color-primary, 0.22),
-      inset 1px 0 rgba(v.$color-white, 0.55);
-  }
-
-  :deep(.side-drawer__header) {
-    gap: v.$spacing-md;
-  }
-
   :deep(form) {
     display: grid;
     gap: v.$spacing-md;

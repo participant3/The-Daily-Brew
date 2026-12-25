@@ -18,6 +18,7 @@
   "profile": {
     "previous_orders": "Previous orders",
     "previous_feedback": "Your feedback",
+    "comment": "Comment",
     "no_orders": "You have not purchased anything from The Daily Brew.",
     "go_to_menu": "Go to Menu Page",
     "order_total": "Total",
@@ -51,6 +52,26 @@
   "explore_our_menu_button": {
     "explore_our_menu_button": "Explore our menu",
     "buy_now": "Buy Now!"
+  },
+
+  "best_coffee": {
+    "title": "Our Top Favorites",
+    "iced_coffee": {
+      "name": "Iced Coffee",
+      "alt": "Cream swirling through coffee in a tall glass of ice"
+    },
+    "cappuccino": {
+      "name": "Cappuccino",
+      "alt": "Heart-shaped foam art in a cup beside cinnamon sticks"
+    },
+    "whipped_coffee": {
+      "name": "Whipped Coffee",
+      "alt": "A glass mug of iced milk topped with thick coffee foam"
+    },
+    "espresso": {
+      "name": "Espresso",
+      "alt": "A cup with golden crema surrounded by roasted coffee beans"
+    }
   },
 
   "review_section": {
@@ -180,6 +201,6 @@
 
   "footer":{
     "footer_description": "Follow us, become a member and win awesome discounts!"
-  }
+        }
 
 }

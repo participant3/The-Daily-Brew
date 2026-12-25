@@ -85,7 +85,7 @@ function selectReview(index: number) {
     <ExploreButton
       class="review-carousel__feedback-button"
       :text="translate('rate_experience_button.rate_experience')"
-      variant="pill"
+      variant="modify"
       type="button"
       aria-haspopup="dialog"
       @click="emit('open-feedback')"

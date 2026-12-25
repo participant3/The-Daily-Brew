@@ -4,6 +4,7 @@ import { onMounted, onUnmounted } from "vue";
 
 const props = defineProps<{
   isOpen: boolean;
+  drawerId?: string;
   title: string;
   closeLabel: string;
 }>();
@@ -19,7 +20,6 @@ function closeOnEscape(event: KeyboardEvent) {
 }
 
 onMounted(() => {
-
   window.addEventListener("keydown", closeOnEscape);
 });
 
@@ -30,11 +30,11 @@ onUnmounted(() => {
 
 <template>
   <Transition name="slide">
-    <aside v-if="isOpen" class="side-drawer" :aria-label="title">
+    <aside v-if="isOpen" :id="drawerId" class="side-drawer" :aria-label="title">
       <div class="side-drawer__header">
         <h2>{{ title }}</h2>
 
-        <CloseButton :label="closeLabel" @click="emit('closed')" />
+        <CloseButton :aria-label="closeLabel" @click="emit('closed')" />
       </div>
 
       <slot />
@@ -59,10 +59,17 @@ onUnmounted(() => {
 
   display: flex;
   flex-direction: column;
+  gap: v.$spacing-lg;
+  overflow-y: auto;
+  border-inline-start: 1px solid v.$color-secondary;
+  box-shadow:
+    -8px 0 28px rgba(v.$color-primary, 0.22),
+    inset 1px 0 rgba(v.$color-white, 0.55);
 
   &__header {
     display: flex;
     align-items: center;
+    gap: v.$spacing-md;
     justify-content: space-between;
   }
 }

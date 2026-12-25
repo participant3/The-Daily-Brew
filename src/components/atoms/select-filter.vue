@@ -7,6 +7,7 @@ defineProps<{
   label: string;
   selected?: boolean;
 }>();
+
 </script>
 
 <template>
@@ -16,7 +17,7 @@ defineProps<{
     :class="{ selected }"
     :aria-pressed="selected">
     
-    <span class="selectable-row-button__label">
+    <span class="selectable-row-button-label">
       <slot name="icon" />
       {{ label }}
     </span>
@@ -41,14 +42,7 @@ defineProps<{
   background: v.$color-white;
   color: inherit;
   font-weight: 600;
-  text-align: left;
   box-shadow: 0 2px 4px rgba(v.$color-primary, 0.08);
-
-  &__label {
-    display: inline-flex;
-    align-items: center;
-    gap: v.$spacing-sm;
-  }
 
   &:hover {
     border-color: v.$color-secondary;
@@ -62,8 +56,4 @@ defineProps<{
   color: v.$color-white;
 }
 
-.selectable-row-button:focus-visible {
-  outline: 2px solid v.$color-primary;
-  outline-offset: 2px;
-}
 </style>

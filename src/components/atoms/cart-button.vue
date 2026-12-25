@@ -8,13 +8,15 @@ defineProps<{ label: string }>();
 
 <template>
   <button type="button" class="cart-button">
-    <slot name="icon">
+    <slot name = "icon">
       <Menu :size="18" aria-hidden="true" />
-    </slot> {{ label }} <slot name="indicator" />
+    </slot>
+    {{ label }}
   </button>
 </template>
 
 <style scoped lang="scss">
+
 @use "../../styles/variables" as v;
 
 .cart-button {
@@ -29,15 +31,15 @@ defineProps<{ label: string }>();
   background: v.$color-white;
   color: v.$color-primary;
   font-weight: 600;
-  box-shadow: 0 2px 6px rgba(v.$color-primary, 0.1);
+  box-shadow: 0 2px 6px rgba(v.$color-primary, 0.4);
+
+  &:hover{
+    background: v.$color-cream;
+   
+}
 }
 
-.cart-button:hover {
-  background: v.$color-cream;
-}
 
-.cart-button:focus-visible {
-  outline: 2px solid v.$color-primary;
-  outline-offset: 2px;
-}
+
+
 </style>

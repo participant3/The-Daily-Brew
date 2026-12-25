@@ -5,7 +5,7 @@ import { translate } from "../../../utils/i18n";
 import type { ProductCategory } from "../../types/product";
 import CartButton from "../atoms/cart-button.vue";
 import SectionDivider from "../atoms/section-divider.vue";
-import SelectableRowButton from "../atoms/selectable-row-button.vue";
+import SelectableRowButton from "../atoms/select-filter.vue";
 import SearchBar from "../molecules/search-bar.vue";
 
 defineProps<{ cartCount: number; cartOpen: boolean }>();

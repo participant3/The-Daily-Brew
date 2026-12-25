@@ -1,11 +1,12 @@
 <script setup lang="ts">
-import { computed, ref, onMounted } from "vue";
+import { computed, ref, onMounted, watch } from "vue";
 import { useRouter } from "vue-router";
 import { toast } from "vue3-toastify";
 import "vue3-toastify/dist/index.css";
 import { translate } from "../../utils/i18n";
 import { getOrderSubtotal, getOrderTax } from "../../utils/order-totals";
 import Snowfall from "../components/atoms/snowfall.vue";
+import ModalDialog from "../components/molecules/modal-dialog.vue";
 import MenuFilters from "../components/organisms/menu-filters.vue";
 import OrderCart from "../components/organisms/order-cart.vue";
 import ProductGrid from "../components/organisms/product-grid.vue";
@@ -22,6 +23,13 @@ const searchQuery = ref("");
 const selectedCategory = ref<ProductCategory | "all">("all");
 const isCartOpen = ref(false);
 const isPlacingOrder = ref(false);
+
+watch(
+  () => store.state.auth.authMode,
+  (mode) => {
+    if (mode !== null) isCartOpen.value = false;
+  },
+);
 
 // Get the quantity of a product in the cart
 function getCartQuantity(productId: string) {
@@ -233,35 +241,36 @@ onMounted(
       />
     </header>
 
-    <div class="menu__layout" :class="{ 'menu__layout--cart-open': isCartOpen }">
+    <ModalDialog
+      drawer-id="order-cart"
+      :is-open="isCartOpen"
+      :title="translate('product_order.cart')"
+      :close-label="translate('product_order.close_cart')"
+      @closed="isCartOpen = false"
+    >
       <OrderCart
-        v-if="isCartOpen"
-        class="menu__cart"
         :items="cartItems"
-        @closed="isCartOpen = false"
         @place-order="placeOrder"
         @remove-item="removeFromCart"
       />
+    </ModalDialog>
 
-      <div class="menu__products">
-        <p v-if="loading" class="menu__status" role="status">Loading the menu…</p>
+    <p v-if="loading" class="menu__status" role="status">Loading the menu…</p>
 
-        <div v-else-if="errorMessage" class="menu__status">
-          <p role="alert">{{ errorMessage }}</p>
-          <button type="button" @click="loadProducts">Try again</button>
-        </div>
-
-        <p v-else-if="!products.length" class="menu__status" role="status">
-          No products are currently available.
-        </p>
-
-        <p v-else-if="!filteredProducts.length" class="menu__status" role="status">
-          No products match your filters.
-        </p>
-
-        <ProductGrid v-else :products="filteredProducts" @place-order="addToCart" />
-      </div>
+    <div v-else-if="errorMessage" class="menu__status">
+      <p role="alert">{{ errorMessage }}</p>
+      <button type="button" @click="loadProducts">Try again</button>
     </div>
+
+    <p v-else-if="!products.length" class="menu__status" role="status">
+      No products are currently available.
+    </p>
+
+    <p v-else-if="!filteredProducts.length" class="menu__status" role="status">
+      No products match your filters.
+    </p>
+
+    <ProductGrid v-else :products="filteredProducts" @place-order="addToCart" />
   </main>
 </template>
 
@@ -272,39 +281,6 @@ onMounted(
   max-width: 980px;
   margin-inline: auto;
   padding: 48px v.$spacing-lg 64px;
-}
-
-.menu__layout {
-  display: grid;
-  gap: v.$spacing-lg;
-  align-items: start;
-}
-
-.menu__products {
-  min-width: 0;
-}
-
-@media (min-width: 960px) {
-  .menu:has(.menu__layout--cart-open) {
-    max-width: 1280px;
-  }
-
-  .menu__layout--cart-open {
-    grid-template-columns: minmax(0, 1fr) minmax(320px, 32%);
-    grid-template-areas: "products cart";
-  }
-
-  .menu__layout--cart-open .menu__products {
-    grid-area: products;
-  }
-
-  .menu__cart {
-    grid-area: cart;
-  }
-
-  .menu__layout--cart-open :deep(.product-grid) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 
 .menu__header {

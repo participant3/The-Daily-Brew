@@ -4,7 +4,7 @@ import { computed, ref, watch } from "vue";
 import { useRouter } from "vue-router";
 import { store } from "../../../stores";
 import { translate } from "../../../utils/i18n";
-import SelectableRowButton from "../atoms/selectable-row-button.vue";
+import SelectableRowButton from "../atoms/select-filter.vue";
 import DropdownMenu from "./dropdown-menu.vue";
 
 const router = useRouter();

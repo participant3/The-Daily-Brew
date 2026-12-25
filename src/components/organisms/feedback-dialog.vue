@@ -47,18 +47,11 @@ function confirmFeedback() {
 .feedback-dialog {
   :deep(.side-drawer) {
     width: 480px;
-    gap: v.$spacing-lg;
-    overflow-y: auto;
     border-inline-start: 1px solid v.$color-cream;
     background: v.$color-white;
     color: v.$color-primary;
     box-shadow: -8px 0 28px rgba(v.$color-primary, 0.22);
   }
-
-  :deep(.side-drawer__header) {
-    gap: v.$spacing-md;
-  }
-
 }
 
 @media (max-width: 800px) {

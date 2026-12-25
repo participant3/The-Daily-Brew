@@ -25,7 +25,7 @@ const photos = [
         <h1 id="store-title">{{ translate("our_store.title") }}</h1>
         <p>{{ translate("our_store.welcome") }}</p>
         <ExploreButton
-          variant="pill"
+          variant="modify"
           :text="translate('explore_our_menu_button.explore_our_menu_button')"
           @click="router.push({ name: 'menu' })"
         />

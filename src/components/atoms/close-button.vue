@@ -1,12 +1,11 @@
 <script setup lang="ts">
-defineProps<{ plain?: boolean }>();
+defineProps<{ hover?: boolean }>();
 </script>
 
 <template>
   <button
     type="button"
     class="close-button"
-    :class="{ 'close-button--plain': plain }"
     aria-label="Close"
   >
     &times;
@@ -24,29 +23,18 @@ defineProps<{ plain?: boolean }>();
   min-height: 44px;
   padding: 0;
   border: 1px solid v.$color-secondary;
-  border-radius: v.$radius-md;
   background: v.$color-dark-background-x;
-  color: v.$color-primary;
   font-size: 24px;
+  border-radius:  v.$radius-md;
 
-  &--plain {
-    min-width: 42px;
-    min-height: 42px;
-    border-color: transparent;
-    background: transparent;
-    font-size: 20px;
-  }
-
-  &:hover,
-  &:focus-visible {
-    border-color: v.$color-primary;
+  &:hover{
+    min-width: 44px;
+    min-height: 44px;
     background: v.$color-primary;
+    font-size: 20px;
     color: v.$color-white;
+    border: 1px solid white;
   }
-
-  &:focus-visible {
-    outline: 2px solid v.$color-secondary;
-    outline-offset: 2px;
-  }
+  
 }
 </style>

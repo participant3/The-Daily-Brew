@@ -66,7 +66,9 @@ const previousOrders = computed(() => {
               <dd><StarRating :rating="entry[question.field]" /></dd>
             </div>
           </dl>
-          <p v-if="entry.feedback" class="profile-feedback__comment">{{ entry.feedback }}</p>
+          <p v-if="entry.feedback" class="profile-feedback__comment">
+            <strong>{{ translate("profile.comment") }}:</strong> {{ entry.feedback }}
+          </p>
         </article>
       </li>
     </ul>

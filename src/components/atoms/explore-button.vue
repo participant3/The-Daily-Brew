@@ -1,21 +1,21 @@
 <script setup lang="ts">
 defineProps<{
   text: string;
-  variant?: "pill";
+  variant?: "modify";
 }>();
 </script>
 
 <template>
   <button
-    class="explore-button"
-    :class="{ 'explore-button--pill': variant === 'pill' }"
-  >
+    :class="variant === 'modify'
+      ? 'explore-button-variation'
+      : 'explore-button'">
     {{ text }}
   </button>
 </template>
 
 <style scoped lang="scss">
-@use "../../styles/variables" as v; // gets the variables from _variables.scss file.
+@use "../../styles/variables" as v;
 
 .explore-button {
   background-color: v.$color-primary;
@@ -31,26 +31,22 @@ defineProps<{
   &:hover {
     background-color: v.$color-secondary;
   }
+}
 
-  &--pill {
-    min-height: 48px;
-    padding: v.$spacing-sm v.$spacing-xl;
-    border: 1px solid #fbf0dd;
-    border-radius: 999px;
-    background-color: v.$color-secondary;
-    font-family: v.$font-heading;
-    font-size: 16px;
-    font-weight: 700;
+.explore-button-variation {
+  min-height: 48px;
+  padding: v.$spacing-sm v.$spacing-xl;
+  border: 1px solid #fbf0dd;
+  border-radius: 999px;
+  background-color: v.$color-secondary;
+  color: v.$color-white;
+  font-family: v.$font-heading;
+  font-size: 16px;
+  font-weight: 700;
 
-    &:hover {
-      background-color: #fbf0dd;
-      color: v.$color-primary;
-    }
-
-    &:focus-visible {
-      outline: 2px solid v.$color-white;
-      outline-offset: 4px;
-    }
+  &:hover {
+    background-color: #fbf0dd;
+    color: v.$color-primary;
   }
 }
 </style>
